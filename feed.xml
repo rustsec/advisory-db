@@ -1221,6 +1221,245 @@ verify with a fixed salt length, or wrap verification in &lt;code&gt;catch_unwin
 
     
     &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0622: Vulnerability in sad-rsa</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0622.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0622.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0622: Vulnerability in sad-rsa"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/sad-rsa/RUSTSEC-2026-0622.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/sad-rsa/RUSTSEC-2026-0622.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0622&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0622
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-28&quot;&gt;
+          November 28, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-29&quot;&gt;
+          November 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/sad-rsa.html&quot;&gt;sad-rsa&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/sad-rsa&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/rsa.html&quot;&gt;#rsa&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/timing.html&quot;&gt;#timing&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/side-channel.html&quot;&gt;#side-channel&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/decryption.html&quot;&gt;#decryption&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/oaep.html&quot;&gt;#oaep&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/pkcs1.html&quot;&gt;#pkcs1&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-7p29-gw5p-v3h6&quot;&gt;GHSA-7p29-gw5p-v3h6&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/sadco-io/sad-rsa/pull/77&quot;&gt;
+              https://github.com/sadco-io/sad-rsa/pull/77
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;5.9 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N&quot;&gt;CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.10.6&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;sad_rsa::RsaPrivateKey::decrypt&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.10.6&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;sad_rsa::RsaPrivateKey::decrypt_blinded&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.10.6&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;After the RSA private-key operation, decryption converted the result to bytes by skipping its
+leading zero bytes and copying the rest into a buffer of the modulus size. The number of bytes
+copied, and the offset they were copied to, depended on how many leading zero bytes the decrypted
+value had. That value is secret.&lt;/p&gt;
+&lt;p&gt;This affects OAEP and PKCS#1 v1.5 decryption, with and without blinding. Blinding does not help,
+because the conversion happens after the result is unblinded. Signing and signature verification
+are not affected.&lt;/p&gt;
+&lt;p&gt;Whether the decrypted value starts with zero bytes is the information that Manger&apos;s attack on
+OAEP and Bleichenbacher-style attacks on PKCS#1 v1.5, including the Marvin attack, are built on.&lt;/p&gt;
+&lt;p&gt;The difference is measurable. With the Marvin toolkit at 200 million repetitions per class
+(RSA-2048, measured inside the decrypting process), 0.10.5 takes about 11 ns longer, on a 1.09 ms
+operation, to decrypt a ciphertext whose decrypted value starts with 208 zero bytes than any
+other class tested. No exploit is known, and the difference has not been demonstrated over a
+network. Classes with one leading zero byte and with none did not differ from each other in the
+same run.&lt;/p&gt;
+&lt;p&gt;Fixed in 0.10.6, where the conversion always copies the same number of bytes from the same
+offset. There is no workaround in the library; limiting how many decryptions a peer can request
+with one key reduces the number of measurements an attacker can take.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
   &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0613: Vulnerability in sequoia-openpgp</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0613.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0613.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0613: Vulnerability in sequoia-openpgp"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">Argon2 string-to-key parameters are not limited by StandardPolicy</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
