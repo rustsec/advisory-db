@@ -1,0 +1,72 @@
+{
+  "id": "RUSTSEC-2026-0610",
+  "modified": "2026-11-29T15:52:57Z",
+  "published": "2026-11-27T12:00:00Z",
+  "aliases": [
+    "CVE-2026-115835"
+  ],
+  "related": [],
+  "summary": "ASCII armor parsing buffers a line without a length limit",
+  "details": "The ASCII-armor reader did not limit the length of a line, parsing an armored\nmessage with a very long line could exhaust memory in the process.  Memory use\nfollows the input size, with a small constant factor, and is not a classic\namplification.\n\nA 4096 byte line length of ASCII-armor input is now enforced to prevent a\npotentially unbounded memory allocation.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "sequoia-openpgp",
+        "purl": "pkg:cargo/sequoia-openpgp"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "denial-of-service"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "2.5.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/sequoia-openpgp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0610.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
