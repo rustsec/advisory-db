@@ -266,6 +266,179 @@ normally shared between users.&lt;/p&gt;
 
     
     &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0619: Unsoundness in hipstr</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0619.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="thread-safety"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0619.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0619: Unsoundness in hipstr"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/hipstr/RUSTSEC-2026-0619.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/hipstr/RUSTSEC-2026-0619.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0619&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0619
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;&lt;code&gt;Local&lt;/code&gt; (&lt;code&gt;Rc&lt;/code&gt;) backed strings and byte strings are &lt;code&gt;Send&lt;/code&gt;, allowing data races&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-10-14&quot;&gt;
+          October 14, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-29&quot;&gt;
+          November 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/hipstr.html&quot;&gt;hipstr&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/hipstr&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;span class=&quot;tag info&quot;&gt;INFO&lt;/span&gt;
+        Unsound
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/thread-safety.html&quot;&gt;thread-safety&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/send.html&quot;&gt;#send&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/sync.html&quot;&gt;#sync&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/data-race.html&quot;&gt;#data-race&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/reference-counting.html&quot;&gt;#reference-counting&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/polazarus/hipstr/pull/54&quot;&gt;
+              https://github.com/polazarus/hipstr/pull/54
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/polazarus/hipstr/releases/tag/0.8.1&quot;&gt;
+              https://github.com/polazarus/hipstr/releases/tag/0.8.1
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.8.1&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;unaffected&quot;&gt;Unaffected&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.5.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Affected versions of this crate implemented &lt;code&gt;Send&lt;/code&gt; for &lt;code&gt;HipByt&amp;lt;B&amp;gt;&lt;/code&gt; (and so for
+&lt;code&gt;HipStr&amp;lt;B&amp;gt;&lt;/code&gt;, &lt;code&gt;HipOsStr&amp;lt;B&amp;gt;&lt;/code&gt; and &lt;code&gt;HipPath&amp;lt;B&amp;gt;&lt;/code&gt;), and for the internal shared
+pointer, whenever the backend &lt;code&gt;B&lt;/code&gt; is &lt;code&gt;Send&lt;/code&gt;. The thread-local backend &lt;code&gt;Local&lt;/code&gt;
+(the &lt;code&gt;Local*&lt;/code&gt; type aliases) keeps its reference count in a &lt;code&gt;Cell&amp;lt;usize&amp;gt;&lt;/code&gt;, which
+is &lt;code&gt;Send&lt;/code&gt; but not &lt;code&gt;Sync&lt;/code&gt;: such a value could be sent to another thread while a
+clone stayed behind, and cloning, dropping or checking uniqueness on both
+threads then updates or reads the count without synchronization.&lt;/p&gt;
+&lt;p&gt;This is a data race (undefined behavior) reachable from safe code, for example:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-rust&quot;&gt;let mut a = hipstr::LocalHipByt::with_capacity(62);
+let b = a.clone();
+std::thread::scope(|s| {
+    s.spawn(move || {
+        a.as_mut_ptr();
+    });
+    drop(b);
+});
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The default, thread-safe types (&lt;code&gt;HipStr&lt;/code&gt;, &lt;code&gt;HipByt&lt;/code&gt;, … with the &lt;code&gt;ThreadSafe&lt;/code&gt;
+backend) are not affected. Versions before 0.5.0 are not affected either: their
+&lt;code&gt;Local&lt;/code&gt; backend was std&apos;s &lt;code&gt;Rc&lt;/code&gt;, which is not &lt;code&gt;Send&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The flaw was corrected in 0.8.1 by requiring the backend to be &lt;code&gt;Sync&lt;/code&gt; in these
+&lt;code&gt;Send&lt;/code&gt; implementations, so that &lt;code&gt;Local&lt;/code&gt; values are no longer &lt;code&gt;Send&lt;/code&gt;. The
+affected versions (0.5.0 to 0.8.0) have been yanked; 0.5, 0.6 and 0.7 users
+should upgrade to 0.8.1.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
   &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0606.html</id><updated>2026-11-29T12:00:00+00:00</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0606.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">Following symbolic links when updating certificates enables arbitrary file modification</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
@@ -652,6 +825,395 @@ link and read that.&lt;/p&gt;
 shared between users.&lt;/p&gt;
 &lt;p&gt;This issue has been fixed by checking that files and directories in the
 certificate directory are not symbolic links.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0620: Vulnerability in curve25519-dalek</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0620.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0620.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0620: Vulnerability in curve25519-dalek"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">Scalar Multiplication Arithmetic Bug in AVX-512 Backend</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/curve25519-dalek/RUSTSEC-2026-0620.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/curve25519-dalek/RUSTSEC-2026-0620.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0620&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0620
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Scalar Multiplication Arithmetic Bug in AVX-512 Backend&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-29&quot;&gt;
+          November 29, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-29&quot;&gt;
+          November 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/curve25519-dalek.html&quot;&gt;curve25519-dalek&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/curve25519-dalek&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/dalek-cryptography/curve25519-dalek/issues/934&quot;&gt;
+              https://github.com/dalek-cryptography/curve25519-dalek/issues/934
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=5.1.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;unaffected&quot;&gt;Unaffected&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;1.1.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      
+      &lt;dt&gt;Affected Architectures&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;x86_64&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;h2&gt;Summary&lt;/h2&gt;
+&lt;p&gt;Any user using the AVX-512 backend of &lt;code&gt;curve25519-dalek&lt;/code&gt; could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of &lt;code&gt;curve25519-dalek&lt;/code&gt; in the range &lt;code&gt;1.1.0–5.0.0&lt;/code&gt;, inclusive. No other backends are affected: &lt;code&gt;serial&lt;/code&gt;, &lt;code&gt;fiat&lt;/code&gt;, and &lt;code&gt;simd&lt;/code&gt; (AVX2) are all fine.&lt;/p&gt;
+&lt;h2&gt;Who Is Affected&lt;/h2&gt;
+&lt;p&gt;Anyone who used &lt;code&gt;curve25519-dalek&lt;/code&gt; with the AVX-512 backend. Here is how that would happen, based on crate version:&lt;/p&gt;
+&lt;p&gt;|Version|How AVX-512 backend is enabled|
+|-------|----------------------|
+|&lt;code&gt;5.0.0&lt;/code&gt; | The crate must be compiled with &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;avx512&amp;quot;&lt;/code&gt; or built with &lt;code&gt;target_feature=+avx512ifma,+avx512vl&lt;/code&gt; (or &lt;code&gt;-C target-cpu=native&lt;/code&gt; on an AVX-512 target) on &lt;code&gt;rustc&lt;/code&gt; ≥ 1.89 or nightly. In addition, the CPU it&apos;s being run on must have those features (runtime selection) |
+|&lt;code&gt;4.2.0–5.0.0-rc.1&lt;/code&gt; | The crate must be compiled with &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;unstable_avx512&amp;quot;&lt;/code&gt; on nightly. |
+|&lt;code&gt;4.0.0–4.1.3&lt;/code&gt; | The crate must be compiled with nightly and the CPU it&apos;s being run on must have &lt;code&gt;avx512ifma&lt;/code&gt; and &lt;code&gt;avx512vl&lt;/code&gt; (i.e., runtime backend selection). |
+|&lt;code&gt;1.1.0–3.2.1&lt;/code&gt; | The nightly-only &lt;code&gt;simd_backend&lt;/code&gt; feature must be set and the build must have &lt;code&gt;target_feature=+avx512ifma&lt;/code&gt; |&lt;/p&gt;
+&lt;h2&gt;Impact&lt;/h2&gt;
+&lt;p&gt;On the AVX-512 backend, Edwards or Ristretto computations including scalar multiplication with an attacker-chosen point could be made to be incorrect. No other backends are affected. x-only multiplication used in &lt;code&gt;x25519-dalek&lt;/code&gt; is unaffected. &lt;code&gt;ed25519-dalek&lt;/code&gt; &lt;em&gt;may&lt;/em&gt; be affected, though, in the worst case, a valid signature under an attacker-chosen public key would appear as invalid.&lt;/p&gt;
+&lt;h2&gt;Workaround&lt;/h2&gt;
+&lt;p&gt;The workaround depends on the version you&apos;re using:&lt;/p&gt;
+&lt;p&gt;|Version|Workaround|
+|-------|----------|
+|&lt;code&gt;5.0.0&lt;/code&gt; | Do not compile with &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;avx512&amp;quot;&lt;/code&gt; and do not build with &lt;code&gt;target_feature=+avx512ifma,+avx512vl&lt;/code&gt; or &lt;code&gt;-C target-cpu=native&lt;/code&gt; on an AVX-512 target. You can set &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;simd&amp;quot;&lt;/code&gt; instead. |
+|&lt;code&gt;4.2.0–5.0.0-rc.1&lt;/code&gt; | Do not set &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;unstable_avx512&amp;quot;&lt;/code&gt;. Or compile on stable. |
+|&lt;code&gt;4.0.0–4.1.3&lt;/code&gt; | Override the backend to &lt;code&gt;--cfg curve25519_dalek_backend=&amp;quot;serial&amp;quot;&lt;/code&gt;, or compile on stable. |
+|&lt;code&gt;1.1.0–3.2.1&lt;/code&gt; | Do not set the &lt;code&gt;simd_backend&lt;/code&gt; feature. Or do not set &lt;code&gt;target_feature=+avx512ifma&lt;/code&gt; or &lt;code&gt;-C target-cpu=native&lt;/code&gt; on an AVX-512 target in the build. |&lt;/p&gt;
+&lt;h2&gt;More Details&lt;/h2&gt;
+&lt;p&gt;A more complete writeup can be found at https://github.com/dalek-cryptography/curve25519-dalek/issues/934&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0621: Vulnerability in sad-rsa</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0621.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0621.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0621: Vulnerability in sad-rsa"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">Panic in RSASSA-PSS verification with automatic salt length on small public keys</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/sad-rsa/RUSTSEC-2026-0621.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/sad-rsa/RUSTSEC-2026-0621.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0621&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0621
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Panic in RSASSA-PSS verification with automatic salt length on small public keys&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-28&quot;&gt;
+          November 28, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-29&quot;&gt;
+          November 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/sad-rsa.html&quot;&gt;sad-rsa&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/sad-rsa&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/denial-of-service.html&quot;&gt;denial-of-service&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/rsa.html&quot;&gt;#rsa&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/panic.html&quot;&gt;#panic&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/pss.html&quot;&gt;#pss&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/signature-verification.html&quot;&gt;#signature-verification&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-pm66-mrhh-2gmp&quot;&gt;GHSA-pm66-mrhh-2gmp&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp&quot;&gt;
+              https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;5.3 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L&quot;&gt;CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.10.6&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;sad_rsa::pss::VerifyingKey::new_with_auto_salt_len&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.10.6&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;RSASSA-PSS signature verification can panic when the salt length is detected from the signature
+and the public key is too small for the hash function.&lt;/p&gt;
+&lt;p&gt;This affects verification through &lt;code&gt;pss::VerifyingKey::new_with_auto_salt_len&lt;/code&gt;, and through
+&lt;code&gt;RsaPublicKey::verify&lt;/code&gt; with a &lt;code&gt;Pss&lt;/code&gt; whose &lt;code&gt;salt_len&lt;/code&gt; is &lt;code&gt;None&lt;/code&gt;. Verification with a fixed salt
+length is not affected. PKCS#1 v1.5 signatures, encryption and decryption are not affected.&lt;/p&gt;
+&lt;p&gt;The panic happens when the modulus is at most &lt;code&gt;8 * hLen + 9&lt;/code&gt; bits, where &lt;code&gt;hLen&lt;/code&gt; is the output
+size of the hash in bytes: 521 bits with SHA-512, 393 bits with SHA-384, 265 bits with SHA-256.
+The attacker needs to supply the public key and a signature whose encoded message ends in the
+byte &lt;code&gt;0xBC&lt;/code&gt;. No private key is needed.&lt;/p&gt;
+&lt;p&gt;An application that verifies PSS signatures with automatic salt length against public keys it
+does not control, and that does not enforce a minimum key size, can lose a worker, or the whole
+process when built with &lt;code&gt;panic = &amp;quot;abort&amp;quot;&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Fixed in 0.10.6, where verification returns an error when the encoded message is too short to
+hold the hash.&lt;/p&gt;
+&lt;p&gt;If you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or
+verify with a fixed salt length, or wrap verification in &lt;code&gt;catch_unwind&lt;/code&gt; when panics unwind.&lt;/p&gt;
 
 
     &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
