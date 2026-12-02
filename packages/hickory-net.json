@@ -1,15 +1,15 @@
 [
   {
-    "id": "RUSTSEC-2026-0556",
+    "id": "RUSTSEC-2026-0557",
     "modified": "2026-11-17T10:14:35Z",
     "published": "2026-09-03T12:00:00Z",
     "aliases": [
-      "CVE-2026-123600",
-      "GHSA-3jvh-8vj5-65rq"
+      "CVE-2026-123590",
+      "GHSA-57pw-897j-v4j6"
     ],
     "related": [],
-    "summary": "NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name",
-    "details": "RFC 5155 section 8.5 says a NODATA response proven with NSEC3 needs an NSEC3 record whose hashed owner name equals the hash of the query name, and whose type bitmap has neither the query type nor CNAME.\n\nNSEC3 NODATA validation skipped this when the query name was the zone apex (the SOA owner). If no NSEC3 record matched the query name, no closest encloser was found and no wildcard applied, it still returned a secure result.\n\nAn attacker who can answer or modify DNS responses can replay any genuine signed NSEC3 record from the zone together with the zone's signed SOA record, and get a NODATA answer for any record type at the apex accepted as secure. A recursor caches that denial for the negative TTL.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix treats such a response as bogus.",
+    "summary": "Unsigned NSEC or NSEC3 record used in a nonexistence proof when another record at the same name is signed",
+    "details": "When DNSSEC validation collected the NSEC and NSEC3 records from a response's authority section to check a denial of existence, it kept a record if any authority record with the same owner name had validated, not only if that record itself had. A response could therefore pair a correctly signed record with a forged NSEC or NSEC3 record of the same owner name, and the forged record was used in the nonexistence proof.\n\nAn attacker who can answer or modify DNS responses can use this to get a forged NXDOMAIN or NODATA answer accepted as secure.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix keeps an NSEC or NSEC3 record only when its own signature validated.",
     "severity": [],
     "affected": [
       {
@@ -56,11 +56,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0556.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0557.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/ffdfb295d1abaad42df126c8cdd924cac74b81c0"
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/68cb330eb7e73a7db0cec9a25888db9f4bcf2086"
       }
     ],
     "database_specific": {
@@ -136,16 +136,16 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0557",
+    "id": "RUSTSEC-2026-0556",
     "modified": "2026-11-17T10:14:35Z",
     "published": "2026-09-03T12:00:00Z",
     "aliases": [
-      "CVE-2026-123590",
-      "GHSA-57pw-897j-v4j6"
+      "CVE-2026-123600",
+      "GHSA-3jvh-8vj5-65rq"
     ],
     "related": [],
-    "summary": "Unsigned NSEC or NSEC3 record used in a nonexistence proof when another record at the same name is signed",
-    "details": "When DNSSEC validation collected the NSEC and NSEC3 records from a response's authority section to check a denial of existence, it kept a record if any authority record with the same owner name had validated, not only if that record itself had. A response could therefore pair a correctly signed record with a forged NSEC or NSEC3 record of the same owner name, and the forged record was used in the nonexistence proof.\n\nAn attacker who can answer or modify DNS responses can use this to get a forged NXDOMAIN or NODATA answer accepted as secure.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix keeps an NSEC or NSEC3 record only when its own signature validated.",
+    "summary": "NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name",
+    "details": "RFC 5155 section 8.5 says a NODATA response proven with NSEC3 needs an NSEC3 record whose hashed owner name equals the hash of the query name, and whose type bitmap has neither the query type nor CNAME.\n\nNSEC3 NODATA validation skipped this when the query name was the zone apex (the SOA owner). If no NSEC3 record matched the query name, no closest encloser was found and no wildcard applied, it still returned a secure result.\n\nAn attacker who can answer or modify DNS responses can replay any genuine signed NSEC3 record from the zone together with the zone's signed SOA record, and get a NODATA answer for any record type at the apex accepted as secure. A recursor caches that denial for the negative TTL.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix treats such a response as bogus.",
     "severity": [],
     "affected": [
       {
@@ -192,11 +192,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0557.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0556.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/68cb330eb7e73a7db0cec9a25888db9f4bcf2086"
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/ffdfb295d1abaad42df126c8cdd924cac74b81c0"
       }
     ],
     "database_specific": {
@@ -413,22 +413,17 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0517",
+    "id": "RUSTSEC-2026-0519",
     "modified": "2026-11-12T14:21:59Z",
     "published": "2026-09-03T12:00:00Z",
     "aliases": [
-      "CVE-2026-123584",
-      "GHSA-v44v-c8m4-gc43"
+      "CVE-2026-123594",
+      "GHSA-86vr-jm6c-7cpg"
     ],
     "related": [],
-    "summary": "Spoofed malformed UDP datagrams abort DNS lookups",
-    "details": "While waiting for a reply on a UDP connection, the client parsed every datagram that arrived from the name server's address and port before checking its message ID. If parsing failed, the attempt ended with an error instead of dropping the datagram and waiting for the real reply. The receive loop also gave up after three datagrams.\n\nAn off-path attacker who can guess the client's source port, but not the transaction ID, can send one malformed datagram with a spoofed source address and make the pending lookup fail.\n\nThe fix reads the message ID from the first two bytes before parsing, ignores short datagrams and datagrams with the wrong ID, keeps listening until the outer timeout, and only then parses the response. It is in 0.26.2.",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-      }
-    ],
+    "summary": "NXDOMAIN accepted for an empty non-terminal that the NSEC record proves exists",
+    "details": "When an NSEC record's next domain name is below the queried name, the queried name exists as an empty non-terminal (RFC 8020 section 3.1). The NSEC validator did not check for this case and accepted an NXDOMAIN response backed by such a record as secure.\n\nThe response code is not covered by any signature. An attacker who can modify DNS responses can take a genuine signed NODATA response for an empty non-terminal, change its response code to NXDOMAIN, and have the validator accept that an existing name does not exist.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix rejects NXDOMAIN as bogus, and validates NODATA as secure, when the covering NSEC record's next domain name is below the queried name and is not the zone apex. It is in 0.26.2.",
+    "severity": [],
     "affected": [
       {
         "package": {
@@ -446,9 +441,9 @@
         },
         "database_specific": {
           "categories": [
-            "denial-of-service"
+            "privilege-escalation"
           ],
-          "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cvss": null,
           "informational": null
         },
         "ranges": [
@@ -456,7 +451,7 @@
             "type": "SEMVER",
             "events": [
               {
-                "introduced": "0.26.0"
+                "introduced": "0.0.0-0"
               },
               {
                 "fixed": "0.26.2"
@@ -474,11 +469,79 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0517.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0519.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/07ff35c1b33c1df27e398cee463e424cef951a82"
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/bfbe7ede4021965526f065be9b415945ce575e29"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0506",
+    "modified": "2026-11-12T13:59:45Z",
+    "published": "2026-09-03T12:00:00Z",
+    "aliases": [
+      "CVE-2026-123601",
+      "GHSA-588m-chg6-8jqj"
+    ],
+    "related": [],
+    "summary": "Inverted NSEC3 comparison lets one record \"prove\" that almost any name does not exist",
+    "details": "When DNSSEC validation looks for the NSEC3 record that covers a hashed name, the last record in the zone's hash chain needs special handling, because its next hashed owner name sorts before its own hash. For that record the two comparisons were reversed: it was treated as covering every hash below its owner hash or above its next hash, which is mostly the part of the chain it does not cover.\n\nAn attacker who can answer or modify DNS responses can replay that one signed NSEC3 record, with its RRSIG, from the target zone and use it in forged negative answers. The validator then accepts proof that names which do exist have no records.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` (resolver, recursor and client) when built with `dnssec-ring` or `dnssec-aws-lc-rs`. The same code was in hickory-proto before it moved to hickory-net.\n\nThe fix corrects the comparison in `find_covering_record`. It is in 0.26.2.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hickory-net",
+          "purl": "pkg:cargo/hickory-net"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "privilege-escalation"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.26.2"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/hickory-net"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0506.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/87ee4f81aa9689d81847770d3a74e13982c9bcdc"
       }
     ],
     "database_specific": {
@@ -563,17 +626,22 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0519",
+    "id": "RUSTSEC-2026-0520",
     "modified": "2026-11-12T14:21:59Z",
     "published": "2026-09-03T12:00:00Z",
     "aliases": [
-      "CVE-2026-123594",
-      "GHSA-86vr-jm6c-7cpg"
+      "CVE-2026-123581",
+      "GHSA-929p-gjf6-5hqj"
     ],
     "related": [],
-    "summary": "NXDOMAIN accepted for an empty non-terminal that the NSEC record proves exists",
-    "details": "When an NSEC record's next domain name is below the queried name, the queried name exists as an empty non-terminal (RFC 8020 section 3.1). The NSEC validator did not check for this case and accepted an NXDOMAIN response backed by such a record as secure.\n\nThe response code is not covered by any signature. An attacker who can modify DNS responses can take a genuine signed NODATA response for an empty non-terminal, change its response code to NXDOMAIN, and have the validator accept that an existing name does not exist.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix rejects NXDOMAIN as bogus, and validates NODATA as secure, when the covering NSEC record's next domain name is below the queried name and is not the zone apex. It is in 0.26.2.",
-    "severity": [],
+    "summary": "DNSSEC validation accepted a validly signed but unrelated RRset as the answer",
+    "details": "When a response had a non-empty answer section, DNSSEC validation treated it as a positive answer as long as the records in it validated. It did not check that any of those records had the queried name and either the queried type or type CNAME.\n\nAn attacker who can answer or modify DNS responses can therefore return a genuine, signed RRset for some other name or type, and have it accepted as a validated answer to the query instead of being handled as a response with no matching data.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix requires at least one answer record that matches the query name and is either of the queried type or a CNAME, both for positive responses and when NSEC records are checked. It is in 0.26.2.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+      }
+    ],
     "affected": [
       {
         "package": {
@@ -593,7 +661,7 @@
           "categories": [
             "privilege-escalation"
           ],
-          "cvss": null,
+          "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
           "informational": null
         },
         "ranges": [
@@ -619,83 +687,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0519.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0520.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/bfbe7ede4021965526f065be9b415945ce575e29"
-      }
-    ],
-    "database_specific": {
-      "license": "CC0-1.0"
-    }
-  },
-  {
-    "id": "RUSTSEC-2026-0518",
-    "modified": "2026-11-12T14:21:59Z",
-    "published": "2026-09-03T12:00:00Z",
-    "aliases": [
-      "CVE-2026-123592",
-      "GHSA-rx82-4p2j-j5cv"
-    ],
-    "related": [],
-    "summary": "DNSSEC validation cache could reuse an Insecure result for a different name",
-    "details": "The DNSSEC validation cache used a 64-bit hash of the query as its key, and two keys with the same hash counted as equal. The `Hash` implementation of `Name` hashed the bytes of the labels but not where one label ends and the next begins, so names that differ only in the placement of dots (such as `ab.c.` and `a.bc.`) hashed to the same value.\n\nAn attacker who controls an unsigned delegation whose name collides in this way with a name in a signed zone can first get an Insecure result cached for their own name. A forged response for the signed name is then served from that cache entry without signature checks and returned with the AD bit clear, where validation should have failed.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix stores the query in the cache key and compares it on lookup. The `Hash` implementations of `Label`, `Name` and `LowerName` in hickory-proto were also changed to include label boundaries. Both are in 0.26.2.",
-    "severity": [],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "hickory-net",
-          "purl": "pkg:cargo/hickory-net"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [
-            "privilege-escalation"
-          ],
-          "cvss": null,
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.0.0-0"
-              },
-              {
-                "fixed": "0.26.2"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/hickory-net"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0518.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/96b87c9ab0f10c1331cef56f88742eb00bce71e1"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/9c82ce0c529d33ef4b3d6507e3b8dbbb5cd0dd48"
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/77ec9c5d2e9481a0753bbaf1be3cd5175d300cff"
       }
     ],
     "database_specific": {
@@ -771,74 +767,6 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0506",
-    "modified": "2026-11-12T13:59:45Z",
-    "published": "2026-09-03T12:00:00Z",
-    "aliases": [
-      "CVE-2026-123601",
-      "GHSA-588m-chg6-8jqj"
-    ],
-    "related": [],
-    "summary": "Inverted NSEC3 comparison lets one record \"prove\" that almost any name does not exist",
-    "details": "When DNSSEC validation looks for the NSEC3 record that covers a hashed name, the last record in the zone's hash chain needs special handling, because its next hashed owner name sorts before its own hash. For that record the two comparisons were reversed: it was treated as covering every hash below its owner hash or above its next hash, which is mostly the part of the chain it does not cover.\n\nAn attacker who can answer or modify DNS responses can replay that one signed NSEC3 record, with its RRSIG, from the target zone and use it in forged negative answers. The validator then accepts proof that names which do exist have no records.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` (resolver, recursor and client) when built with `dnssec-ring` or `dnssec-aws-lc-rs`. The same code was in hickory-proto before it moved to hickory-net.\n\nThe fix corrects the comparison in `find_covering_record`. It is in 0.26.2.",
-    "severity": [],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "hickory-net",
-          "purl": "pkg:cargo/hickory-net"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [
-            "privilege-escalation"
-          ],
-          "cvss": null,
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.0.0-0"
-              },
-              {
-                "fixed": "0.26.2"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/hickory-net"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0506.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/87ee4f81aa9689d81847770d3a74e13982c9bcdc"
-      }
-    ],
-    "database_specific": {
-      "license": "CC0-1.0"
-    }
-  },
-  {
     "id": "RUSTSEC-2026-0507",
     "modified": "2026-11-12T13:59:45Z",
     "published": "2026-09-03T12:00:00Z",
@@ -907,20 +835,20 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0520",
+    "id": "RUSTSEC-2026-0517",
     "modified": "2026-11-12T14:21:59Z",
     "published": "2026-09-03T12:00:00Z",
     "aliases": [
-      "CVE-2026-123581",
-      "GHSA-929p-gjf6-5hqj"
+      "CVE-2026-123584",
+      "GHSA-v44v-c8m4-gc43"
     ],
     "related": [],
-    "summary": "DNSSEC validation accepted a validly signed but unrelated RRset as the answer",
-    "details": "When a response had a non-empty answer section, DNSSEC validation treated it as a positive answer as long as the records in it validated. It did not check that any of those records had the queried name and either the queried type or type CNAME.\n\nAn attacker who can answer or modify DNS responses can therefore return a genuine, signed RRset for some other name or type, and have it accepted as a validated answer to the query instead of being handled as a response with no matching data.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix requires at least one answer record that matches the query name and is either of the queried type or a CNAME, both for positive responses and when NSEC records are checked. It is in 0.26.2.",
+    "summary": "Spoofed malformed UDP datagrams abort DNS lookups",
+    "details": "While waiting for a reply on a UDP connection, the client parsed every datagram that arrived from the name server's address and port before checking its message ID. If parsing failed, the attempt ended with an error instead of dropping the datagram and waiting for the real reply. The receive loop also gave up after three datagrams.\n\nAn off-path attacker who can guess the client's source port, but not the transaction ID, can send one malformed datagram with a spoofed source address and make the pending lookup fail.\n\nThe fix reads the message ID from the first two bytes before parsing, ignores short datagrams and datagrams with the wrong ID, keeps listening until the outer timeout, and only then parses the response. It is in 0.26.2.",
     "severity": [
       {
         "type": "CVSS_V3",
-        "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
       }
     ],
     "affected": [
@@ -940,9 +868,77 @@
         },
         "database_specific": {
           "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.26.0"
+              },
+              {
+                "fixed": "0.26.2"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/hickory-net"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0517.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/07ff35c1b33c1df27e398cee463e424cef951a82"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0518",
+    "modified": "2026-11-12T14:21:59Z",
+    "published": "2026-09-03T12:00:00Z",
+    "aliases": [
+      "CVE-2026-123592",
+      "GHSA-rx82-4p2j-j5cv"
+    ],
+    "related": [],
+    "summary": "DNSSEC validation cache could reuse an Insecure result for a different name",
+    "details": "The DNSSEC validation cache used a 64-bit hash of the query as its key, and two keys with the same hash counted as equal. The `Hash` implementation of `Name` hashed the bytes of the labels but not where one label ends and the next begins, so names that differ only in the placement of dots (such as `ab.c.` and `a.bc.`) hashed to the same value.\n\nAn attacker who controls an unsigned delegation whose name collides in this way with a name in a signed zone can first get an Insecure result cached for their own name. A forged response for the signed name is then served from that cache entry without signature checks and returned with the AD bit clear, where validation should have failed.\n\nThis affects DNSSEC validation through `DnssecDnsHandle` when built with `dnssec-ring` or `dnssec-aws-lc-rs`.\n\nThe fix stores the query in the cache key and compares it on lookup. The `Hash` implementations of `Label`, `Name` and `LowerName` in hickory-proto were also changed to include label boundaries. Both are in 0.26.2.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "hickory-net",
+          "purl": "pkg:cargo/hickory-net"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
             "privilege-escalation"
           ],
-          "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+          "cvss": null,
           "informational": null
         },
         "ranges": [
@@ -968,11 +964,15 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0520.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0518.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/hickory-dns/hickory-dns/commit/77ec9c5d2e9481a0753bbaf1be3cd5175d300cff"
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/96b87c9ab0f10c1331cef56f88742eb00bce71e1"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/hickory-dns/hickory-dns/commit/9c82ce0c529d33ef4b3d6507e3b8dbbb5cd0dd48"
       }
     ],
     "database_specific": {
