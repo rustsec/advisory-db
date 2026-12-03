@@ -1464,7 +1464,7 @@ normally shared between users.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0619: Unsoundness in hipstr</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0619.html</id><updated>2026-11-29T12:00:00+00:00</updated><category term="thread-safety"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0619.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0619: Unsoundness in hipstr"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0619: Unsoundness in hipstr</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0619.html</id><updated>2026-12-03T12:00:00+00:00</updated><category term="thread-safety"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0619.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0619: Unsoundness in hipstr"/><published>2026-11-29T12:00:00+00:00</published><summary xml:lang="en">`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/hipstr/RUSTSEC-2026-0619.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1497,6 +1497,10 @@ normally shared between users.&lt;/p&gt;
       &lt;dd&gt;
         &lt;time datetime=&quot;2026-11-29&quot;&gt;
           November 29, 2026
+        &lt;/time&gt;
+        
+        &lt;time datetime=&quot;2026-12-03&quot;&gt;
+          (last modified: December  3, 2026)
         &lt;/time&gt;
         
       &lt;/dd&gt;
@@ -1581,6 +1585,12 @@ normally shared between users.&lt;/p&gt;
         
         &lt;ul&gt;
           
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.5.2, &amp;#60;0.6.0&lt;/code&gt;&lt;/li&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.6.1, &amp;#60;0.7.0&lt;/code&gt;&lt;/li&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.7.1, &amp;#60;0.8.0&lt;/code&gt;&lt;/li&gt;
+          
           &lt;li&gt;&lt;code&gt;&amp;#62;=0.8.1&lt;/code&gt;&lt;/li&gt;
           
         &lt;/ul&gt;
@@ -1627,9 +1637,9 @@ std::thread::scope(|s| {
 backend) are not affected. Versions before 0.5.0 are not affected either: their
 &lt;code&gt;Local&lt;/code&gt; backend was std&apos;s &lt;code&gt;Rc&lt;/code&gt;, which is not &lt;code&gt;Send&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;The flaw was corrected in 0.8.1 by requiring the backend to be &lt;code&gt;Sync&lt;/code&gt; in these
-&lt;code&gt;Send&lt;/code&gt; implementations, so that &lt;code&gt;Local&lt;/code&gt; values are no longer &lt;code&gt;Send&lt;/code&gt;. The
-affected versions (0.5.0 to 0.8.0) have been yanked; 0.5, 0.6 and 0.7 users
-should upgrade to 0.8.1.&lt;/p&gt;
+&lt;code&gt;Send&lt;/code&gt; implementations, so that &lt;code&gt;Local&lt;/code&gt; values are no longer &lt;code&gt;Send&lt;/code&gt;. The same
+fix was backported to 0.5.2, 0.6.1 and 0.7.1. The affected versions (0.5.0 to
+0.8.0) have been yanked.&lt;/p&gt;
 
 
     &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;

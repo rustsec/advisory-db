@@ -88,6 +88,10 @@
           November 29, 2026
         </time>
         
+        <time datetime="2026-12-03">
+          (last modified: December  3, 2026)
+        </time>
+        
       </dd>
 
       <dt id="package">Package</dt>
@@ -170,6 +174,12 @@
         
         <ul>
           
+          <li><code>&#62;=0.5.2, &#60;0.6.0</code></li>
+          
+          <li><code>&#62;=0.6.1, &#60;0.7.0</code></li>
+          
+          <li><code>&#62;=0.7.1, &#60;0.8.0</code></li>
+          
           <li><code>&#62;=0.8.1</code></li>
           
         </ul>
@@ -216,9 +226,9 @@ std::thread::scope(|s| {
 backend) are not affected. Versions before 0.5.0 are not affected either: their
 <code>Local</code> backend was std's <code>Rc</code>, which is not <code>Send</code>.</p>
 <p>The flaw was corrected in 0.8.1 by requiring the backend to be <code>Sync</code> in these
-<code>Send</code> implementations, so that <code>Local</code> values are no longer <code>Send</code>. The
-affected versions (0.5.0 to 0.8.0) have been yanked; 0.5, 0.6 and 0.7 users
-should upgrade to 0.8.1.</p>
+<code>Send</code> implementations, so that <code>Local</code> values are no longer <code>Send</code>. The same
+fix was backported to 0.5.2, 0.6.1 and 0.7.1. The affected versions (0.5.0 to
+0.8.0) have been yanked.</p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
