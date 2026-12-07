@@ -1,0 +1,76 @@
+{
+  "id": "RUSTSEC-2026-0654",
+  "modified": "2026-12-07T09:18:22Z",
+  "published": "2026-12-06T12:00:00Z",
+  "aliases": [
+    "GHSA-xx2g-fvcw-25r5"
+  ],
+  "related": [],
+  "summary": "Starship renders terminal controls from untrusted prompt text",
+  "details": "When Starship rendered the prompt or emitted certain diagnostics, text from a directory name or project metadata could reach the terminal with embedded control characters. A terminal could interpret those characters as commands. The resulting effects depend on the terminal and its settings and can include clipboard modification.\n\nStarship 1.28.0 sanitizes untrusted text before displaying it. The earliest published beta already rendered directory names and package versions without this protection.\n\nReported by [knutmj](https://github.com/knutmj) and [TemppVariable](https://github.com/TemppVariable). Fix developed by [philocalyst](https://github.com/philocalyst) and [davidkna](https://github.com/davidkna).",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "starship",
+        "purl": "pkg:cargo/starship"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "format-injection"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "1.28.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/starship"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0654.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/starship/starship/commit/34258e45f7e76d4080ddda0fbf7d393918fea67e"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/starship/starship/security/advisories/GHSA-xx2g-fvcw-25r5"
+    }
+  ],
+  "database_specific": {
+    "license": "CC-BY-4.0"
+  }
+}

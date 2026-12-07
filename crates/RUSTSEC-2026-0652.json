@@ -1,0 +1,76 @@
+{
+  "id": "RUSTSEC-2026-0652",
+  "modified": "2026-12-07T09:18:22Z",
+  "published": "2026-12-06T12:00:00Z",
+  "aliases": [
+    "GHSA-pm3v-fg6w-qmc6"
+  ],
+  "related": [],
+  "summary": "Starship Git status can trigger lazy fetching in an untrusted repository",
+  "details": "While rendering Git status with ahead/behind tracking enabled, Starship could invoke an external Git ref query in a repository owned by another user. If Git needed to fetch missing objects, repository configuration could cause Git to run a program with the prompt user's privileges. The reduced-trust handling in 1.27.0 left this query reachable.\n\nStarship 1.28.0 computes ahead/behind counts locally for ordinary repositories and disables lazy fetching and Git transports in its command wrapper.\n\nReported by [Naren Adithya](https://github.com/NarenAdithya14). Fix developed by [Byron](https://github.com/Byron).",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "starship",
+        "purl": "pkg:cargo/starship"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "code-execution"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.23.0"
+            },
+            {
+              "fixed": "1.28.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/starship"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0652.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/starship/starship/commit/b9432ccbf0b86e3be8598361c54450a4485e1aca"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/starship/starship/security/advisories/GHSA-pm3v-fg6w-qmc6"
+    }
+  ],
+  "database_specific": {
+    "license": "CC-BY-4.0"
+  }
+}
