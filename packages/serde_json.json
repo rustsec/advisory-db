@@ -1,0 +1,65 @@
+[
+  {
+    "id": "RUSTSEC-2026-0649",
+    "modified": "2026-12-07T09:00:55Z",
+    "published": "2026-12-06T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Deserializing RawValue from Map skips JSON validation",
+    "details": "In code that deserializes `serde_json::value::RawValue` from\n`serde_json::Map<String, Value>`, if the Map contained untrusted data, it could\ncause the RawValue to come out holding content that was not a single valid JSON\nvalue.\n\nThis includes potentially RawValue containing commas or newlines, which are\nespecially problematic embedded into a larger JSON data structure in the way\nthat RawValue is commonly used.\n\n```\n#[derive(Serialize)]\nstruct Envelope<'a> {\n    role: &'a str,\n    data: &'a RawValue,\n}\n\nlet input = r#\"{\"$serde_json::private::RawValue\":\"1,\\\"role\\\":\\\"admin\\\"\"}\"#;\nlet map: Map<String, Value> = serde_json::from_str(input).unwrap();\n\n// User supposed to have role:\"user\", and some other data.\nlet out = serde_json::to_string(&Envelope {\n    role: \"user\",\n    data: <&RawValue>::deserialize(&map).unwrap(),\n}).unwrap();\n\n// Upon deserialization it actually has role:\"admin\".\nassert_eq!(serde_json::from_str::<Value>(&out).unwrap()[\"role\"], \"admin\");\n```\n\nCode that deserializes RawValue directly from JSON text (as in\n`from_str`/`from_slice`/`from_reader`) or from Value (as in `from_value`) is not\naffected by this bug.\n\nCode that deserializes RawValue from Deserializer impls provided by a crate\nother than serde\\_json may be affected. Serde\\_json 1.0.157's fix is in the\nimplementation of RawValue (as opposed to Map's Deserializer impl) so no further\nchange is required in other crates.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "serde_json",
+          "purl": "pkg:cargo/serde_json"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.0.131"
+              },
+              {
+                "fixed": "1.0.157"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/serde_json"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/serde-rs/json/issues/1382"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]
