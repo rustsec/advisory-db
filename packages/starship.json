@@ -1,5 +1,385 @@
 [
   {
+    "id": "RUSTSEC-2026-0656",
+    "modified": "2026-12-07T09:18:22Z",
+    "published": "2026-12-06T12:00:00Z",
+    "aliases": [
+      "GHSA-r2hw-7cvg-2mf3"
+    ],
+    "related": [],
+    "summary": "Starship Rust module can execute a compiler path controlled by a project",
+    "details": "When rendering the Rust module, Starship used the channel from a project's `rust-toolchain` or `rust-toolchain.toml` to construct a path to `rustc` without validating the channel as a toolchain name. A project could redirect that path to another executable. Rendering the prompt in the project could then run the executable with the prompt user's privileges.\n\nStarship 1.28.0 validates toolchain names and rejects path-based values before using them to locate a compiler.\n\nReported by [hgrgr](https://github.com/hgrgr). Fix developed by [davidkna](https://github.com/davidkna).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "starship",
+          "purl": "pkg:cargo/starship"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "code-execution"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.10.0"
+              },
+              {
+                "fixed": "1.28.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/starship"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0656.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/starship/starship/commit/cd5e59797665e41b650be3fa66cea15dcda9c3d0"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/starship/starship/security/advisories/GHSA-r2hw-7cvg-2mf3"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0652",
+    "modified": "2026-12-07T09:18:22Z",
+    "published": "2026-12-06T12:00:00Z",
+    "aliases": [
+      "GHSA-pm3v-fg6w-qmc6"
+    ],
+    "related": [],
+    "summary": "Starship Git status can trigger lazy fetching in an untrusted repository",
+    "details": "While rendering Git status with ahead/behind tracking enabled, Starship could invoke an external Git ref query in a repository owned by another user. If Git needed to fetch missing objects, repository configuration could cause Git to run a program with the prompt user's privileges. The reduced-trust handling in 1.27.0 left this query reachable.\n\nStarship 1.28.0 computes ahead/behind counts locally for ordinary repositories and disables lazy fetching and Git transports in its command wrapper.\n\nReported by [Naren Adithya](https://github.com/NarenAdithya14). Fix developed by [Byron](https://github.com/Byron).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "starship",
+          "purl": "pkg:cargo/starship"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "code-execution"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.23.0"
+              },
+              {
+                "fixed": "1.28.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/starship"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0652.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/starship/starship/commit/b9432ccbf0b86e3be8598361c54450a4485e1aca"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/starship/starship/security/advisories/GHSA-pm3v-fg6w-qmc6"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0654",
+    "modified": "2026-12-07T09:18:22Z",
+    "published": "2026-12-06T12:00:00Z",
+    "aliases": [
+      "GHSA-xx2g-fvcw-25r5"
+    ],
+    "related": [],
+    "summary": "Starship renders terminal controls from untrusted prompt text",
+    "details": "When Starship rendered the prompt or emitted certain diagnostics, text from a directory name or project metadata could reach the terminal with embedded control characters. A terminal could interpret those characters as commands. The resulting effects depend on the terminal and its settings and can include clipboard modification.\n\nStarship 1.28.0 sanitizes untrusted text before displaying it. The earliest published beta already rendered directory names and package versions without this protection.\n\nReported by [knutmj](https://github.com/knutmj) and [TemppVariable](https://github.com/TemppVariable). Fix developed by [philocalyst](https://github.com/philocalyst) and [davidkna](https://github.com/davidkna).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "starship",
+          "purl": "pkg:cargo/starship"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "1.28.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/starship"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0654.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/starship/starship/commit/34258e45f7e76d4080ddda0fbf7d393918fea67e"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/starship/starship/security/advisories/GHSA-xx2g-fvcw-25r5"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0655",
+    "modified": "2026-12-07T09:18:22Z",
+    "published": "2026-10-17T12:00:00Z",
+    "aliases": [
+      "GHSA-x486-6jjc-phfp"
+    ],
+    "related": [],
+    "summary": "Starship package metadata reads can consume unbounded memory",
+    "details": "When rendering the package module, Starship could follow a symlink in project metadata and read its target into memory without a size limit. On Unix, a target that continuously supplies data can prevent prompt rendering from completing and exhaust memory. The report confirmed the behavior on Unix. Windows was not assessed.\n\nStarship 1.27.0 bounds metadata reads. The earliest published beta already used unbounded reads for package metadata.\n\nReported by [miguelcsx](https://github.com/miguelcsx). Fix developed by [davidkna](https://github.com/davidkna).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "starship",
+          "purl": "pkg:cargo/starship"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "1.27.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/starship"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0655.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/starship/starship/commit/187e183ab6441abfb88f46349f03a504b7f64ee6"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/starship/starship/security/advisories/GHSA-x486-6jjc-phfp"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0653",
+    "modified": "2026-12-07T09:18:22Z",
+    "published": "2026-10-17T12:00:00Z",
+    "aliases": [
+      "GHSA-679r-jwc5-r5m3"
+    ],
+    "related": [],
+    "summary": "Starship Git commands bypass repository ownership checks",
+    "details": "Starship passed an explicit Git directory to external Git commands while rendering the prompt. This bypassed Git's repository ownership check and could allow commands configured in a repository owned by another user to run with the prompt user's privileges.\n\nThe `git_metrics` path was present from 1.1.0 and requires enabling that module. The shared `exec_git` path expanded exposure in 1.17.0, including through `git_status`. Starship 1.27.0 gates sensitive Git operations on repository trust. Upgrade to 1.28.0 or later for the separate lazy-fetch issue, GHSA-pm3v-fg6w-qmc6.\n\nReported by [GeorgeFlerovsky](https://github.com/GeorgeFlerovsky). Fix developed by [Byron](https://github.com/Byron).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "starship",
+          "purl": "pkg:cargo/starship"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "code-execution"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "1.1.0"
+              },
+              {
+                "fixed": "1.27.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/starship"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0653.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/starship/starship/commit/db847dd5915bd8804eee96af30c2fd851a238ca8"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/starship/starship/security/advisories/GHSA-679r-jwc5-r5m3"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2024-0446",
     "modified": "2026-10-12T17:47:59Z",
     "published": "2024-07-26T12:00:00Z",
