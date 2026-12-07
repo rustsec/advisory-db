@@ -1,0 +1,79 @@
+{
+  "id": "RUSTSEC-2026-0658",
+  "modified": "2026-12-07T13:59:19Z",
+  "published": "2026-12-07T12:00:00Z",
+  "aliases": [
+    "GHSA-xgr3-5r42-qpg4"
+  ],
+  "related": [],
+  "summary": "Archive extraction can write outside the destination through symlink entries",
+  "details": "`uncompress_archive` and `uncompress_archive_with_encoding` (and their\n`futures_support` and `tokio_support` versions) reject entry names that\ncontain `..`, but they do not stop extraction through a symlink. An archive\ncan first add a symlink entry that points outside the destination directory,\nfor example `link -> ../outside`, and then an entry such as `link/payload`.\nNeither name contains `..`, so both entries are accepted, and the file is\nwritten through the symlink, outside the destination. A hardlink entry with\nthe target `link/secret` makes a hardlink in the destination to a file outside\nit in the same way.\n\nThe result is that an attacker who supplies the archive can create or\noverwrite files with the permissions of the process that extracts it.\n\nOn Windows, an entry name with a drive or UNC prefix (such as `C:\\`) also\nreplaced the destination directory.\n\nThe fix in 0.16.2 sets `ARCHIVE_EXTRACT_SECURE_SYMLINKS` and\n`ARCHIVE_EXTRACT_SECURE_NODOTDOT` on the libarchive disk writer, rejects an\nentry when an existing parent directory in its path (or any component of a\nhardlink target) is a symlink, and rejects entry names with a root or prefix\ncomponent.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "compress-tools",
+        "purl": "pkg:cargo/compress-tools"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": [
+            "compress_tools::futures_support::uncompress_archive",
+            "compress_tools::futures_support::uncompress_archive_with_encoding",
+            "compress_tools::tokio_support::uncompress_archive",
+            "compress_tools::tokio_support::uncompress_archive_with_encoding",
+            "compress_tools::uncompress_archive",
+            "compress_tools::uncompress_archive_with_encoding"
+          ]
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "privilege-escalation"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "0.16.2"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/compress-tools"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0658.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/OSSystems/compress-tools-rs/commit/dba0a572e991623c3d011c8c665a642fdeceb5ca"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
