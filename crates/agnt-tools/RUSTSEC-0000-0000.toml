@@ -1,0 +1,56 @@
+[advisory]
+id = "RUSTSEC-0000-0000"
+package = "agnt-tools"
+date = "2026-12-09"
+url = "https://github.com/hmbldv/agnt/issues/1"
+title = "Rust4Shell: SSRF protection bypass via RFC 6598 CGNAT address range in SsrfResolver"
+description = """
+`SsrfResolver::validate_addrs()` in agnt-tools uses `Ipv4Addr::is_private()`,
+`is_link_local()`, and `is_broadcast()` to classify IPv4 addresses as internal.
+Rust's standard library `Ipv4Addr::is_private()` covers only RFC 1918:
+10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+
+RFC 6598 Shared Address Space (100.64.0.0/10), assigned by IANA for
+carrier-grade NAT (CGNAT), is not covered by any of the three predicates.
+For any address in 100.64.0.0-100.127.255.255, all checks return `false`
+and `validate_addrs()` returns `Ok(())`, allowing the outbound request.
+
+This includes the Alibaba Cloud ECS Instance Metadata Service at
+100.100.100.200, which exposes RAM role credentials (AccessKeyId,
+AccessKeySecret, SecurityToken) with the instance's IAM permissions.
+
+The code includes an explicit hardcoded block for 169.254.169.254
+(AWS/Azure/GCP IMDS) but has no corresponding check for 100.100.100.200.
+The library's THREAT_MODEL.md does not mention RFC 6598 or CGNAT.
+The doc comment's claim to block all internal ranges is inaccurate.
+
+The vulnerability was introduced in 0.3.1 (2026-04-12) when SsrfResolver
+was added. The 0.3.3 security patch (2026-04-19) addressed a DoS issue
+but did not close this gap.
+
+Recommended fix - add explicit CGNAT check before existing block:
+```rust
+let octets = v4.octets();
+let is_cgnat = octets[0] == 100 && (octets[1] & 0xC0) == 64;
+if v4.is_private() || v4.is_link_local() || v4.is_broadcast() || is_cgnat {
+    return Err(...);
+}
+```
+"""
+
+cvss = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+keywords = ["ssrf", "cgnat", "rfc6598", "imds", "cloud-metadata"]
+
+references = [
+    "https://github.com/hmbldv/agnt/issues/1",
+    "https://www.rfc-editor.org/rfc/rfc6598",
+    "https://doc.rust-lang.org/std/net/struct.Ipv4Addr.html#method.is_private",
+    "https://crates.io/crates/agnt-tools",
+]
+
+[versions]
+patched = []
+unaffected = ["< 0.3.1"]
+
+[affected]
+functions = { "agnt_tools::ssrf::SsrfResolver::validate_addrs" = [">= 0.3.1"] }
