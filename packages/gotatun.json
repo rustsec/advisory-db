@@ -1,0 +1,82 @@
+[
+  {
+    "id": "RUSTSEC-2026-0663",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-04T12:00:00Z",
+    "aliases": [
+      "CVE-2026-144412"
+    ],
+    "related": [],
+    "summary": "gotatun: oversized UDP datagram stops inbound processing on Windows",
+    "details": "`gotatun` is the WireGuard tunnel implementation used by Mullvad. On Windows,\nthe default transport feeds incoming datagrams into a 4096-byte packet buffer.\n\nWhen a datagram exceeds that buffer, Windows reports `WSAEMSGSIZE`. The receive\nworker propagates this error instead of dropping the datagram, so the producer\ntask exits. After queued packets drain, the closed channel becomes a consumer\nerror, and the device receive loop ends successfully before the offending\ninput reaches packet verification. That exit bypasses fatal-error handling and\ndoes not restart reception.\n\nThe result is that an unauthenticated sender able to deliver one oversized UDP\ndatagram can stop inbound processing for every peer on the device. Reception\nonly resumes when the application rebuilds the connection. The optional\n`windows-gro` path uses a larger batch buffer and is not affected; Linux uses\na different receive implementation. Network filtering that blocks oversized\ndatagrams prevents delivery.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "gotatun",
+          "purl": "pkg:cargo/gotatun"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.10.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/gotatun"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0663.html"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/mullvad/gotatun/pull/200"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]

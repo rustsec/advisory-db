@@ -1,5 +1,336 @@
 [
   {
+    "id": "RUSTSEC-2026-0666",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-09T12:00:00Z",
+    "aliases": [
+      "GHSA-gmj6-vvh3-fc3j"
+    ],
+    "related": [],
+    "summary": "Quadratic conversion of line endings allows denial of service",
+    "details": "Converting the LF line endings of a `String` body to CRLF takes a time that\ngrows with the square of the number of lines. An attacker who can choose the\ntext of a message, like the one of a contact form, can keep a CPU core busy for\nabout 13 seconds with 1 MB of line feeds.\n\nBodies given as bytes are not affected.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.10.0-beta.4"
+              },
+              {
+                "fixed": "0.11.26"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0666.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/77556cb3c355b15e0b85bc34a5dd257540aed738"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0668",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-09T12:00:00Z",
+    "aliases": [
+      "GHSA-78ph-rwjq-v9cp"
+    ],
+    "related": [],
+    "summary": "CR and LF in custom header names allow header injection",
+    "details": "`HeaderName::new_from_ascii` accepts a name with a CR or LF in it. An attacker\nwho can choose the name of a header can have its value sent under another header\nof their choice, or end the headers there and put text of their own at the start\nof the body.\n\nApplications that don't take header names from untrusted input are not\nexposed.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.10.0-beta.4"
+              },
+              {
+                "fixed": "0.11.26"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0668.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/5d9518476d5e8eb78bda82db7fad71302562d1eb"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0665",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-09T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
+    "details": "An attacker who can choose the id given to `FileTransport::read` or\n`AsyncFileTransport::read` can have it read the `.eml` and `.json` files of that\nname anywhere on the file system, like the emails and envelopes that another\nfile transport wrote to another directory.\n\nApplications that don't pass ids from untrusted input to `read` are not\nexposed. `read` is only available with the `file-transport-envelope` feature.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "file-disclosure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.10.0-beta.1"
+              },
+              {
+                "fixed": "0.11.26"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0665.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0667",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-09T12:00:00Z",
+    "aliases": [
+      "GHSA-8wxc-r622-4fhx"
+    ],
+    "related": [],
+    "summary": "Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection",
+    "details": "On `wasm32-unknown-unknown` and `wasm64-unknown-unknown` the boundaries of\nmultipart messages are the same in every run. An attacker who can choose the\ntext of one part, like the plain text of a `multipart/alternative`, can end it\nwith the boundary and add parts of their own, like an HTML part that mail\nclients show in place of the real one. Generated `Message-ID`s are the same in\nevery run too.\n\nApplications built for other targets, or that enable the `js` feature of\n`fastrand` themselves, are not exposed.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.11.0"
+              },
+              {
+                "fixed": "0.11.26"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0667.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/5fe0d818c17b0680139969720bfa40ec0885b8e8"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0669",
+    "modified": "2026-12-10T08:44:54Z",
+    "published": "2026-12-09T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Line breaks in SMTP command arguments allow SMTP command injection",
+    "details": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.11.26"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0669.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0561",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
