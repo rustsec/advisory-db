@@ -97,11 +97,11 @@
     
         
     
-    <a href="/advisories/RUSTSEC-2026-0298.html">
-      RUSTSEC-2026-0298: Vulnerability in unicycle
+    <a href="/advisories/RUSTSEC-2026-0300.html">
+      RUSTSEC-2026-0300: Vulnerability in skiplist
     </a>
   </h3>
-  <span><p>Use-after-free when a future's <code>Drop</code> panics while the container is dropped</p>
+  <span><p>Use-after-free in <code>clear</code> and <code>retain</code> when an element's <code>Drop</code> panics</p>
 </span>
   
 </li>
@@ -116,11 +116,11 @@
     
         
     
-    <a href="/advisories/RUSTSEC-2026-0300.html">
-      RUSTSEC-2026-0300: Vulnerability in skiplist
+    <a href="/advisories/RUSTSEC-2026-0298.html">
+      RUSTSEC-2026-0298: Vulnerability in unicycle
     </a>
   </h3>
-  <span><p>Use-after-free in <code>clear</code> and <code>retain</code> when an element's <code>Drop</code> panics</p>
+  <span><p>Use-after-free when a future's <code>Drop</code> panics while the container is dropped</p>
 </span>
   
 </li>
@@ -135,11 +135,11 @@
     
         
     
-    <a href="/advisories/RUSTSEC-2026-0292.html">
-      RUSTSEC-2026-0292: Vulnerability in imbl-sized-chunks
+    <a href="/advisories/RUSTSEC-2026-0291.html">
+      RUSTSEC-2026-0291: Vulnerability in owned-alloc
     </a>
   </h3>
-  <span><p>Double free / use-after-free in <code>Chunk</code> and <code>InlineArray</code> removal methods when an element's <code>Drop</code> panics</p>
+  <span><p>Double free in <code>OwnedAlloc::drop_in_place</code> when the contained value's <code>Drop</code> panics</p>
 </span>
   
 </li>
@@ -173,11 +173,11 @@
     
         
     
-    <a href="/advisories/RUSTSEC-2026-0291.html">
-      RUSTSEC-2026-0291: Vulnerability in owned-alloc
+    <a href="/advisories/RUSTSEC-2026-0292.html">
+      RUSTSEC-2026-0292: Vulnerability in imbl-sized-chunks
     </a>
   </h3>
-  <span><p>Double free in <code>OwnedAlloc::drop_in_place</code> when the contained value's <code>Drop</code> panics</p>
+  <span><p>Double free / use-after-free in <code>Chunk</code> and <code>InlineArray</code> removal methods when an element's <code>Drop</code> panics</p>
 </span>
   
 </li>
@@ -295,11 +295,11 @@
           <span class="tag info">INFO</span>
         
     
-    <a href="/advisories/RUSTSEC-2026-0256.html">
-      RUSTSEC-2026-0256: Unsoundness in circular-buffer
+    <a href="/advisories/RUSTSEC-2026-0255.html">
+      RUSTSEC-2026-0255: Unsoundness in sized-chunks
     </a>
   </h3>
-  <span><p>Panic-safety unsoundness in <code>truncate_back</code>, <code>truncate_front</code>, <code>clear</code>, and <code>extend_from_slice</code> (use-after-free / double-free)</p>
+  <span><p>Panic-safety unsoundness in <code>Chunk</code>, <code>RingBuffer</code>, and <code>InlineArray</code> (use-after-free / double-free)</p>
 </span>
   
 </li>
@@ -316,11 +316,11 @@
           <span class="tag info">INFO</span>
         
     
-    <a href="/advisories/RUSTSEC-2026-0255.html">
-      RUSTSEC-2026-0255: Unsoundness in sized-chunks
+    <a href="/advisories/RUSTSEC-2026-0256.html">
+      RUSTSEC-2026-0256: Unsoundness in circular-buffer
     </a>
   </h3>
-  <span><p>Panic-safety unsoundness in <code>Chunk</code>, <code>RingBuffer</code>, and <code>InlineArray</code> (use-after-free / double-free)</p>
+  <span><p>Panic-safety unsoundness in <code>truncate_back</code>, <code>truncate_front</code>, <code>clear</code>, and <code>extend_from_slice</code> (use-after-free / double-free)</p>
 </span>
   
 </li>
@@ -421,27 +421,6 @@
           <span class="tag info">INFO</span>
         
     
-    <a href="/advisories/RUSTSEC-2026-0115.html">
-      RUSTSEC-2026-0115: Unsoundness in imageproc
-    </a>
-  </h3>
-  <span><p>Fragile bounds check when sampling from image</p>
-</span>
-  
-</li>
-      
-      <li>
-  <time datetime="2026-05-01">
-    May  1, 2026
-  </time>
-
-  
-  <h3>
-    
-        
-          <span class="tag info">INFO</span>
-        
-    
     <a href="/advisories/RUSTSEC-2026-0116.html">
       RUSTSEC-2026-0116: Unsoundness in imageproc
     </a>
@@ -465,6 +444,27 @@
     
     <a href="/advisories/RUSTSEC-2026-0117.html">
       RUSTSEC-2026-0117: Unsoundness in imageproc
+    </a>
+  </h3>
+  <span><p>Fragile bounds check when sampling from image</p>
+</span>
+  
+</li>
+      
+      <li>
+  <time datetime="2026-05-01">
+    May  1, 2026
+  </time>
+
+  
+  <h3>
+    
+        
+          <span class="tag info">INFO</span>
+        
+    
+    <a href="/advisories/RUSTSEC-2026-0115.html">
+      RUSTSEC-2026-0115: Unsoundness in imageproc
     </a>
   </h3>
   <span><p>Fragile bounds check when sampling from image</p>
@@ -811,16 +811,10 @@
   </time>
 
   
-  <h3>
-    
-      <span class="tag critical">CRITICAL</span>
-      
-    <a href="/advisories/RUSTSEC-2021-0045.html">
-      RUSTSEC-2021-0045: Vulnerability in adtensor
-    </a>
-  </h3>
-  <span><p>FromIterator implementation for Vector/Matrix can drop uninitialized memory</p>
-</span>
+  <h3><a class="withdrawn" href="/advisories/RUSTSEC-2021-0046.html">
+      RUSTSEC-2021-0046
+  </a></h3>
+  (withdrawn advisory)
   
 </li>
       
@@ -830,28 +824,15 @@
   </time>
 
   
-  <h3><a class="withdrawn" href="/advisories/RUSTSEC-2021-0046.html">
-      RUSTSEC-2021-0046
-  </a></h3>
-  (withdrawn advisory)
-  
-</li>
-      
-      <li>
-  <time datetime="2021-03-26">
-    March 26, 2021
-  </time>
-
-  
   <h3>
     
-      <span class="tag high">HIGH</span>
+      <span class="tag critical">CRITICAL</span>
       
-    <a href="/advisories/RUSTSEC-2021-0042.html">
-      RUSTSEC-2021-0042: Vulnerability in insert_many
+    <a href="/advisories/RUSTSEC-2021-0045.html">
+      RUSTSEC-2021-0045: Vulnerability in adtensor
     </a>
   </h3>
-  <span><p>insert_many can drop elements twice on panic</p>
+  <span><p>FromIterator implementation for Vector/Matrix can drop uninitialized memory</p>
 </span>
   
 </li>
@@ -895,6 +876,25 @@
 </li>
       
       <li>
+  <time datetime="2021-03-26">
+    March 26, 2021
+  </time>
+
+  
+  <h3>
+    
+      <span class="tag high">HIGH</span>
+      
+    <a href="/advisories/RUSTSEC-2021-0042.html">
+      RUSTSEC-2021-0042: Vulnerability in insert_many
+    </a>
+  </h3>
+  <span><p>insert_many can drop elements twice on panic</p>
+</span>
+  
+</li>
+      
+      <li>
   <time datetime="2021-03-03">
     March  3, 2021
   </time>
@@ -909,25 +909,6 @@
     </a>
   </h3>
   <span><p>push_cloned can drop uninitialized memory or double free on panic</p>
-</span>
-  
-</li>
-      
-      <li>
-  <time datetime="2021-03-02">
-    March  2, 2021
-  </time>
-
-  
-  <h3>
-    
-      <span class="tag critical">CRITICAL</span>
-      
-    <a href="/advisories/RUSTSEC-2021-0032.html">
-      RUSTSEC-2021-0032: Vulnerability in byte_struct
-    </a>
-  </h3>
-  <span><p>Deserializing an array can drop uninitialized memory on panic</p>
 </span>
   
 </li>
@@ -966,6 +947,25 @@
     </a>
   </h3>
   <span><p>move_elements can double-free objects on panic</p>
+</span>
+  
+</li>
+      
+      <li>
+  <time datetime="2021-03-02">
+    March  2, 2021
+  </time>
+
+  
+  <h3>
+    
+      <span class="tag critical">CRITICAL</span>
+      
+    <a href="/advisories/RUSTSEC-2021-0032.html">
+      RUSTSEC-2021-0032: Vulnerability in byte_struct
+    </a>
+  </h3>
+  <span><p>Deserializing an array can drop uninitialized memory on panic</p>
 </span>
   
 </li>

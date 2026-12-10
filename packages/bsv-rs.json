@@ -80,19 +80,19 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0501",
+    "id": "RUSTSEC-2026-0499",
     "modified": "2026-11-12T07:53:20Z",
-    "published": "2026-11-12T12:00:00Z",
+    "published": "2026-11-11T12:00:00Z",
     "aliases": [
-      "GHSA-cwxv-4866-5gq2"
+      "GHSA-9c8r-76f3-m426"
     ],
     "related": [],
-    "summary": "Shamir backup recovery accepts a share at x = 0, so a supplied share can substitute the recovered private key",
-    "details": "`KeyShares::from_backup_format` (the Shamir backup share reader, public since\n0.2.0, the crate's first release) accepted a share whose x coordinate is 0,\nand `KeyShares::recover_private_key` interpolates the shares at x = 0 to\nrecover the key. At an x of 0 the interpolation answers that share's y value\nalone, so an attacker who supplies one share in that form — with the share's\nintegrity tag ground to match the honest set's — chooses the recovered key\noutright. The non-canonical zero x = p works the same way, and a repeated x\npast the threshold window also passed.\n\nAn application that recovers a Shamir backup from shares it did not produce —\na custodian's medium, a share pasted by hand, a set restored from another\nwriter — could be handed the attacker's key as the recovered one. A set the\ncrate's own writer produces never carries such a share; the door is the\nreader.\n\n0.8.7 refuses such a set before interpolating (the 0.9 line's next prerelease\ncarries the same refusal). Where upgrading is not possible, before recovering\nsplit each share on `.` into four fields, base58-decode the x field, and\nrefuse the set if it decodes to zero (the one-character field `1`, or a value\nat or above the field prime) or if two shares carry the same x.",
+    "summary": "Signature::from_der reads a signature with bytes after it, a wrong sequence length or an unneeded zero as the signature",
+    "details": "`Signature::from_der` read a DER-encoded ECDSA signature leniently. It read as\nthe signature: the signature followed by other bytes; a sequence length\nshorter than its contents, or longer with bytes after them (a length byte with\nits high bit set among them); and an R or S preceded by a zero byte it did not\nneed. It read a lone-zero R or S as zero.\n\n`messages::verify`, `compat::bsm::verify_message_der`,\n`auth::Certificate::verify`, `auth::VerifiableCertificate::verify`,\n`wallet::ProtoWallet::verify_signature` and\n`kvstore::KVStoreInterpreter::verify_signature` read through it, and each\nverified such a form of a valid signature. Given one signature a key holder\nmade, anyone could produce other byte strings that verify as that signature\nover the same data. No form verifies over other data: an application that acts\non the verdict alone is not affected; one that compares, hashes or stores a\nsignature's bytes is.\n\n0.8.6 refuses each form as `Error::InvalidSignature`. A signature's bytes are\nstill not unique after the patch: the same signature with S replaced by n - S\nverifies, so an application that keys on the bytes also requires\n`Signature::is_low_s()`.",
     "severity": [
       {
         "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
       }
     ],
     "affected": [
@@ -107,8 +107,15 @@
             "arch": [],
             "os": [],
             "functions": [
-              "bsv_rs::primitives::bsv::shamir::KeyShares::from_backup_format",
-              "bsv_rs::primitives::bsv::shamir::KeyShares::recover_private_key"
+              "bsv_rs::auth::Certificate::verify",
+              "bsv_rs::auth::VerifiableCertificate::verify",
+              "bsv_rs::auth::utils::validate_certificate_encoding",
+              "bsv_rs::compat::bsm::verify_message_der",
+              "bsv_rs::kvstore::KVStoreInterpreter::verify_signature",
+              "bsv_rs::messages::verify",
+              "bsv_rs::primitives::bsv::TransactionSignature::from_checksig_format",
+              "bsv_rs::primitives::ec::Signature::from_der",
+              "bsv_rs::wallet::ProtoWallet::verify_signature"
             ]
           },
           "affected_functions": null
@@ -117,7 +124,7 @@
           "categories": [
             "crypto-failure"
           ],
-          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
           "informational": null
         },
         "ranges": [
@@ -128,7 +135,7 @@
                 "introduced": "0.0.0-0"
               },
               {
-                "fixed": "0.8.7"
+                "fixed": "0.8.6"
               },
               {
                 "introduced": "0.9.0-beta.1"
@@ -149,15 +156,19 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0501.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0499.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/Calhooon/bsv-rs/blob/v0.8.7/CHANGELOG.md"
+        "url": "https://github.com/Calhooon/bsv-rs/blob/v0.8.6/CHANGELOG.md"
       },
       {
         "type": "REPORT",
-        "url": "https://github.com/Calhooon/bsv-rs/issues/854"
+        "url": "https://github.com/Calhooon/bsv-rs/issues/842"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/Calhooon/bsv-rs/pull/846"
       }
     ],
     "database_specific": {
@@ -342,19 +353,19 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0499",
+    "id": "RUSTSEC-2026-0501",
     "modified": "2026-11-12T07:53:20Z",
-    "published": "2026-11-11T12:00:00Z",
+    "published": "2026-11-12T12:00:00Z",
     "aliases": [
-      "GHSA-9c8r-76f3-m426"
+      "GHSA-cwxv-4866-5gq2"
     ],
     "related": [],
-    "summary": "Signature::from_der reads a signature with bytes after it, a wrong sequence length or an unneeded zero as the signature",
-    "details": "`Signature::from_der` read a DER-encoded ECDSA signature leniently. It read as\nthe signature: the signature followed by other bytes; a sequence length\nshorter than its contents, or longer with bytes after them (a length byte with\nits high bit set among them); and an R or S preceded by a zero byte it did not\nneed. It read a lone-zero R or S as zero.\n\n`messages::verify`, `compat::bsm::verify_message_der`,\n`auth::Certificate::verify`, `auth::VerifiableCertificate::verify`,\n`wallet::ProtoWallet::verify_signature` and\n`kvstore::KVStoreInterpreter::verify_signature` read through it, and each\nverified such a form of a valid signature. Given one signature a key holder\nmade, anyone could produce other byte strings that verify as that signature\nover the same data. No form verifies over other data: an application that acts\non the verdict alone is not affected; one that compares, hashes or stores a\nsignature's bytes is.\n\n0.8.6 refuses each form as `Error::InvalidSignature`. A signature's bytes are\nstill not unique after the patch: the same signature with S replaced by n - S\nverifies, so an application that keys on the bytes also requires\n`Signature::is_low_s()`.",
+    "summary": "Shamir backup recovery accepts a share at x = 0, so a supplied share can substitute the recovered private key",
+    "details": "`KeyShares::from_backup_format` (the Shamir backup share reader, public since\n0.2.0, the crate's first release) accepted a share whose x coordinate is 0,\nand `KeyShares::recover_private_key` interpolates the shares at x = 0 to\nrecover the key. At an x of 0 the interpolation answers that share's y value\nalone, so an attacker who supplies one share in that form — with the share's\nintegrity tag ground to match the honest set's — chooses the recovered key\noutright. The non-canonical zero x = p works the same way, and a repeated x\npast the threshold window also passed.\n\nAn application that recovers a Shamir backup from shares it did not produce —\na custodian's medium, a share pasted by hand, a set restored from another\nwriter — could be handed the attacker's key as the recovered one. A set the\ncrate's own writer produces never carries such a share; the door is the\nreader.\n\n0.8.7 refuses such a set before interpolating (the 0.9 line's next prerelease\ncarries the same refusal). Where upgrading is not possible, before recovering\nsplit each share on `.` into four fields, base58-decode the x field, and\nrefuse the set if it decodes to zero (the one-character field `1`, or a value\nat or above the field prime) or if two shares carry the same x.",
     "severity": [
       {
         "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
       }
     ],
     "affected": [
@@ -369,15 +380,8 @@
             "arch": [],
             "os": [],
             "functions": [
-              "bsv_rs::auth::Certificate::verify",
-              "bsv_rs::auth::VerifiableCertificate::verify",
-              "bsv_rs::auth::utils::validate_certificate_encoding",
-              "bsv_rs::compat::bsm::verify_message_der",
-              "bsv_rs::kvstore::KVStoreInterpreter::verify_signature",
-              "bsv_rs::messages::verify",
-              "bsv_rs::primitives::bsv::TransactionSignature::from_checksig_format",
-              "bsv_rs::primitives::ec::Signature::from_der",
-              "bsv_rs::wallet::ProtoWallet::verify_signature"
+              "bsv_rs::primitives::bsv::shamir::KeyShares::from_backup_format",
+              "bsv_rs::primitives::bsv::shamir::KeyShares::recover_private_key"
             ]
           },
           "affected_functions": null
@@ -386,7 +390,7 @@
           "categories": [
             "crypto-failure"
           ],
-          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
           "informational": null
         },
         "ranges": [
@@ -397,7 +401,7 @@
                 "introduced": "0.0.0-0"
               },
               {
-                "fixed": "0.8.6"
+                "fixed": "0.8.7"
               },
               {
                 "introduced": "0.9.0-beta.1"
@@ -418,19 +422,15 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0499.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0501.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/Calhooon/bsv-rs/blob/v0.8.6/CHANGELOG.md"
+        "url": "https://github.com/Calhooon/bsv-rs/blob/v0.8.7/CHANGELOG.md"
       },
       {
         "type": "REPORT",
-        "url": "https://github.com/Calhooon/bsv-rs/issues/842"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/Calhooon/bsv-rs/pull/846"
+        "url": "https://github.com/Calhooon/bsv-rs/issues/854"
       }
     ],
     "database_specific": {

@@ -1,5 +1,72 @@
 [
   {
+    "id": "RUSTSEC-2026-0561",
+    "modified": "2026-11-18T09:14:42Z",
+    "published": "2026-11-17T12:00:00Z",
+    "aliases": [],
+    "related": [
+      "RUSTSEC-2021-0069"
+    ],
+    "summary": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
+    "details": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.11.24"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0561.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0565",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
@@ -67,15 +134,13 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0561",
+    "id": "RUSTSEC-2026-0564",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
     "aliases": [],
-    "related": [
-      "RUSTSEC-2021-0069"
-    ],
-    "summary": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
-    "details": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+    "related": [],
+    "summary": "Panic on a mailbox display name containing CR or LF allows denial of service",
+    "details": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
     "severity": [],
     "affected": [
       {
@@ -94,7 +159,7 @@
         },
         "database_specific": {
           "categories": [
-            "format-injection"
+            "denial-of-service"
           ],
           "cvss": null,
           "informational": null
@@ -104,7 +169,7 @@
             "type": "SEMVER",
             "events": [
               {
-                "introduced": "0.0.0-0"
+                "introduced": "0.10.0-rc.5"
               },
               {
                 "fixed": "0.11.24"
@@ -122,11 +187,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0561.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0564.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d"
+        "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe"
       }
     ],
     "database_specific": {
@@ -204,13 +269,15 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0564",
+    "id": "RUSTSEC-2026-0563",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
-    "aliases": [],
+    "aliases": [
+      "GHSA-62w5-58xq-p27j"
+    ],
     "related": [],
-    "summary": "Panic on a mailbox display name containing CR or LF allows denial of service",
-    "details": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
+    "summary": "Messages for an address with a quoted local part are sent to a different address",
+    "details": "A message whose sender or recipient has a quoted local part is sent with a\ndifferent address in its envelope than the one the application was given:\n`\"d \"@example.com` becomes `d@example.com`. Someone who can choose such an\naddress can have a message delivered to another mailbox than the one the\napplication validated.\n\nAddresses without a quoted local part are not affected.",
     "severity": [],
     "affected": [
       {
@@ -229,7 +296,7 @@
         },
         "database_specific": {
           "categories": [
-            "denial-of-service"
+            "privilege-escalation"
           ],
           "cvss": null,
           "informational": null
@@ -239,7 +306,7 @@
             "type": "SEMVER",
             "events": [
               {
-                "introduced": "0.10.0-rc.5"
+                "introduced": "0.11.0"
               },
               {
                 "fixed": "0.11.24"
@@ -257,11 +324,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0564.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0563.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe"
+        "url": "https://github.com/lettre/lettre/commit/f4d5abc67072c5f35c5cccac6370e94a842cb26c"
       }
     ],
     "database_specific": {
@@ -334,73 +401,6 @@
       {
         "type": "WEB",
         "url": "https://github.com/lettre/lettre/commit/b404122f1b51cdfa32662661849aa3a22e02af38"
-      }
-    ],
-    "database_specific": {
-      "license": "CC0-1.0"
-    }
-  },
-  {
-    "id": "RUSTSEC-2026-0563",
-    "modified": "2026-11-18T09:14:42Z",
-    "published": "2026-11-17T12:00:00Z",
-    "aliases": [
-      "GHSA-62w5-58xq-p27j"
-    ],
-    "related": [],
-    "summary": "Messages for an address with a quoted local part are sent to a different address",
-    "details": "A message whose sender or recipient has a quoted local part is sent with a\ndifferent address in its envelope than the one the application was given:\n`\"d \"@example.com` becomes `d@example.com`. Someone who can choose such an\naddress can have a message delivered to another mailbox than the one the\napplication validated.\n\nAddresses without a quoted local part are not affected.",
-    "severity": [],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "lettre",
-          "purl": "pkg:cargo/lettre"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [
-            "privilege-escalation"
-          ],
-          "cvss": null,
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.11.0"
-              },
-              {
-                "fixed": "0.11.24"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/lettre"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0563.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/f4d5abc67072c5f35c5cccac6370e94a842cb26c"
       }
     ],
     "database_specific": {
