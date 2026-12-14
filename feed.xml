@@ -408,6 +408,303 @@ before truncating. The fix was released in 0.10.0.&lt;/p&gt;
 
     
     &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0675: Vulnerability in ecdsa</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0675.html</id><updated>2026-12-14T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0675.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0675: Vulnerability in ecdsa"/><published>2026-12-14T12:00:00+00:00</published><summary xml:lang="en">P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/ecdsa/RUSTSEC-2026-0675.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/ecdsa/RUSTSEC-2026-0675.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0675&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0675
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-09&quot;&gt;
+          December  9, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-14&quot;&gt;
+          December 14, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/ecdsa.html&quot;&gt;ecdsa&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/ecdsa&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/ecdsa.html&quot;&gt;#ecdsa&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/p521.html&quot;&gt;#p521&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/prehash.html&quot;&gt;#prehash&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/nonce-reuse.html&quot;&gt;#nonce-reuse&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/key-recovery.html&quot;&gt;#key-recovery&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/RustCrypto/signatures/issues/1450&quot;&gt;
+              https://github.com/RustCrypto/signatures/issues/1450
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/RustCrypto/signatures/pull/1451&quot;&gt;
+              https://github.com/RustCrypto/signatures/pull/1451
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/RustCrypto/elliptic-curves/pull/2010&quot;&gt;
+              https://github.com/RustCrypto/elliptic-curves/pull/2010
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/RustCrypto/signatures/security/advisories/GHSA-q4jv-mw9p-7hvp&quot;&gt;
+              https://github.com/RustCrypto/signatures/security/advisories/GHSA-q4jv-mw9p-7hvp
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;related&quot;&gt;Related&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://rustsec.org/advisories/RUSTSEC-2026-0662&quot;&gt;RUSTSEC-2026-0662&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;7.4 &lt;span class=&quot;tag high&quot;&gt;
+        HIGH
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N&quot;&gt;CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.17.1&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;unaffected&quot;&gt;Unaffected&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.17.0-rc.23&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;h2&gt;Summary&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;ecdsa&lt;/code&gt; 0.17.0 converts a prehash to the message scalar $z$ with the wrong bit
+window. For a curve whose order is not a whole number of bytes — in practice
+only NIST P-521, with a 521-bit order over 66-byte field elements — the
+conversion &lt;code&gt;bytes2scalar&lt;/code&gt; keeps the &lt;strong&gt;low&lt;/strong&gt; 521 bits of the first 66 bytes of
+the prehash:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-rust&quot;&gt;// ecdsa 0.17.0, src/hazmat.rs, bytes2scalar
+let n_bits = C::ORDER.bits();            // 521
+let n_bytes = usize::try_from(n_bits.div_ceil(8)).unwrap(); // 66
+if bytes.len() &amp;gt; n_bytes { bytes = &amp;amp;bytes[..n_bytes]; }
+&amp;lt;Scalar&amp;lt;C&amp;gt; as Reduce&amp;lt;C::Uint&amp;gt;&amp;gt;::reduce(
+    &amp;amp;C::Uint::from_be_slice_truncated(bytes, n_bits), // keeps the low 521 bits
+)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;FIPS 186-5 / SEC1 4.1.3 / RFC 6979 &lt;code&gt;bits2int&lt;/code&gt; keep the &lt;strong&gt;leftmost&lt;/strong&gt; 521 bits,
+i.e. the top 521 bits of the 528-bit value. The &lt;code&gt;rfc6979&lt;/code&gt; crate itself
+implements &lt;code&gt;bits2int&lt;/code&gt; correctly, so within one signature the nonce $k$ is
+derived from the leftmost 521 bits while the signed scalar $z$ comes from the
+low 521 bits.&lt;/p&gt;
+&lt;p&gt;The two windows agree on bits 7..520 and differ on bits 0..6 and 521..527.
+Consequently, two distinct 66-byte prehashes that agree in their leftmost 521
+bits (they differ only in the low 7 bits of the 528-bit value, i.e. the low
+seven bits of the last byte) produce the &lt;strong&gt;same&lt;/strong&gt; deterministic nonce $k$ but
+&lt;strong&gt;different&lt;/strong&gt; message scalars $z_1 \neq z_2$:&lt;/p&gt;
+&lt;p&gt;$$r = (kG)_x, \qquad s_i = k^{-1}(z_i + r d)$$&lt;/p&gt;
+&lt;p&gt;Two such signatures share $r$ and differ in $s$, so&lt;/p&gt;
+&lt;p&gt;$$k = \frac{z_1 - z_2}{s_1 - s_2}, \qquad d = \frac{s_1 k - z_1}{r} \pmod n$$&lt;/p&gt;
+&lt;p&gt;recovers the private key.&lt;/p&gt;
+&lt;h2&gt;Impact&lt;/h2&gt;
+&lt;p&gt;An attacker who can get one 66-byte (or longer) prehash of their choosing
+signed under a P-521 key, and who knows any earlier signature by the same key
+over a 66-byte prehash, can choose the new prehash to match the earlier one&apos;s
+leftmost 521 bits and differ in the low seven bits of the last byte. The nonce
+repeats, $z$ differs, and the private key is recovered from the two public
+signatures. No search is needed when the prehash is supplied directly; if only
+the message is chosen, the attacker grinds the last byte (1 in 128).&lt;/p&gt;
+&lt;p&gt;The same defect breaks interoperability: signatures over such prehashes do not
+verify in conforming implementations (and vice versa), because they sign a
+different integer than the one the standard specifies.&lt;/p&gt;
+&lt;h2&gt;Who is affected&lt;/h2&gt;
+&lt;p&gt;All uses of &lt;code&gt;ecdsa&lt;/code&gt; &lt;code&gt;0.17.0-rc.23&lt;/code&gt; through &lt;code&gt;0.17.0&lt;/code&gt; (both yanked) with a curve
+whose order has &lt;code&gt;order.bits() % 8 != 0&lt;/code&gt;, and a prehash of 66 bytes or more.
+In practice that is &lt;code&gt;p521&lt;/code&gt; 0.14.0, which depends on &lt;code&gt;ecdsa ^0.17&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Not affected:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;prehashes of 65 bytes or fewer, including an ordinary SHA-512 digest
+(64 bytes) and P-521/SHA-512 &lt;code&gt;Signer::sign&lt;/code&gt;, so keys used only for ordinary
+SHA-512 signing can stay in use;&lt;/li&gt;
+&lt;li&gt;curves with byte-aligned orders (P-256, P-384, secp256k1, ...), where both
+windows coincide;&lt;/li&gt;
+&lt;li&gt;randomized signing, which does not derive $k$ from the prehash deterministically
+(though its signatures over long prehashes still sign the wrong integer).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Workarounds&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Upgrade to &lt;code&gt;ecdsa&lt;/code&gt; 0.17.1 (or &lt;code&gt;p521&lt;/code&gt; 0.14.1, which requires it). &lt;code&gt;p521&lt;/code&gt;
+0.14.0 allows &lt;code&gt;ecdsa ^0.17&lt;/code&gt;, so a &lt;code&gt;cargo update&lt;/code&gt; is enough to pick up the
+fix; &lt;code&gt;p521&lt;/code&gt; 0.14.1 exists to document the key-rotation requirement.&lt;/li&gt;
+&lt;li&gt;Rotate any P-521 key that was used with &lt;code&gt;0.17.0-rc.23&lt;/code&gt;/&lt;code&gt;0.17.0&lt;/code&gt; to
+deterministically sign a prehash of 66 bytes or more (or whose use cannot be
+ruled out) before signing again with it.&lt;/li&gt;
+&lt;li&gt;Do not re-sign the same long prehash with the same key across the upgrade.
+The nonce derivation is unchanged by the fix, but $z$ changes, so the two
+signatures again share $k$ and expose the key.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;References&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;p521&lt;/code&gt; 0.14.0 is covered by
+&lt;a href=&quot;https://rustsec.org/advisories/RUSTSEC-2026-0662.html&quot;&gt;RUSTSEC-2026-0662&lt;/a&gt;;
+this advisory records the crate that contains the defect, which also reaches
+third-party &lt;code&gt;EcdsaCurve&lt;/code&gt; implementations with a non-byte-aligned order.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;RustCrypto/signatures#1450 — public report of the truncation and the
+interoperability failure.&lt;/li&gt;
+&lt;li&gt;RustCrypto/signatures#1451 — fix: a separate &lt;code&gt;bits2scalar&lt;/code&gt; that takes the
+leftmost &lt;code&gt;n_bits&lt;/code&gt; (shifting a 66-byte prehash right by 7 bits).&lt;/li&gt;
+&lt;li&gt;RustCrypto/elliptic-curves#2010 — &lt;code&gt;p521&lt;/code&gt; 0.14.1, mandatory key rotation and
+the security warning in the crate README.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ecdsa&lt;/code&gt; 0.17.1 changelog, &amp;quot;Security&amp;quot;: &amp;quot;Fix P-521 prehash conversion in
+signing, verification, and public key recovery.&amp;quot;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
   &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0672: Vulnerability in oxml</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0672.html</id><updated>2026-12-11T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0672.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0672: Vulnerability in oxml"/><published>2026-12-11T12:00:00+00:00</published><summary xml:lang="en">Denial of service through DTD entity references</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
