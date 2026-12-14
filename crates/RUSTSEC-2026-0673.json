@@ -1,0 +1,75 @@
+{
+  "id": "RUSTSEC-2026-0673",
+  "modified": "2026-12-14T11:51:05Z",
+  "published": "2026-09-19T12:00:00Z",
+  "aliases": [
+    "CVE-2026-113799",
+    "GHSA-26w4-8w32-4x3v"
+  ],
+  "related": [],
+  "summary": "Signature verification errors disclose the valid request HMAC",
+  "details": "When a Slack request failed signature verification, `SlackEventSignatureVerifier::verify`\nstored the correct signature for the attacker-supplied timestamp and body in the\npublic `generated_hash` field of `SlackEventWrongSignatureError`. The error's\n`Debug` and `Display` output included that value, and the default Axum listener\nerror handler logged it at error level.\n\nAn attacker who can reach the Slack callback endpoint and read the application's\nlogs can send a request with an invalid signature, read the correct signature from\nthe log, and replay the same request within the five-minute freshness window. The\nreplayed request passes verification without knowledge of the signing secret.\n\nThe fix removes the expected signature from the error and was released in 2.28.0.\nUsers whose logs may have exposed `generated_hash` values to untrusted readers\nshould rotate their Slack signing secret.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "slack-morphism",
+        "purl": "pkg:cargo/slack-morphism"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [],
+        "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "2.28.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/slack-morphism"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0673.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/abdolence/slack-morphism-rust/pull/387"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/abdolence/slack-morphism-rust/security/advisories/GHSA-26w4-8w32-4x3v"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
