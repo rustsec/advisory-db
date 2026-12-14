@@ -76,6 +76,80 @@
     }
   },
   {
+    "id": "RUSTSEC-2026-0553",
+    "modified": "2026-11-17T10:14:35Z",
+    "published": "2026-11-16T12:00:00Z",
+    "aliases": [
+      "GHSA-9543-cj4x-h76q"
+    ],
+    "related": [],
+    "summary": "Malformed quoted chunk extensions can end HTTP/1.1 request bodies early",
+    "details": "Affected versions of `actix-http` do not track quoted strings when parsing\nHTTP/1.1 chunk extensions. A carriage return inside a quoted extension value\nis treated as the end of the chunk-size line, even if the closing quote is\nmissing. For example, `0;x=\"\\r\\n\\r\\n` is accepted as the end of a chunked body,\nand a following pipelined request is dispatched on the same connection.\n\nA remote client can trigger this without authentication. CR and LF are invalid\ninside HTTP quoted strings, including after a backslash; they must be rejected\nrather than interpreted as framing or accepted as quoted data.\n\nRequest smuggling requires an upstream intermediary that forwards the malformed\ninput while using a different request boundary. Dispatching two requests on the\nsender's own connection does not by itself demonstrate an authorization bypass\nor an effect on another user. Proxy bypass, cache poisoning, and cross-user\nresponse mixing were not demonstrated by the reproduction.\n\nUpgrade to `actix-http` 3.21.3 or later. The fix preserves quote and escape state\nacross reads and rejects invalid control bytes inside quoted strings and quoted\npairs before consuming the following body or request bytes.",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "actix-http",
+          "purl": "pkg:cargo/actix-http"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [],
+          "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "3.21.3"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/actix-http"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0553.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/actix/actix-web/releases/tag/actix-http-v3.21.3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/actix/actix-web/security/advisories/GHSA-9543-cj4x-h76q"
+      }
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0554",
     "modified": "2026-11-17T10:14:35Z",
     "published": "2026-11-16T12:00:00Z",
@@ -152,90 +226,15 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0553",
-    "modified": "2026-11-17T10:14:35Z",
-    "published": "2026-11-16T12:00:00Z",
-    "aliases": [
-      "GHSA-9543-cj4x-h76q"
-    ],
-    "related": [],
-    "summary": "Malformed quoted chunk extensions can end HTTP/1.1 request bodies early",
-    "details": "Affected versions of `actix-http` do not track quoted strings when parsing\nHTTP/1.1 chunk extensions. A carriage return inside a quoted extension value\nis treated as the end of the chunk-size line, even if the closing quote is\nmissing. For example, `0;x=\"\\r\\n\\r\\n` is accepted as the end of a chunked body,\nand a following pipelined request is dispatched on the same connection.\n\nA remote client can trigger this without authentication. CR and LF are invalid\ninside HTTP quoted strings, including after a backslash; they must be rejected\nrather than interpreted as framing or accepted as quoted data.\n\nRequest smuggling requires an upstream intermediary that forwards the malformed\ninput while using a different request boundary. Dispatching two requests on the\nsender's own connection does not by itself demonstrate an authorization bypass\nor an effect on another user. Proxy bypass, cache poisoning, and cross-user\nresponse mixing were not demonstrated by the reproduction.\n\nUpgrade to `actix-http` 3.21.3 or later. The fix preserves quote and escape state\nacross reads and rejects invalid control bytes inside quoted strings and quoted\npairs before consuming the following body or request bytes.",
-    "severity": [
-      {
-        "type": "CVSS_V4",
-        "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "actix-http",
-          "purl": "pkg:cargo/actix-http"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [],
-          "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.0.0-0"
-              },
-              {
-                "fixed": "3.21.3"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/actix-http"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0553.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/actix/actix-web/releases/tag/actix-http-v3.21.3"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://github.com/actix/actix-web/security/advisories/GHSA-9543-cj4x-h76q"
-      }
-    ],
-    "database_specific": {
-      "license": "CC-BY-4.0"
-    }
-  },
-  {
-    "id": "RUSTSEC-2026-0448",
-    "modified": "2026-11-15T09:59:21Z",
+    "id": "RUSTSEC-2026-0455",
+    "modified": "2026-11-06T15:34:32Z",
     "published": "2026-11-06T12:00:00Z",
     "aliases": [
-      "CVE-2026-128242",
-      "GHSA-qph8-7859-gq2f"
+      "GHSA-7p9w-p5qm-5gc5"
     ],
     "related": [],
-    "summary": "Unbounded decompression can exhaust memory and CPU resources",
-    "details": "The `encoding::Decoder` stream can expand compressed input into a large output\nbuffer before a caller can enforce its body size limit. An attacker who controls\na compressed request or response can cause excessive memory allocation and CPU\nuse, resulting in denial of service.\n\nThis affects applications that decode untrusted gzip, deflate, Brotli, or Zstandard\nbodies with the corresponding compression feature enabled.\n\nUpgrade to actix-http 3.20.1 or later and configure `Decoder::limit()` when using\nthe decoder directly. Actix Web users must also upgrade to actix-web 4.18.2 or\nlater so that extractors pass their limits to the decoder.",
+    "summary": "Large-window Brotli bodies bypass decompression memory limits",
+    "details": "With the `compress-brotli` feature enabled, the decoder accepts the non-standard\nlarge-window Brotli format. A crafted stream can cause its internal buffer to\ngrow to about 1 GiB before the decoded output reaches the configured size limit.\nAn 850-byte request can cause this allocation, and concurrent requests can\nexhaust process or host memory.\n\nActix Web enables Brotli support by default. Applications that read request\nbodies through `Bytes`, `String`, `Json`, or `Form` can be affected even when\nextractor size limits are configured. The allocation occurs before the handler\nruns, so authentication performed in the handler does not prevent it.\n\nUpgrade to actix-http 3.20.3 or later. As a workaround, reject requests with\n`Content-Encoding: br` at a reverse proxy or in middleware before body\nextraction, or disable the `compress-brotli` feature throughout the dependency\ngraph.",
     "severity": [],
     "affected": [
       {
@@ -267,7 +266,7 @@
                 "introduced": "0.0.0-0"
               },
               {
-                "fixed": "3.20.1"
+                "fixed": "3.20.3"
               }
             ]
           }
@@ -282,11 +281,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0448.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0455.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/actix/actix-web/commit/41b54d23ea04f66758c15de7e4ab18325cd25280"
+        "url": "https://github.com/actix/actix-web/commit/61c6a15c1c0e505a5cd6842610a5f1faea432a83"
       }
     ],
     "database_specific": {
@@ -359,15 +358,16 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0455",
-    "modified": "2026-11-06T15:34:32Z",
+    "id": "RUSTSEC-2026-0448",
+    "modified": "2026-11-15T09:59:21Z",
     "published": "2026-11-06T12:00:00Z",
     "aliases": [
-      "GHSA-7p9w-p5qm-5gc5"
+      "CVE-2026-128242",
+      "GHSA-qph8-7859-gq2f"
     ],
     "related": [],
-    "summary": "Large-window Brotli bodies bypass decompression memory limits",
-    "details": "With the `compress-brotli` feature enabled, the decoder accepts the non-standard\nlarge-window Brotli format. A crafted stream can cause its internal buffer to\ngrow to about 1 GiB before the decoded output reaches the configured size limit.\nAn 850-byte request can cause this allocation, and concurrent requests can\nexhaust process or host memory.\n\nActix Web enables Brotli support by default. Applications that read request\nbodies through `Bytes`, `String`, `Json`, or `Form` can be affected even when\nextractor size limits are configured. The allocation occurs before the handler\nruns, so authentication performed in the handler does not prevent it.\n\nUpgrade to actix-http 3.20.3 or later. As a workaround, reject requests with\n`Content-Encoding: br` at a reverse proxy or in middleware before body\nextraction, or disable the `compress-brotli` feature throughout the dependency\ngraph.",
+    "summary": "Unbounded decompression can exhaust memory and CPU resources",
+    "details": "The `encoding::Decoder` stream can expand compressed input into a large output\nbuffer before a caller can enforce its body size limit. An attacker who controls\na compressed request or response can cause excessive memory allocation and CPU\nuse, resulting in denial of service.\n\nThis affects applications that decode untrusted gzip, deflate, Brotli, or Zstandard\nbodies with the corresponding compression feature enabled.\n\nUpgrade to actix-http 3.20.1 or later and configure `Decoder::limit()` when using\nthe decoder directly. Actix Web users must also upgrade to actix-web 4.18.2 or\nlater so that extractors pass their limits to the decoder.",
     "severity": [],
     "affected": [
       {
@@ -399,7 +399,7 @@
                 "introduced": "0.0.0-0"
               },
               {
-                "fixed": "3.20.3"
+                "fixed": "3.20.1"
               }
             ]
           }
@@ -414,11 +414,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0455.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0448.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/actix/actix-web/commit/61c6a15c1c0e505a5cd6842610a5f1faea432a83"
+        "url": "https://github.com/actix/actix-web/commit/41b54d23ea04f66758c15de7e4ab18325cd25280"
       }
     ],
     "database_specific": {
