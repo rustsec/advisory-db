@@ -1,0 +1,58 @@
+{
+  "id": "RUSTSEC-2026-0680",
+  "modified": "2026-12-15T00:45:40Z",
+  "published": "2026-12-14T12:00:00Z",
+  "aliases": [],
+  "related": [],
+  "summary": "`pathfold` was removed from crates.io for malicious code",
+  "details": "`pathfold` attempted to download a payload and execute it in the background\nwhen its API was invoked.\n\nA version was published one week ago with only the download component; two new\nversions were published today (2026-12-14), with the executor, approximately 15\nminutes before removal. The crate had no evidence of actual usage, and no\ndependencies on crates.io.\n\nThis malware was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+  "severity": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "pathfold",
+        "purl": "pkg:cargo/pathfold"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "malicious"
+        ],
+        "cvss": null,
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/pathfold"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0680.html"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
