@@ -54,81 +54,103 @@
 
 <main class="static-page">
     <article>
-        <h1>Create an Advisory</h1>
-<p>To add an advisory to the RustSec database, open a <a href="https://github.com/RustSec/advisory-db/pulls">Pull Request</a> against
-<a href="https://github.com/RustSec/advisory-db">this</a> repository containing the new advisory:</p>
-<h3>Prerequisites</h3>
-<ol>
-<li>Report the vulnerability upstream according to their security policy. RustSec
-maintainers do not have expertise in every crate's internals and so a crate
-maintainer can much more efficiently respond. Suspected malicious crates
-should instead be <a href="https://crates.io/policies/security">reported to crates.io</a>.</li>
-<li>Wait for the maintainers to confirm the vulnerability exists.</li>
-<li>Engage in coordinated disclosure (as applicable) so the vulnerability isn't revealed
-publicly before responsible parties are ready to respond.</li>
-</ol>
-<p>The above steps can be skipped for advisories filed by crate authors, or if the
-upstream repository no longer exists and the authors are unreachable.</p>
-<p>Historically, RustSec has also accepted advisories if they received no response
-two weeks after public disclosure on the repository issue tracker, however
-coordinated (private) disclosure is always preferred as a first step.</p>
-<h3>Required Steps</h3>
-<ol start="4">
-<li>Create a file named <code>RUSTSEC-0000-0000.md</code> in the <code>crates/&lt;yourcratename&gt;</code>
-subdirectory of the repository (you may need to create it if it doesn't exist)</li>
-<li>Copy and paste the <a href="https://github.com/RustSec/advisory-db#advisory-format">TOML advisory template</a> from the README.md file in this repo.
-Delete the comments and additional whitespace, and fill it out with the
-details of the advisory. Surround the TOML data with <!-- raw HTML omitted -->```toml<!-- raw HTML omitted --> and <!-- raw HTML omitted -->```<!-- raw HTML omitted --> markers.</li>
-<li>Write a human-readable Markdown description in the same file, after the <!-- raw HTML omitted -->```<!-- raw HTML omitted --> marker and a newline. Use <a href="https://raw.githubusercontent.com/rustsec/advisory-db/main/EXAMPLE_ADVISORY.md">this example advisory</a> as a reference.</li>
-<li>Open a <a href="https://github.com/RustSec/advisory-db/pulls">Pull Request</a>. After being reviewed your advisory will be assigned
-a <code>RUSTSEC-*</code> advisory identifier and be published to the database.</li>
-</ol>
-<h3>Optional Steps</h3>
-<p>Feel free to do either or both of these as you see fit (we recommend you do both):</p>
-<ol start="8">
-<li><a href="https://doc.rust-lang.org/cargo/commands/cargo-yank.html">Yank</a> the affected versions of the crate.</li>
-<li>Request a CVE for your vulnerability. See for details:
-https://cve.mitre.org/cve/request_id.html and https://cveform.mitre.org .
-Alternatively, you can create a GitHub Security Advisory (GHSA) and let them request
-a CVE for you. In this case, you can add the GHSA ID to the RustSec advisory via the
-<code>aliases</code> field.</li>
-</ol>
-<h2>Criteria</h2>
-<p>RustSec is a database of security vulnerabilities. The following are
-examples of qualifying vulnerabilities:</p>
+        <h1>Create an advisory</h1>
+<p>To add advisories to the RustSec database, open a <a href="https://github.com/RustSec/advisory-db/pulls">pull request</a> against
+<a href="https://github.com/RustSec/advisory-db">this</a> repository containing the new advisories.
+Make sure to follow the guidelines outlined in this document before submitting your PR.</p>
+<h2>When to submit an advisory to this repository</h2>
+<p>This database is intended for advisories for crates published on crates.io ecosystem that have
+inadvertently introduced security vulnerabilities or unsound code, to help notify authors
+to upgrade to a fixed version and/or switch to a different dependency.</p>
+<p>As such: <strong>do not</strong> submit an advisory to this repository:</p>
 <ul>
-<li>Code Execution (i.e. RCE)</li>
+<li><strong>For vulnerabilities in <code>rustc</code> itself</strong> or any components delivered through rustup.
+See the <a href="https://www.rust-lang.org/policies/security">Rust Security Policy</a> and follow the
+guidelines there.</li>
+<li><strong>For intentionally malicious code or malware</strong> distributed via crates.io.
+See the <a href="https://crates.io/policies/security">Crates.io Security Policy</a> to get content
+violating crates.io's policies taken down.</li>
+<li><strong>For crates that aren't used by anyone else</strong>; if an issue isn't relevant to users outside
+your project(s), it should not be submitted to this repository. The concrete lower bounds
+we've decided on are (1) more than 1_000 recent downloads, (2) more than 100_000 total
+downloads, (3) at least one dependent from another project/maintainer.</li>
+</ul>
+<p>The following are examples of qualifying vulnerabilities:</p>
+<ul>
+<li>Code Execution (like RCE)</li>
 <li>Memory Corruption</li>
 <li>Privilege Escalation (either at OS level or inside of an app/library)</li>
 <li>File Disclosure / Directory Traversal</li>
-<li>Web Security (e.g. XSS, CSRF)</li>
+<li>Web Security (like XSS, CSRF)</li>
 <li>Format Injection, e.g. shell escaping, SQL injection (and also XSS)</li>
-<li>Cryptography Failure (e.g. confidentiality breakage, integrity breakage, key leakage)</li>
-<li>Covert Channels (e.g. Spectre, Meltdown)</li>
+<li>Cryptography Failure (like confidentiality breakage, integrity breakage, key leakage)</li>
+<li>Covert Channels (like Spectre, Meltdown)</li>
 <li>Panics in code advertised as &quot;panic-free&quot; (particularly if useful for network DoS attacks)</li>
 </ul>
-<p>Moreover, RustSec also tracks <a href="https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#soundness-of-code--of-a-library">soundness</a> issues as informational advisories, independent of whether they are vulnerabilities or not.
-A soundness issue arises when using a crate from safe code can cause <a href="https://doc.rust-lang.org/reference/behavior-considered-undefined.html">Undefined Behavior</a>.</p>
-<p>When in doubt, please open a PR.</p>
-<h2>FAQ</h2>
-<p><strong>Q: Do I need to be owner of a crate to file an advisory?</strong></p>
-<p>A: No, anyone can file an advisory against any crate. However, this should only be
-done after the maintainers have confirmed the legitimacy of the vulnerability.
-If a vulnerability later turns out to be fake, it can be removed from the database.</p>
-<p><strong>Q: Can I file an advisory without creating a pull request?</strong></p>
-<p>A: Yes, instead of creating a full advisory yourself, you can also
-<a href="https://github.com/RustSec/advisory-db/issues">open an issue on the advisory-db repo</a>.</p>
-<p><strong>Q: Does this project have a GPG key or other means of handling embargoed vulnerabilities?</strong></p>
-<p>A: We do not handle embargoed vulnerabilities. Please ensure embargoes
-have been lifted and details have been disclosed to the public prior to filing
-them against RustSec.</p>
-<p><strong>Q: Is this where I report a vulnerability in <code>rustc</code>?</strong></p>
-<p>A: No, for official Rust projects, please see the <a href="https://www.rust-lang.org/policies/security">Rust Security Policy</a> and follow the guidelines there.</p>
-<p><strong>Q: Is this where I report intentionally malicious code or malware present on crates.io?</strong></p>
-<p>A: No, please see the <a href="https://crates.io/policies/security">Crates.io Security Policy</a> to get content violating crates.io's policies taken down.</p>
-<p><strong>Q: I'm a crate author and someone reported a vulnerability in my crate to me. Can you help me?</strong></p>
-<p>A: The Rust Foundation has resources that can help handle Rust ecosystem security issues.
-Please see the <a href="https://crates.io/policies/security#ecosystem-security-help">Ecosystem security help for crate authors</a> section of the crates.io security policy.</p>
+<p>Moreover, RustSec also tracks <a href="https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#soundness-of-code--of-a-library">soundness</a> issues as informational advisories, independent of
+whether they are vulnerabilities or not. A soundness issue arises when using a crate from safe
+code can cause <a href="https://doc.rust-lang.org/reference/behavior-considered-undefined.html">Undefined Behavior</a>.</p>
+<p>Any security issue or unsound code issue in crates.io crates should first be reported to
+the crate maintainers following their security policy (often found in <code>SECURITY.md</code>). For
+serious issues, prefer to report privately via the &quot;Report a vulnerability&quot; button on the
+repository's Security and Quality tab. If the repository does not enable that option,
+try to contact the maintainers privately (for example, via email) to report the vulnerability.</p>
+<p>Once you've contacted the maintainer, engage in coordinated disclosure -- only publicly disclose
+the issue after the maintainers have had a chance to respond and address it. <strong>Ask the maintainer
+whether the issue is serious enough</strong> (both in terms of impact and likelihood of exploitation)
+before submitting an advisory to the RustSec project.</p>
+<h2>When the maintainer is unresponsive</h2>
+<p>If there is no repository you can file an issue against and/or you have not found a way
+to contact the maintainer, you may proceed with reporting the vulnerability the RustSec project.
+The RustSec project also accepts reports directly if the maintainer has not responded for
+at least two weeks (depending on various signals).</p>
+<h2>Unmaintained advisories</h2>
+<p>There are three different scenarios where may accept an <code>informational = &quot;unmaintained&quot;</code> advisory:</p>
+<ol>
+<li>
+<p>The crate has been explicitly marked as unmaintained by its authors. In this case we
+appreciate an advisory clarifying this status, which propagates to crates.io and docs.rs.
+The advisory may include recommendations for alternatives, although we prefer not to
+recommend crates that are very new or otherwise unproven. Do not use unmaintained advisories
+to market your fork or alternative implementation.</p>
+</li>
+<li>
+<p>The crate has not explicitly been marked as unmaintained and a security or unsound issue
+has been reported. In this case, the RustSec project will evaluate the situation and may
+accept the advisory for the security or unsound issue. An unmaintained advisory should be
+added as well to help clarify the crate's status.</p>
+</li>
+<li>
+<p>The maintainers are unresponsive to open issues or pull requests and don't respond to
+attempts to contact them, but there are no known security or unsound issues reported.
+In this scenario, if there is no sign of activity from the maintainers and attempts to contact
+them have failed, an unmaintained advisory may be accepted 270 days after the initial attempt
+to contact the maintainer about the crate's status.</p>
+</li>
+</ol>
+<h2>Submitting the advisory</h2>
+<p>To prepare your pull request, follow these steps:</p>
+<ol>
+<li>Create a file named <code>RUSTSEC-0000-0000.md</code> in the <code>crates/&lt;yourcratename&gt;</code>
+subdirectory of the repository (you may need to create it if it doesn't exist).
+If you want to submit multiple advisories for the same crate, create separate files for each
+advisory, named <code>RUSTSEC-0000-0000.*.md</code>.</li>
+<li>Copy and paste the <a href="https://github.com/RustSec/advisory-db#advisory-format">TOML advisory template</a> from the README.md file in this repo.
+Delete the comments and additional whitespace, and fill it out with the
+details of the advisory. Surround the TOML data with <!-- raw HTML omitted -->```toml<!-- raw HTML omitted --> and <!-- raw HTML omitted -->```<!-- raw HTML omitted --> markers.</li>
+<li>Write a human-readable Markdown description in the same file, after the <!-- raw HTML omitted -->```<!-- raw HTML omitted -->
+marker and a newline. Use <a href="https://raw.githubusercontent.com/rustsec/advisory-db/main/EXAMPLE_ADVISORY.md">this example advisory</a> as a reference. Avoid
+repeating information from the advisory metadata in the Markdown description. The description
+should provide a high-level description of the issue being reported, its impact and any
+relevant context. Your LLM will likely generately an overly verbose description.</li>
+<li>Open a <a href="https://github.com/RustSec/advisory-db/pulls">pull request</a> <strong>using the pull request template</strong>. After being reviewed your advisory will
+be assigned a <code>RUSTSEC-*</code> advisory identifier and be published to the database.</li>
+</ol>
+<h2>Help for maintainers</h2>
+<p>The Rust Foundation has resources that can help handle Rust ecosystem security issues.
+Please see the <a href="https://crates.io/policies/security#ecosystem-security-help">Ecosystem security help for crate
+authors</a> section of the crates.io
+security policy.</p>
 
     </article>
 </main>
