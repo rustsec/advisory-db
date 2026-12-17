@@ -134,13 +134,13 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0669",
+    "id": "RUSTSEC-2026-0665",
     "modified": "2026-12-10T08:44:54Z",
     "published": "2026-12-09T12:00:00Z",
     "aliases": [],
     "related": [],
-    "summary": "Line breaks in SMTP command arguments allow SMTP command injection",
-    "details": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
+    "summary": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
+    "details": "An attacker who can choose the id given to `FileTransport::read` or\n`AsyncFileTransport::read` can have it read the `.eml` and `.json` files of that\nname anywhere on the file system, like the emails and envelopes that another\nfile transport wrote to another directory.\n\nApplications that don't pass ids from untrusted input to `read` are not\nexposed. `read` is only available with the `file-transport-envelope` feature.",
     "severity": [],
     "affected": [
       {
@@ -159,7 +159,7 @@
         },
         "database_specific": {
           "categories": [
-            "format-injection"
+            "file-disclosure"
           ],
           "cvss": null,
           "informational": null
@@ -169,7 +169,7 @@
             "type": "SEMVER",
             "events": [
               {
-                "introduced": "0.0.0-0"
+                "introduced": "0.10.0-beta.1"
               },
               {
                 "fixed": "0.11.26"
@@ -187,11 +187,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0669.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0665.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82"
+        "url": "https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9"
       }
     ],
     "database_specific": {
@@ -266,13 +266,13 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0665",
+    "id": "RUSTSEC-2026-0669",
     "modified": "2026-12-10T08:44:54Z",
     "published": "2026-12-09T12:00:00Z",
     "aliases": [],
     "related": [],
-    "summary": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
-    "details": "An attacker who can choose the id given to `FileTransport::read` or\n`AsyncFileTransport::read` can have it read the `.eml` and `.json` files of that\nname anywhere on the file system, like the emails and envelopes that another\nfile transport wrote to another directory.\n\nApplications that don't pass ids from untrusted input to `read` are not\nexposed. `read` is only available with the `file-transport-envelope` feature.",
+    "summary": "Line breaks in SMTP command arguments allow SMTP command injection",
+    "details": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
     "severity": [],
     "affected": [
       {
@@ -291,7 +291,7 @@
         },
         "database_specific": {
           "categories": [
-            "file-disclosure"
+            "format-injection"
           ],
           "cvss": null,
           "informational": null
@@ -301,7 +301,7 @@
             "type": "SEMVER",
             "events": [
               {
-                "introduced": "0.10.0-beta.1"
+                "introduced": "0.0.0-0"
               },
               {
                 "fixed": "0.11.26"
@@ -319,11 +319,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0665.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0669.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9"
+        "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82"
       }
     ],
     "database_specific": {
@@ -331,21 +331,16 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0560",
+    "id": "RUSTSEC-2026-0561",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
-    "aliases": [
-      "GHSA-q3jf-wmp2-47pg"
+    "aliases": [],
+    "related": [
+      "RUSTSEC-2021-0069"
     ],
-    "related": [],
-    "summary": "STARTTLS response injection allows a man-in-the-middle to forge SMTP replies",
-    "details": "A man-in-the-middle can append replies of their own to the cleartext reply to\n`STARTTLS`. The client takes them for the server's replies to the commands it\nthen sends over TLS, so the attacker can, for example, make a message that the\nserver rejected look accepted.\n\nOnly connections upgraded with `STARTTLS` are affected (`Tls::Required` and\n`Tls::Opportunistic`, as set up by `starttls_relay`). Implicit TLS\n(`Tls::Wrapper`, as set up by `relay`) is not.",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
-      }
-    ],
+    "summary": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
+    "details": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+    "severity": [],
     "affected": [
       {
         "package": {
@@ -363,9 +358,9 @@
         },
         "database_specific": {
           "categories": [
-            "crypto-failure"
+            "format-injection"
           ],
-          "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cvss": null,
           "informational": null
         },
         "ranges": [
@@ -391,11 +386,143 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0560.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0561.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/b404122f1b51cdfa32662661849aa3a22e02af38"
+        "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0565",
+    "modified": "2026-11-18T09:14:42Z",
+    "published": "2026-11-17T12:00:00Z",
+    "aliases": [
+      "GHSA-pmvc-x69f-5p9f"
+    ],
+    "related": [],
+    "summary": "Unbounded buffering of an SMTP reply allows a malicious server to exhaust memory",
+    "details": "A malicious or compromised server can send a reply line that never ends, which\nthe client buffers until memory runs out. A reply made of many short lines also\nkeeps a CPU core busy: for a few seconds per reply since 0.11.22, for as long\nas the server wants before it.\n\nApplications that connect only to a trusted server over implicit TLS are not\nexposed; the risk applies to clients that may connect to untrusted servers, or\nthat use `STARTTLS` or no TLS, where a man-in-the-middle can forge the reply.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.11.24"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0565.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/075849fb9f2c956202aaaf2ff73e41f995d02f35"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0564",
+    "modified": "2026-11-18T09:14:42Z",
+    "published": "2026-11-17T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Panic on a mailbox display name containing CR or LF allows denial of service",
+    "details": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "lettre",
+          "purl": "pkg:cargo/lettre"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.10.0-rc.5"
+              },
+              {
+                "fixed": "0.11.24"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/lettre"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0564.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe"
       }
     ],
     "database_specific": {
@@ -473,138 +600,6 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0564",
-    "modified": "2026-11-18T09:14:42Z",
-    "published": "2026-11-17T12:00:00Z",
-    "aliases": [],
-    "related": [],
-    "summary": "Panic on a mailbox display name containing CR or LF allows denial of service",
-    "details": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
-    "severity": [],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "lettre",
-          "purl": "pkg:cargo/lettre"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [
-            "denial-of-service"
-          ],
-          "cvss": null,
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.10.0-rc.5"
-              },
-              {
-                "fixed": "0.11.24"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/lettre"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0564.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe"
-      }
-    ],
-    "database_specific": {
-      "license": "CC0-1.0"
-    }
-  },
-  {
-    "id": "RUSTSEC-2026-0565",
-    "modified": "2026-11-18T09:14:42Z",
-    "published": "2026-11-17T12:00:00Z",
-    "aliases": [
-      "GHSA-pmvc-x69f-5p9f"
-    ],
-    "related": [],
-    "summary": "Unbounded buffering of an SMTP reply allows a malicious server to exhaust memory",
-    "details": "A malicious or compromised server can send a reply line that never ends, which\nthe client buffers until memory runs out. A reply made of many short lines also\nkeeps a CPU core busy: for a few seconds per reply since 0.11.22, for as long\nas the server wants before it.\n\nApplications that connect only to a trusted server over implicit TLS are not\nexposed; the risk applies to clients that may connect to untrusted servers, or\nthat use `STARTTLS` or no TLS, where a man-in-the-middle can forge the reply.",
-    "severity": [],
-    "affected": [
-      {
-        "package": {
-          "ecosystem": "crates.io",
-          "name": "lettre",
-          "purl": "pkg:cargo/lettre"
-        },
-        "ecosystem_specific": {
-          "affects": {
-            "arch": [],
-            "os": [],
-            "functions": []
-          },
-          "affected_functions": null
-        },
-        "database_specific": {
-          "categories": [
-            "denial-of-service"
-          ],
-          "cvss": null,
-          "informational": null
-        },
-        "ranges": [
-          {
-            "type": "SEMVER",
-            "events": [
-              {
-                "introduced": "0.0.0-0"
-              },
-              {
-                "fixed": "0.11.24"
-              }
-            ]
-          }
-        ],
-        "versions": []
-      }
-    ],
-    "references": [
-      {
-        "type": "PACKAGE",
-        "url": "https://crates.io/crates/lettre"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0565.html"
-      },
-      {
-        "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/075849fb9f2c956202aaaf2ff73e41f995d02f35"
-      }
-    ],
-    "database_specific": {
-      "license": "CC0-1.0"
-    }
-  },
-  {
     "id": "RUSTSEC-2026-0563",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
@@ -672,16 +667,21 @@
     }
   },
   {
-    "id": "RUSTSEC-2026-0561",
+    "id": "RUSTSEC-2026-0560",
     "modified": "2026-11-18T09:14:42Z",
     "published": "2026-11-17T12:00:00Z",
-    "aliases": [],
-    "related": [
-      "RUSTSEC-2021-0069"
+    "aliases": [
+      "GHSA-q3jf-wmp2-47pg"
     ],
-    "summary": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
-    "details": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
-    "severity": [],
+    "related": [],
+    "summary": "STARTTLS response injection allows a man-in-the-middle to forge SMTP replies",
+    "details": "A man-in-the-middle can append replies of their own to the cleartext reply to\n`STARTTLS`. The client takes them for the server's replies to the commands it\nthen sends over TLS, so the attacker can, for example, make a message that the\nserver rejected look accepted.\n\nOnly connections upgraded with `STARTTLS` are affected (`Tls::Required` and\n`Tls::Opportunistic`, as set up by `starttls_relay`). Implicit TLS\n(`Tls::Wrapper`, as set up by `relay`) is not.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+      }
+    ],
     "affected": [
       {
         "package": {
@@ -699,9 +699,9 @@
         },
         "database_specific": {
           "categories": [
-            "format-injection"
+            "crypto-failure"
           ],
-          "cvss": null,
+          "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
           "informational": null
         },
         "ranges": [
@@ -727,11 +727,11 @@
       },
       {
         "type": "ADVISORY",
-        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0561.html"
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0560.html"
       },
       {
         "type": "WEB",
-        "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d"
+        "url": "https://github.com/lettre/lettre/commit/b404122f1b51cdfa32662661849aa3a22e02af38"
       }
     ],
     "database_specific": {
