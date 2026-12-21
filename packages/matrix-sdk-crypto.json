@@ -1,5 +1,284 @@
 [
   {
+    "id": "RUSTSEC-2026-0699",
+    "modified": "2026-12-21T16:39:58Z",
+    "published": "2026-12-17T12:00:00Z",
+    "aliases": [
+      "GHSA-88h7-52fr-r3r8"
+    ],
+    "related": [],
+    "summary": "Additional unverified keys are allowed in a user identity to act as a master-signing key",
+    "details": "matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys\nduring emoji verification, allowing a malicious homeserver to inject an\nadditional master signing key (MSK) into the user's identity, confusing the\ncrate into trusting the injected MSK. This can be exploited by the homeserver\nto steal E2EE secrets and access message history in encrypted rooms.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "matrix-sdk-crypto",
+          "purl": "pkg:cargo/matrix-sdk-crypto"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.20.1"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/matrix-sdk-crypto"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0699.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0700",
+    "modified": "2026-12-21T16:39:58Z",
+    "published": "2026-12-17T12:00:00Z",
+    "aliases": [
+      "GHSA-45gv-27rj-p9hg"
+    ],
+    "related": [],
+    "summary": "An in-progress emoji (SAS) verification can be replaced with a different one",
+    "details": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted\nmessages to confuse the crate into replacing an already started emoji (SAS)\nverification with a different one. This can in certain circumstances be\nexploited by the homeserver to steal E2EE secrets and access message history\nin encrypted rooms.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "matrix-sdk-crypto",
+          "purl": "pkg:cargo/matrix-sdk-crypto"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.20.1"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/matrix-sdk-crypto"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0700.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0702",
+    "modified": "2026-12-21T16:39:58Z",
+    "published": "2026-12-17T12:00:00Z",
+    "aliases": [
+      "GHSA-f7mj-mq4w-h54w"
+    ],
+    "related": [],
+    "summary": "Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified",
+    "details": "In matrix-sdk-crypto before 0.20.1, when a user enters their recovery key, the\nserver-supplied cryptographic user identity for that user is marked as\nverified, even if no private cross-signing keys were successfully imported from\nsecret storage.\n\nA malicious homeserver can convince the crate to import a server-controlled\ncryptographic user identity as its own when recovering using a recovery key.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "matrix-sdk-crypto",
+          "purl": "pkg:cargo/matrix-sdk-crypto"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "matrix_sdk_crypto::OlmMachine::import_cross_signing_keys",
+              "matrix_sdk_crypto::store::Store::import_cross_signing_keys"
+            ]
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.20.1"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/matrix-sdk-crypto"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0702.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
+    "id": "RUSTSEC-2026-0701",
+    "modified": "2026-12-21T16:39:58Z",
+    "published": "2026-12-17T12:00:00Z",
+    "aliases": [
+      "GHSA-847h-2gmw-xp5h"
+    ],
+    "related": [],
+    "summary": "A malicious homeserver can inject its own master signing key during QR verification of own devices",
+    "details": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver is able to inject\nits own master signing key (MSK) during QR verification of own devices and\nconvince the crate to trust it as if it was supplied by the user's existing\ntrusted device. This can be exploited by the homeserver to steal E2EE secrets\nand access message history in encrypted rooms.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "matrix-sdk-crypto",
+          "purl": "pkg:cargo/matrix-sdk-crypto"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.20.1"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/matrix-sdk-crypto"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0701.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0318",
     "modified": "2026-10-01T20:25:27Z",
     "published": "2026-09-29T12:00:00Z",
