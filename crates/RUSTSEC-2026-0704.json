@@ -1,0 +1,69 @@
+{
+  "id": "RUSTSEC-2026-0704",
+  "modified": "2026-12-21T16:39:58Z",
+  "published": "2026-12-17T12:00:00Z",
+  "aliases": [
+    "GHSA-pmx6-3xfv-mh87"
+  ],
+  "related": [],
+  "summary": "Messages can be sent unencrypted in a newly created encrypted room",
+  "details": "When creating a room using `Client::create_room()` with the `m.room.encryption`\nevent in the room's initial state, matrix-sdk before 0.20.1 did not record the\nfact that the room is encrypted locally and instead relied on the homeserver's\nreport of the room's state. If the server then withheld the\n`m.room.encryption` event, the SDK would consider the room to be unencrypted.",
+  "severity": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "matrix-sdk",
+        "purl": "pkg:cargo/matrix-sdk"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": [
+            "matrix_sdk::Client::create_room"
+          ]
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": null,
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "0.20.1"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/matrix-sdk"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0704.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/fe35ad5c8d4cccb0e36cdd69b547e120b21aad4d"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
