@@ -1,0 +1,78 @@
+{
+  "id": "RUSTSEC-2026-0713",
+  "modified": "2026-12-22T09:31:07Z",
+  "published": "2026-12-21T12:00:00Z",
+  "aliases": [
+    "GHSA-wx7m-jcj4-mpg3"
+  ],
+  "related": [],
+  "summary": "HTTP/3 alternatives are not authenticated against the origin hostname",
+  "details": "When an HTTP/3-enabled client followed an `Alt-Svc` header or DNS HTTPS record to a different host,\nit validated the server's TLS certificate against that host's name instead of the origin's. A server\nwith a valid certificate for only its own name could therefore impersonate the origin, reading\nrequests and forging responses.\n\nAn attacker needs control over an `Alt-Svc` header on a response from the origin or, from 0.9.6 with\nthe `hickory` feature and an encrypted DNS resolver configured, over the origin's DNS HTTPS record.\n\nOnly clients built with `Client::new_with_quic` are affected. If you cannot upgrade, use\n`Client::new`, which disables HTTP/3.\n\nThe certificate must now be valid for the origin. If it isn't, the client falls back to HTTP/2 or\nHTTP/1.1.\n\n## Credit\n\nDiscovered and reported by [Ugur Celik (ucsurf)](https://uc.surf)",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "trillium-client",
+        "purl": "pkg:cargo/trillium-client"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.7.0-rc.1"
+            },
+            {
+              "fixed": "0.8.5"
+            },
+            {
+              "introduced": "0.9.0"
+            },
+            {
+              "fixed": "0.9.25"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/trillium-client"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0713.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/trillium-rs/trillium/commit/dd9eeb1487ef18add8a1e9e9b940906f18b53b63"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
