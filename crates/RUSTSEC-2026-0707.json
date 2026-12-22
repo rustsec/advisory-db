@@ -1,0 +1,72 @@
+{
+  "id": "RUSTSEC-2026-0707",
+  "modified": "2026-12-22T09:17:51Z",
+  "published": "2026-12-20T12:00:00Z",
+  "aliases": [
+    "GHSA-p9j3-gfcv-m6fg"
+  ],
+  "related": [],
+  "summary": "Compiler-introduced branches on secret coefficients on some targets",
+  "details": "Before 0.5.2, on some targets the compiler turned sign masks on secret coefficients, and the\nabsolute values taken in bit packing, into branches. Affected builds that were found: Cortex-M0,\nM0+ and M23, big-endian PowerPC, s390x, RISC-V, i586, and Cortex-M3 and M4 with rustc 1.85 or\n1.90 at opt-level `s` or `z`. Signing ran this code on all of them, and on some also private-key\nserialization, `get_public_key` and key generation, so their timing could depend on values\nderived from the private key.\n\nThe timing was not measured and no attack is known. Release builds for x86_64, aarch64, i686,\narmv7 and little-endian 64-bit PowerPC showed none of these branches, and none for Cortex-M3,\nM4, M33 or wasm32 with rustc 1.100.\n\nFixed in 0.5.2, which hides the masks from the optimizer with `core::hint::black_box`.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "fips204",
+        "purl": "pkg:cargo/fips204"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "0.5.2"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/fips204"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0707.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/integritychain/fips204/commit/6fef3ae2655bf20bd285be68ba2b516e07c99e08"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
