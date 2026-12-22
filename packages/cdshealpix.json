@@ -1,0 +1,73 @@
+[
+  {
+    "id": "RUSTSEC-2026-0711",
+    "modified": "2026-12-22T09:31:07Z",
+    "published": "2026-11-23T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry",
+    "details": "In affected versions, `MomSliceImpl`, the MOM implementation that reads `(zuniq, value)` entries\ndirectly from a byte slice, implemented `Mom::get_copy_of_overlapped_cells` by extending the\nposition found by a binary search to the left while `range.start - 1 > 0`.\n\nWhen the binary search returned position 0, because the queried cell was the first entry or\nsorted before it, or because the MOM was empty, `range.start - 1` wrapped around in builds\nwithout overflow checks, such as the default release profile. The method then read the hash at\nindex `usize::MAX` with a helper that built a slice with `slice::from_raw_parts` without checking\nthe index, so it read the bytes of a nonexistent entry located just before the start of the byte\nslice. In builds with overflow checks the subtraction panicked instead.\n\nWithin cdshealpix, `get_copy_of_overlapped_cells` was not called, so only code calling it on a\n`MomSliceImpl` was affected. This includes MOMs read from FITS files, since\n`FitsMMappedCIndex::get_mom` returns a `MomSliceImpl`.\n\nThe flaw was corrected by checking `range.start > 0` before subtracting.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cdshealpix",
+          "purl": "pkg:cargo/cdshealpix"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "cdshealpix::nested::map::mom::impls::bslice::MomSliceImpl::get_copy_of_overlapped_cells"
+            ]
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "memory-exposure"
+          ],
+          "cvss": null,
+          "informational": "unsound"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.9.0"
+              },
+              {
+                "fixed": "0.10.3"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/cdshealpix"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0711.html"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/cds-astro/cds-healpix-rust/issues/37"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/cds-astro/cds-healpix-rust/commit/1c4e1c7613ba1bfa50c69d0bc5d2dd58b045897e"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]
