@@ -1,7 +1,7 @@
 # RustSec Advisory Database
 
 [![Build Status][build-image]][build-link]
-![Maintained: Q1 2024][maintained-image]
+![Maintained: Q1 2026][maintained-image]
 [![Project Chat][chat-image]][chat-link]
 
 The RustSec Advisory Database is a repository of security advisories filed
@@ -24,9 +24,10 @@ and reporting (send PRs to add yours):
 * [trivy]: A simple and comprehensive vulnerability/misconfiguration/secret scanner for containers and other artifacts. Trivy detects vulnerabilities of OS packages and language-specific packages. Works via [OSV](https://osv.dev).
 * [dependabot]: Dependabot can fix vulnerable dependencies for you by raising pull requests with security updates. Works via [GHSA](https://github.com/advisories).
 
-## Reporting Vulnerabilities
+## Create an Advisory
 
-To report a new vulnerability, open a pull request using the template below.
+If you discover a vulnerability, report it upstream according to their security policy.
+Afterwards, you can create an advisory by opening a pull request using the template below.
 See [CONTRIBUTING.md] for more information.
 
 See [HOWTO_UNMAINTAINED.md] before filing an advisory for an unmaintained crate.
@@ -75,9 +76,9 @@ url = "https://github.com/mystuff/mycrate/issues/123"
 #  - "notice" for other informational notices
 #informational = "unmaintained"
 
-# Optional: Categories this advisory falls under. Valid categories are:
-# "code-execution", "crypto-failure", "denial-of-service", "file-disclosure"
-# "format-injection", "memory-corruption", "memory-exposure", "privilege-escalation"
+# Optional: Categories this advisory falls under.
+#
+# See <https://docs.rs/rustsec/latest/rustsec/advisory/enum.Category.html>.
 categories = ["crypto-failure"]
 
 # Optional: a Common Vulnerability Scoring System score. More information
@@ -97,7 +98,7 @@ keywords = ["ssl", "mitm"]
 # Optional: the advisory license as an SPDX identifier. The default is "CC0-1.0".
 # Accepted values are "CC0-1.0" and "CC-BY-4.0".
 # When using "CC-BY-4.0", the `url` field must contain the link to the source
-# advisory. This should only be used for advisories imported for the GitHub
+# advisory. This should only be used for advisories imported from the GitHub
 # Advisory database ("GHSA").
 #license = "CC-BY-4.0"
 
@@ -111,7 +112,7 @@ keywords = ["ssl", "mitm"]
 #arch = ["x86", "x86_64"]
 
 # Operating systems impacted by this vulnerability (optional)
-# Only use this if the vulnerable is specific to a particular OS, e.g. it was
+# Only use this if the vulnerability is specific to a particular OS, e.g. it was
 # located in a binding to a Windows-specific API.
 # For a list of OS strings, see the "platforms" crate:
 # <https://docs.rs/platforms/latest/platforms/target/enum.OS.html>
@@ -119,10 +120,11 @@ keywords = ["ssl", "mitm"]
 
 # Table of canonical paths to vulnerable functions (optional)
 # mapping to which versions impacted by this advisory used that particular
-# name (e.g. if the function was renamed between versions). 
+# name (e.g. if the function was renamed between versions).
 # The path syntax is `cratename::path::to::function`, without any
 # parameters or additional information, followed by a list of version reqs.
-functions = { "mycrate::MyType::vulnerable_function" = ["< 1.2.0, >= 1.1.0"] }
+[affected.functions]
+"mycrate::MyType::vulnerable_function" = ["< 1.2.0, >= 1.1.0"]
 
 # Versions which include fixes for this vulnerability (mandatory)
 # All selectors supported by Cargo are supported here:
@@ -153,7 +155,7 @@ They contain a `license` field explicitly indicating their license and a `url` f
 
 [build-image]: https://github.com/rustsec/advisory-db/workflows/Validate/badge.svg
 [build-link]: https://github.com/rustsec/advisory-db/actions
-[maintained-image]: https://img.shields.io/maintenance/yes/2024.svg
+[maintained-image]: https://img.shields.io/maintenance/yes/2026.svg
 [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
 [chat-link]: https://rust-lang.zulipchat.com/#narrow/stream/146229-wg-secure-code/
 
