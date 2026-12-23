@@ -1,5 +1,78 @@
 [
   {
+    "id": "RUSTSEC-2026-0716",
+    "modified": "2026-12-23T07:09:37Z",
+    "published": "2026-12-22T12:00:00Z",
+    "aliases": [
+      "GHSA-ghm4-992v-x4fj"
+    ],
+    "related": [],
+    "summary": "Incorrect handling of namespaces on `set` tag leads to XSS",
+    "details": "When the `href` attribute is enabled on the `set` tag, and the `set` and `math` tags are enabled,\na link that runs JavaScript code when clicked can be let through.\n\nThis configuration was incorrectly sanitized because `set` is also the name of an SVG animation\ntag, which uses its own sanitization rules. The SVG-specific rules were run because of the\nnamespace, so neither the normal set of `href` sanitization rules applied nor did the\nanimation-tag-specific rules. So a `javascript:` URL was allowed through.\n\nFor example:\n\n```rust\nammonia::Builder::empty()\n    .add_tags([\"math\", \"mi\", \"set\"])\n    .add_tag_attributes(\"set\", [\"href\"])\n    .clean(r#\"\n        <math xmlns=\"http://www.w3.org/1998/Math/MathML\">\n            <set href=\"javascript:alert(1)\"><mi>x</mi></set>\n        </math>\n    \"#)\n```\n\nApplications that do not explicitly allow the `math` and `set` tags, or that do not allow the\n`href` attribute on `set` tags, are not vulnerable.\n\n---\n\nThis vulnerability was reported by Tudor Brindus (Xyene).",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ammonia",
+          "purl": "pkg:cargo/ammonia"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "4.1.11"
+              },
+              {
+                "introduced": "4.2.0"
+              },
+              {
+                "fixed": "4.2.7"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/ammonia"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0716.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/rust-ammonia/ammonia/pull/280"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0533",
     "modified": "2026-11-13T12:33:03Z",
     "published": "2026-11-12T12:00:00Z",
