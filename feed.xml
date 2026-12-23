@@ -818,6 +818,225 @@ no reliable workaround other than upgrading.&lt;/p&gt;
 
     
     &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0719: Vulnerability in hdf5-metno</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0719.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="memory-corruption"/><category term="code-execution"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0719.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0719: Vulnerability in hdf5-metno"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Stack buffer overflow in `Datatype::to_descriptor` when reading an enum datatype from a file</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/hdf5-metno/RUSTSEC-2026-0719.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/hdf5-metno/RUSTSEC-2026-0719.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0719&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0719
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Stack buffer overflow in &lt;code&gt;Datatype::to_descriptor&lt;/code&gt; when reading an enum datatype from a file&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-21&quot;&gt;
+          December 21, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-23&quot;&gt;
+          December 23, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/hdf5-metno.html&quot;&gt;hdf5-metno&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/hdf5-metno&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/memory-corruption.html&quot;&gt;memory-corruption&lt;/a&gt;&lt;/li&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/code-execution.html&quot;&gt;code-execution&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/stack-overflow.html&quot;&gt;#stack-overflow&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/buffer-overflow.html&quot;&gt;#buffer-overflow&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/hdf5.html&quot;&gt;#hdf5&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/untrusted-file.html&quot;&gt;#untrusted-file&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/metno/hdf5-rust/pull/307&quot;&gt;
+              https://github.com/metno/hdf5-rust/pull/307
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;7.8 &lt;span class=&quot;tag high&quot;&gt;
+        HIGH
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Local&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;Required&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H&quot;&gt;CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.15.5&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;hdf5_metno::Datatype::to_descriptor&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;*&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;&lt;code&gt;Datatype::to_descriptor&lt;/code&gt; reads the value of each member of an HDF5 enum
+datatype by passing the address of a local &lt;code&gt;u64&lt;/code&gt; to &lt;code&gt;H5Tget_member_value&lt;/code&gt;.
+libhdf5 copies as many bytes as the enum&apos;s integer base type is wide. That
+width is stored in the file and can be any number of bytes, and it was only
+checked against the supported sizes (1, 2, 4 and 8 bytes) after all members
+had been read.&lt;/p&gt;
+&lt;p&gt;Opening a file that contains an enum datatype over an integer wider than
+8 bytes therefore overwrites the stack with bytes taken from the member
+values in the file, once per enum member. Both the length and the contents
+of the overwrite are controlled by the file. With a base type of 256 bytes
+or more the saved return address of &lt;code&gt;to_descriptor&lt;/code&gt; is overwritten, which
+gives the author of the file control of the program counter. This is memory
+corruption from safe code and can lead to arbitrary code execution.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;to_descriptor&lt;/code&gt; is a safe public function, and it is also called implicitly
+on a datatype taken from the file by:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;typed reads of a dataset or attribute (&lt;code&gt;read&lt;/code&gt;, &lt;code&gt;read_raw&lt;/code&gt;, &lt;code&gt;read_scalar&lt;/code&gt;,
+&lt;code&gt;read_slice&lt;/code&gt;, ...) when the datatype in the file or the requested Rust
+type contains an enum,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Dataset::fill_value&lt;/code&gt;,&lt;/li&gt;
+&lt;li&gt;formatting a &lt;code&gt;Datatype&lt;/code&gt; with &lt;code&gt;Debug&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
   &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="memory-corruption"/><category term="code-execution"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
