@@ -1,0 +1,67 @@
+{
+  "id": "RUSTSEC-2026-0718",
+  "modified": "2026-12-23T09:09:43Z",
+  "published": "2026-12-20T12:00:00Z",
+  "aliases": [],
+  "related": [],
+  "summary": "`Bitset::as_raw_mut` gave safe code mutable access to raw pointers",
+  "details": "The safe method `Bitset::as_raw_mut` returned `&mut ffi::bitset_t`. The fields of this struct are public, and one of them is the raw pointer to the data of the bitset. Safe code could therefore replace the pointer or the size. Other safe methods, for example `Bitset::as_slice`, trust these fields, so they could create an invalid slice and read arbitrary memory.\n\nThis only affects code that calls `as_raw_mut` and changes the fields of the returned struct itself. Passing the result to the functions of CRoaring, as intended, is not a problem.\n\nIn 2.9.1 the method returns a raw pointer (`*mut ffi::bitset_t`), so changing the fields needs `unsafe` code.",
+  "severity": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "croaring",
+        "purl": "pkg:cargo/croaring"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": [
+            "croaring::Bitset::as_raw_mut"
+          ]
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "memory-corruption"
+        ],
+        "cvss": null,
+        "informational": "unsound"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.9.0"
+            },
+            {
+              "fixed": "2.9.1"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/croaring"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0718.html"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/RoaringBitmap/croaring-rs/issues/271"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
