@@ -1,5 +1,70 @@
 [
   {
+    "id": "RUSTSEC-2026-0725",
+    "modified": "2026-12-27T12:38:24Z",
+    "published": "2026-12-23T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Use-after-free when objects from two contexts are mixed",
+    "details": "Since 0.14.0, objects are no longer tied to their context by a lifetime, so\nobjects from two contexts can be passed to the same call. Methods such as\n`Model::eval` and `Tactic::apply` do not check that their arguments belong to the\nsame context. They can return a value that points into a context which is then\nfreed, so safe code can read freed memory.\n\nSince 0.16.0, the same can happen with the thread-local contexts of\n`with_z3_config` and `with_z3_context`. The callback can store an object in a\n`thread_local!`, or panic, which leaves the callback's context installed.\n\nReported by [Yarne Ramakers](https://github.com/Vigintillionn).",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "z3",
+          "purl": "pkg:cargo/z3"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "memory-corruption"
+          ],
+          "cvss": null,
+          "informational": "unsound"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.14.0"
+              },
+              {
+                "fixed": "0.25.1"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/z3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0725.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/prove-rs/z3.rs/pull/647"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0295",
     "modified": "2026-09-21T10:08:00Z",
     "published": "2026-08-12T12:00:00Z",
