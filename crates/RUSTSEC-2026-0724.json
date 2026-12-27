@@ -1,0 +1,76 @@
+{
+  "id": "RUSTSEC-2026-0724",
+  "modified": "2026-12-27T12:38:24Z",
+  "published": "2026-12-26T12:00:00Z",
+  "aliases": [
+    "GHSA-pw6x-mf6v-82h4"
+  ],
+  "related": [],
+  "summary": "A message with an unknown header field can cut a program off from D-Bus",
+  "details": "Affected versions of `zbus` stop reading from the connection when a message's header has a field\nwith a code that they don't know. The D-Bus specification requires such fields to be ignored.\n\nA single message from any peer that may send messages to a program can thus cut the program off\nfrom the bus. A service keeps its name on the bus but answers no more calls, and a client's pending\nand later calls fail. On a system bus, any local user can do this to a service, even if the service\nruns as root.\n\nThe bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13\ndo. Versions before 6.0 also stop reading at a header with an unknown flag, which current versions\nof dbus-daemon pass on too.\n\nThe flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when\n`zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "zbus",
+        "purl": "pkg:cargo/zbus"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "denial-of-service"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "6.9.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/zbus"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0724.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/z-galaxy/zbus/pull/2251"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/z-galaxy/zbus/issues/2123"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
