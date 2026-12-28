@@ -1,0 +1,72 @@
+{
+  "id": "RUSTSEC-2026-0727",
+  "modified": "2026-12-28T22:38:23Z",
+  "published": "2026-12-28T12:00:00Z",
+  "aliases": [
+    "GHSA-wwwr-7cx6-j2xj"
+  ],
+  "related": [],
+  "summary": "FIRE coordinator can report a different key than the one its signers hold",
+  "details": "Nothing refused a `DkgPublicShares` message that listed the same party ID more\nthan once. For such a message the FIRE coordinator\n(`state_machine::coordinator::fire::Coordinator`) reports DKG success with an\naggregate public key that is not the key the signers hold, and not the key its\nown aggregator checks signatures against. Any signer in the DKG can send one.\nThe FROST coordinator is not affected.\n\nThe attacker must control a signer that is a member of the DKG. Nothing else is\nrequired: the coordinator is honest and the transport may be a true broadcast. A\nsigning round that completes is not evidence that the reported key is right,\nbecause the round runs under the signers' key. An application is affected if it\ntakes the group key from the FIRE coordinator, whether from\n`OperationResult::Dkg`, from `get_aggregate_public_key` or from a saved state,\nand relies on it, for example by sending funds to it, without checking that a\nsignature verifies under that exact key. No key material of an honest signer is\ndisclosed and no signature is forged.\n\nVersion 15.1.0 makes two changes. Both coordinators refuse a `DkgPublicShares`\nmessage that lists a party ID more than once. The FIRE coordinator computes the\nkey it reports from the same one-commitment-per-party set that it gives its\naggregator, as the FROST coordinator already did.\n\nUpgrade to 15.1.0. If you cannot: after DKG, check that a signature verifies\nunder the key the coordinator reported, with your own verifier and not by the\nsigning round's result alone, or compare the coordinator's aggregate key with\nthe group key each signer computed.\n\nVersions 14.0.0 to 15.0.3 are affected. The FIRE coordinator has computed its\nkey this way since 7.0.0; how signers before 14.0.0 treat a repeated party was\nnot assessed, and those versions should be assumed affected.\n\nThis was found by reading the code, and the attack as a whole has not been run.\nFound and fixed by the wsts maintainers while reviewing the fix for\nGHSA-8vgq-2rfj-8jwm.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "wsts",
+        "purl": "pkg:cargo/wsts"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "crypto-failure"
+        ],
+        "cvss": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "15.1.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/wsts"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0727.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/xoloki/wsts/pull/273"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
