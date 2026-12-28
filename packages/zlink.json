@@ -1,0 +1,86 @@
+[
+  {
+    "id": "RUSTSEC-2026-0728",
+    "modified": "2026-12-28T22:38:23Z",
+    "published": "2026-12-27T12:00:00Z",
+    "aliases": [
+      "GHSA-wh3p-r34g-g9cj"
+    ],
+    "related": [],
+    "summary": "Clients can stop a Varlink service, or keep its other clients waiting",
+    "details": "Any client that can connect to a service built with an affected version of `zlink` can stop the\nservice, or keep its other clients waiting for their replies:\n\n- **Panic on a crafted call** (0.4.0 to 0.10.2): a service that uses the `zlink::service` attribute\n  macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does\n  a service that implements `zlink::Service` by hand and passes its calls on to a type that uses\n  the `zlink::interface` macro. This doesn't affect services that use the `zlink::Service` derive.\n- **Too many connections** (all versions before 0.11.0): `zlink::Server` and `zlink::MultiServer`\n  stop with an error once clients have used up the file descriptors that the process can have open,\n  1,024 by default on most Linux systems.\n- **Unread replies** (all versions before 0.11.0): `zlink::Server` waits for a client that doesn't\n  read its replies, and answers no other client in the meantime.\n\nThe flaws were corrected in 0.11.0. The `service` macro, deprecated since 0.9.0, is gone, so a\nservice that uses it has to move to `interface` and the `Service` derive, which also avoids the\npanic from 0.9.0 on. The servers close the connections beyond a limit, and `zlink::Server` sends the\nrest of an unread reply in the background.\n\nEven with 0.11.0, a client can keep new clients out by holding all the connections that a server\nallows. If a service has methods that accept file descriptors, a client can still stop it by sending\ntoo many of them.\n\nIf you can't upgrade a service yet, let only trusted users connect to its socket.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zlink",
+          "purl": "pkg:cargo/zlink"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.11.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/zlink"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0728.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zlink/pull/465"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zlink/pull/467"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zlink/pull/471"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]
