@@ -1,13 +1,13 @@
 {
   "id": "RUSTSEC-2026-0724",
-  "modified": "2026-12-27T12:38:24Z",
+  "modified": "2026-12-28T10:43:30Z",
   "published": "2026-12-26T12:00:00Z",
   "aliases": [
     "GHSA-pw6x-mf6v-82h4"
   ],
   "related": [],
   "summary": "A message with an unknown header field can cut a program off from D-Bus",
-  "details": "Affected versions of `zbus` stop reading from the connection when a message's header has a field\nwith a code that they don't know. The D-Bus specification requires such fields to be ignored.\n\nA single message from any peer that may send messages to a program can thus cut the program off\nfrom the bus. A service keeps its name on the bus but answers no more calls, and a client's pending\nand later calls fail. On a system bus, any local user can do this to a service, even if the service\nruns as root.\n\nThe bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13\ndo. Versions before 6.0 also stop reading at a header with an unknown flag, which current versions\nof dbus-daemon pass on too.\n\nThe flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when\n`zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it.",
+  "details": "Affected versions of `zbus` stop reading from the connection when a message's header has a field\nwith a code that they don't know. The D-Bus specification requires such fields to be ignored.\n\nA single message from any peer that may send messages to a program can thus cut the program off\nfrom the bus. A service keeps its name on the bus but answers no more calls, and a client's pending\nand later calls fail. On a system bus, any local user can do this to a service, even if the service\nruns as root.\n\nThe bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13\ndo. Versions before 5.19.1 also stop reading at a header with an unknown flag, which current\nversions of dbus-daemon pass on too.\n\nThe flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when\n`zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it.",
   "severity": [
     {
       "type": "CVSS_V3",
@@ -44,6 +44,12 @@
               "introduced": "0.0.0-0"
             },
             {
+              "fixed": "5.19.1"
+            },
+            {
+              "introduced": "6.0.0-0"
+            },
+            {
               "fixed": "6.9.0"
             }
           ]
@@ -68,6 +74,10 @@
     {
       "type": "REPORT",
       "url": "https://github.com/z-galaxy/zbus/issues/2123"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/z-galaxy/zbus/pull/2267"
     }
   ],
   "database_specific": {
