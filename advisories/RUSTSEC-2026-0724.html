@@ -88,6 +88,10 @@
           December 27, 2026
         </time>
         
+        <time datetime="2026-12-28">
+          (last modified: December 28, 2026)
+        </time>
+        
       </dd>
 
       <dt id="package">Package</dt>
@@ -164,6 +168,12 @@
             </a>
           </li>
         
+          <li>
+            <a href="https://github.com/z-galaxy/zbus/pull/2267">
+              https://github.com/z-galaxy/zbus/pull/2267
+            </a>
+          </li>
+        
         </ul>
       </dd>
       
@@ -220,6 +230,8 @@
         
         <ul>
           
+          <li><code>^5.19.1</code></li>
+          
           <li><code>&#62;=6.9.0</code></li>
           
         </ul>
@@ -243,8 +255,8 @@ from the bus. A service keeps its name on the bus but answers no more calls, and
 and later calls fail. On a system bus, any local user can do this to a service, even if the service
 runs as root.</p>
 <p>The bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13
-do. Versions before 6.0 also stop reading at a header with an unknown flag, which current versions
-of dbus-daemon pass on too.</p>
+do. Versions before 5.19.1 also stop reading at a header with an unknown flag, which current
+versions of dbus-daemon pass on too.</p>
 <p>The flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when
 <code>zbus::Connection::closed()</code> (available since zbus 5.18) returns, so that systemd restarts it.</p>
 
