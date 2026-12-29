@@ -378,7 +378,7 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Impact</h3>
+    <h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>The affected functions set environment variables without synchronization. On Unix-like operating systems, this can crash in multithreaded programs. Programs may segfault due to dereferencing a dangling pointer if an environment variable is read in a different thread than the affected functions. This may occur without the user's knowledge, notably in the Rust standard library or third-party libraries.</p>
 <p>The affected functions from time 0.2.7 through 0.2.22 are:</p>
 <ul>
@@ -397,13 +397,13 @@
 <li><code>time::tzset</code></li>
 </ul>
 <p>Non-Unix targets (including Windows and wasm) are unaffected.</p>
-<h3>Patches</h3>
+<h3 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h3>
 <p>Pending a proper fix, the internal method that determines the local offset has been modified to always return <code>None</code> on the affected operating systems. This has the effect of returning an <code>Err</code> on the <code>try_*</code> methods and <code>UTC</code> on the non-<code>try_*</code> methods.</p>
 <p>Users and library authors with time in their dependency tree should perform <code>cargo update</code>, which will pull in the updated, unaffected code.</p>
 <p>Users of time 0.1 do not have a patch and should upgrade to an unaffected version: time 0.2.23 or greater or the 0.3 series.</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>A possible workaround for crates affected through the transitive dependency in <code>chrono</code>, is to avoid using the default <code>oldtime</code> feature dependency of the <code>chrono</code> crate by disabling its <code>default-features</code> and manually specifying the required features instead.</p>
-<h4>Examples:</h4>
+<h4 id="user-content-examples">Examples:<a href="#user-content-examples" aria-label="Link to heading 'Examples:'" data-heading-content="Examples:" class="anchor"></a></h4>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">chrono = { version = &quot;0.4&quot;, default-features = false, features = [&quot;serde&quot;] }
 </code></pre>

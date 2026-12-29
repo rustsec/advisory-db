@@ -196,7 +196,7 @@ with <code>cc@1.6.0</code> or later on a Unix host. This affects any build that 
 <code>libz-sys</code>. Cargo saves build script stdout under <code>target/</code>, so the values end
 up in anything that stores or shares the <code>target/</code> directory, such as CI caches.</p>
 <p>This is similar to the <a href="https://blog.rust-lang.org/2026/09/21/github-actions-leaking-secrets-when-miri-output-is-cached/">Miri issue</a>.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>To decide whether to link against a system zlib, the <code>libz-sys</code> build script
 compiles a small test program with a compiler command from <code>cc</code> and logs it
 with:</p>
@@ -216,7 +216,7 @@ zlib, unless one of these applies:</p>
 <li>static linking is requested via the <code>static</code> feature or <code>LIBZ_SYS_STATIC=1</code></li>
 <li>the <code>zlib-ng</code> features are enabled without <code>stock-zlib</code></li>
 </ul>
-<h2>Mitigations</h2>
+<h2 id="user-content-mitigations">Mitigations<a href="#user-content-mitigations" aria-label="Link to heading 'Mitigations'" data-heading-content="Mitigations" class="anchor"></a></h2>
 <p>Fixed in <code>libz-sys@1.1.31</code>, which no longer logs the probe command.</p>
 <p>If you cannot upgrade, here are some workarounds:</p>
 <ul>

@@ -228,13 +228,13 @@
 
     <h3 id="description">Description</h3>
     <p>Several methods in <code>circular-buffer</code> drop elements before updating the buffer's start/end metadata. If an element's <code>Drop</code> panics during the drop, the metadata update is skipped, so the buffer still treats the already-dropped elements as live. When the buffer is later dropped (or used after the panic is caught), those elements are visited again — a use-after-free / double-free reachable from safe Rust.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <ul>
 <li><strong>CWE-415 (Double Free):</strong> the same allocation is freed twice.</li>
 <li><strong>CWE-416 (Use-After-Free):</strong> a freed allocation is accessed during a repeated <code>Drop</code>.</li>
 </ul>
 <p>Reachable entirely from safe Rust via <code>catch_unwind</code> with element types whose <code>Drop</code> can panic.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in <code>circular-buffer</code> 2.0.1 by adjusting the buffer's start/end metadata before the elements are dropped.</p>
 
 

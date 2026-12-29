@@ -235,20 +235,46 @@ vendored snapshot is in fact affected by the issues below.</p>
 <p>The following upstream fixes are absent from the snapshot vendored by 0.14.0.
 Each was verified to reproduce against it, by building the vendored sources with
 <code>-DQJS_ENABLE_ASAN=ON</code> and running upstream's own regression tests:</p>
-<p>| upstream fix | issue |
-|---|---|
-| <code>b15a5f1</code> | use-after-free in <code>Map.prototype.clear</code> and <code>Set.prototype.clear</code> |
-| <code>b3f3934</code> | use-after-free in <code>FinalizationRegistry.prototype.unregister</code> |
-| <code>9520aeb</code> | use-after-free of a generator captured during its prologue |
-| <code>691775b</code> | out-of-bounds <code>var_refs</code> read, direct <code>eval</code> past 65535 closure variables |
-| <code>4589fdb</code> | invalid variable index, direct <code>eval</code> in an empty argument scope |
-| <code>16ae782</code> | heap buffer overflow, long substring interned as an atom |</p>
+<table>
+<thead>
+<tr>
+<th>upstream fix</th>
+<th>issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b15a5f1</code></td>
+<td>use-after-free in <code>Map.prototype.clear</code> and <code>Set.prototype.clear</code></td>
+</tr>
+<tr>
+<td><code>b3f3934</code></td>
+<td>use-after-free in <code>FinalizationRegistry.prototype.unregister</code></td>
+</tr>
+<tr>
+<td><code>9520aeb</code></td>
+<td>use-after-free of a generator captured during its prologue</td>
+</tr>
+<tr>
+<td><code>691775b</code></td>
+<td>out-of-bounds <code>var_refs</code> read, direct <code>eval</code> past 65535 closure variables</td>
+</tr>
+<tr>
+<td><code>4589fdb</code></td>
+<td>invalid variable index, direct <code>eval</code> in an empty argument scope</td>
+</tr>
+<tr>
+<td><code>16ae782</code></td>
+<td>heap buffer overflow, long substring interned as an atom</td>
+</tr>
+</tbody>
+</table>
 <p>The first two are reachable from under 300 bytes of ordinary JavaScript, with no
 <code>eval</code>, no typed arrays and no <code>SharedArrayBuffer</code>. Both reach a <code>list_del()</code> on
 freed memory, where the <code>prev</code> and <code>next</code> operands are read out of the freed
 allocation; if that allocation is reclaimed with attacker-controlled contents,
 this writes a chosen pointer to a chosen address rather than merely crashing.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This matters most to embedders that evaluate untrusted or model-generated
 JavaScript in-process. <code>rquickjs</code> can be configured with no host access at all —
 no <code>std</code>, no <code>os</code>, no module loader, no host functions, and limits on steps,
@@ -260,7 +286,7 @@ contained fault.</p>
 wild against a production service in December 2026, reaching native code
 execution in the host process. The specific bug used is not known: the payload
 was not retained.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Upgrade to <code>rquickjs-sys</code> 0.15.0 or later, which vendors a snapshot containing
 all six fixes. Note that the upstream fixes are not present in any tagged
 quickjs-ng release either, including <code>v0.18.0</code>, so embedders linking a system

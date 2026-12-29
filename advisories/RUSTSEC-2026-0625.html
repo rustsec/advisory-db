@@ -311,7 +311,7 @@
 with a short-circuiting comparison. Since the loop stops at the first
 non-zero byte, its running time reveals how many leading bytes of the
 scalar are zero.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Scalars are validated when ECDSA nonces and signing keys are generated
 (<code>Nonce::random</code>, <code>PrivateKey::random</code>, <code>rand::generate_key_pair</code> and
 <code>rand::sign</code>, which draw candidates with <code>rand::random_scalar</code>) and
@@ -326,7 +326,7 @@ Minerva and TPM-Fail attacks). Since only about one in 256 nonces has
 a leading zero byte, an attacker needs to time a large number of
 signing operations under the same signing key.</p>
 <p>Signature verification and public-key operations are not affected.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p><code>libcrux-ecdsa</code> version <code>0.0.10</code> removes the short-circuiting
 zero-check. We recommend users upgrade to <code>libcrux-ecdsa</code> version
 <code>0.0.10</code>. Libcrux aims for secret-independence on the source code

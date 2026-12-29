@@ -222,13 +222,13 @@
 
     <h3 id="description">Description</h3>
     <p>The safe API functions <code>constant::Reader::get</code> and <code>StructSchema::new</code> rely on <code>PointerReader::get_root_unchecked</code>, which can cause undefined behavior (UB) by constructing arbitrary words or schemas.</p>
-<h2><code>Reader::get</code></h2>
+<h2 id="user-content-readerget"><code>Reader::get</code><a href="#user-content-readerget" aria-label="Link to heading 'Reader::get'" data-heading-content="Reader::get" class="anchor"></a></h2>
 <pre><code class="language-rust">pub fn get(&amp;self) -&gt; Result&lt;&lt;T as Owned&gt;::Reader&lt;'static&gt;&gt; {
     // ...
     // UNSAFE: access `words` without validation
 }
 </code></pre>
-<h2><code>StructSchema::new</code></h2>
+<h2 id="user-content-structschemanew"><code>StructSchema::new</code><a href="#user-content-structschemanew" aria-label="Link to heading 'StructSchema::new'" data-heading-content="StructSchema::new" class="anchor"></a></h2>
 <pre><code class="language-rust">pub fn new(builder: RawBrandedStructSchema) -&gt; StructSchema {
     // ...
     // UNSAFE: access encoded nodes without validation

@@ -197,18 +197,18 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p><code>Unzipper::unzip</code> extracts each archive entry to a path built from the entry's
 <strong>raw, attacker-controlled name</strong> without any traversal check. A ZIP archive whose
 entry names contain <code>../</code> components (or an absolute path) can therefore cause
 files to be written <strong>outside</strong> the destination directory chosen by the caller —
 a &quot;zip-slip&quot; / directory-traversal arbitrary file write (CWE-22 / CWE-23 /
 CWE-36).</p>
-<h3>Affected versions</h3>
+<h3 id="user-content-affected-versions">Affected versions<a href="#user-content-affected-versions" aria-label="Link to heading 'Affected versions'" data-heading-content="Affected versions" class="anchor"></a></h3>
 <p>All published versions are affected. <code>unzip</code> has only ever released <code>0.1.0</code>
 (published 2017-12-23) and appears unmaintained, so <strong>no fixed version is
 available</strong>.</p>
-<h3>Proof of concept</h3>
+<h3 id="user-content-proof-of-concept">Proof of concept<a href="#user-content-proof-of-concept" aria-label="Link to heading 'Proof of concept'" data-heading-content="Proof of concept" class="anchor"></a></h3>
 <p>A malicious archive with a single entry named <code>../ESCAPED.txt</code> extracted via
 <code>Unzipper::unzip</code> writes <code>ESCAPED.txt</code> one level above the destination directory.</p>
 

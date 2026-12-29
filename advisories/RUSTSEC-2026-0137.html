@@ -196,9 +196,9 @@
     <h3 id="description">Description</h3>
     <p>Diesel allows to register custom aggregate SQL functions for SQLite via the <code>SqliteAggregate</code> interface.</p>
 <p>To store an instance of the custom aggregate processor Diesel relied on the <code>sqlite3_aggregate_context</code> function provided by sqlite. This function doesn't provide any guarantees about alignment of the returned allocation, which in turn can lead to problems if the type implementing requires a special alignment, e.g. via a custom <code>#[align(x)]</code> attribute on the type implementing this trait. This affects any user of <code>SqliteAggregate</code> that registers the custom aggregate function with an SQLite connection, while using a non-standard alignment on the type implementing this trait.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>The preferred mitigation to the outlined problem is to update to a Diesel version 2.3.8 or newer, which includes fixes for the problem.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Diesel now allocates the corresponding memory on Rust side to get a correctly aligned allocation.</p>
 
 

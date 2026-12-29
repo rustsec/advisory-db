@@ -246,10 +246,10 @@ could thus potentially return an incorrect result because its
 operand's high bits in the inline assembly were set when Rust expected them to be unset.
 This could lead to incorrect results for the constant-time swap and select
 operations built from this comparison.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>In certain circumstances the swap and select instructions on aarch64
 platforms returned incorrect results.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting from version <code>0.0.6</code>, the selector is compared using a <code>tst</code>
 instruction with a mask, which only compares the first 8 bits of the
 selector.</p>

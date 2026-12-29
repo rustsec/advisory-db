@@ -186,14 +186,14 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Impact</h2>
+    <h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>The RPC get_block_template fails when a cell has been used as a cell dep and an input in the different transactions.</p>
 <p>Say cell C is used as a dep group in the transaction A, and is destroyed in the transaction B.</p>
 <p>The node adds transaction A first, then B into the transaction pool. They are both valid. But when generating the block template, if the fee rate of B is higher, it comes before A, which will invalidate A. Currently the RPC get_block_template will fail instead of dropping A.</p>
-<h2>Patch</h2>
+<h2 id="user-content-patch">Patch<a href="#user-content-patch" aria-label="Link to heading 'Patch'" data-heading-content="Patch" class="anchor"></a></h2>
 <p>First, the get_block_template should not fail but dropping the conflict transactions.</p>
 <p>Then we can propose solution to this issue. Here is an example. When a transaction is added to the pool, the pool must consider it depending on all the transactions which dep cell (direct or indirect via dep group) has been destroyed in this transaction. Because future transactions using the destroyed cells as dep will be rejected, the spending transaction only need to wait for all the existing dep transactions on chain.</p>
-<h2>Workaround</h2>
+<h2 id="user-content-workaround">Workaround<a href="#user-content-workaround" aria-label="Link to heading 'Workaround'" data-heading-content="Workaround" class="anchor"></a></h2>
 <pre><code>Submit transaction B when A is already on chain.
 Let B depend on A explicitly, there are several solutions:
     a. Add any output cell on A as a dep cell or input in B.

@@ -229,9 +229,9 @@
 
     <h3 id="description">Description</h3>
     <p>For a hybrid KEM public key of type <code>PublicKey::WingKemDraft06</code> or <code>PublicKey::X25519MlKem768Draft06</code>, the <code>PublicKey::encapsulate_derand</code> function would panic in an indexing operation on a seed input of length shorter than 32 bytes.</p>
-<h1>Impact</h1>
+<h1 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h1>
 <p>Applications encapsulating with an attacker controlled seed value could be made to panic. Since the encapsulation seed should be considered a secret of the encapsulating party for the KEM to remain secure, an application should never take the seed value from a potentially attacker controlled source.</p>
-<h1>Mitigation</h1>
+<h1 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h1>
 <p>With release of version <code>0.0.10</code> of <code>libcrux-kem</code> this bug has been fixed and the serialization functions return <code>InvalidPrivateKey</code> and <code>InvalidPublicKey</code> errors on invalid input buffer lengths.</p>
 <p>We recommend users upgrade to <code>libcrux-kem</code> version <code>0.0.10</code>.</p>
 

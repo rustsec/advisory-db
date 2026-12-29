@@ -194,11 +194,11 @@
 that disagrees with the RFC 9180 label encoding. In particular the
 length value is cast to <code>u16</code> truncating any value exceeding
 65535.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Applications that use hpke-rs to export very large secrets would
 experience interoperability issues with other applications that use a
 correct implementation to export very large secrets.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting with version <code>0.6.0</code>, an error will be returned when
 attempting to call <code>Context::export</code> with an output length &gt; 65535.</p>
 

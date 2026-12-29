@@ -248,7 +248,7 @@ if file.name().ends_with('/') {
     std::io::copy(&amp;mut file, &amp;mut outfile)?;
 }
 </code></pre>
-<h2>Proof of concept</h2>
+<h2 id="user-content-proof-of-concept">Proof of concept<a href="#user-content-proof-of-concept" aria-label="Link to heading 'Proof of concept'" data-heading-content="Proof of concept" class="anchor"></a></h2>
 <p>A one-entry ZIP whose entry name is <code>../foo_pwned.txt</code>, passed to <code>AntReleaseRepoActions::extract_release_archive</code> (obtained via the crate's public <code>&lt;dyn AntReleaseRepoActions&gt;::default_config()</code>), writes <code>foo_pwned.txt</code> as a sibling of
 the destination directory, outside it. Confirmed against the published <code>0.4.3</code> crate.</p>
 

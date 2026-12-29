@@ -208,11 +208,11 @@ attempting to squeeze more than <code>RATE</code> (168 for SHAKE128, 136 for
 SHAKE256) bytes, performed an additional permutation of the state
 before producing the first output block, thus discarding the first
 block of <code>RATE</code> bytes of valid XOF output.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This bug impacts users that rely on this XOF API to squeeze more than
 <code>RATE</code> bytes. It does not impact the use of libcrux-sha3 in
 libcrux-ml-kem or libcrux-ml-dsa.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting from version <code>0.0.8</code> the squeeze functions correctly output
 all blocks including the first block.</p>
 

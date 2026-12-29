@@ -196,7 +196,7 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Impact</h2>
+    <h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Untrusted websocket connections can cause an out-of-memory (OOM) process abort in a client or a server.
 The root cause of the issue is during dataframe parsing.
 Affected versions would allocate a buffer based on the declared dataframe size, which may come from an untrusted source.
@@ -206,18 +206,18 @@ When <code>Vec::with_capacity</code> fails to allocate, the default Rust allocat
 <li>your server application handles untrusted websocket connections</li>
 <li>OR your client application connects to untrusted websocket servers</li>
 </ul>
-<h2>Patches</h2>
+<h2 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h2>
 <p>The crashes are fixed in version <strong>0.26.5</strong> by imposing default dataframe size limits.
 Affected users are advised to update to this version.</p>
 <p>Note that default memory limits are rather large (100MB dataframes and 200 MB messages), so they can still cause DoS in some environments (i.e. 32-bit). New API has been added to fine tune those limits for specific applications.</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <ul>
 <li>Migrate your project to another, maintained Websocket library like Tungstenite.</li>
 <li>Accept only trusted WebSocket traffic.</li>
 <li>Filter the WebSocket traffic though some kind of proxy that ensures sanity limits on messages.</li>
 <li>Handle process aborts gracefully and limit process memory using OS tools.</li>
 </ul>
-<h2>Credits</h2>
+<h2 id="user-content-credits">Credits<a href="#user-content-credits" aria-label="Link to heading 'Credits'" data-heading-content="Credits" class="anchor"></a></h2>
 <p>This issue was reported by <a href="https://github.com/evanrichter">Evan Richter</a> at ForAllSecure and found with <a href="https://forallsecure.com/mayhem-for-code">Mayhem</a> and <a href="https://github.com/rust-fuzz/cargo-fuzz">Cargo Fuzz</a>.</p>
 
 

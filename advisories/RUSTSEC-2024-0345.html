@@ -229,17 +229,17 @@
 crate providing a low-level interface to our OpenPGP implementation.
 When triggered, the process will enter an infinite loop.</p>
 <p>Many thanks to Andrew Gallagher for disclosing the issue to us.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Any software directly or indirectly using the interface
 <code>sequoia_openpgp::cert::raw::RawCertParser</code>.  Notably, this includes all
 software using the <code>sequoia_cert_store</code> crate.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>The <code>RawCertParser</code> does not advance the input stream when
 encountering unsupported cert (primary key) versions, resulting in an
 infinite loop.</p>
 <p>The fix introduces a new raw-cert-specific
 <code>cert::raw::Error::UnuspportedCert</code>.</p>
-<h2>Affected software</h2>
+<h2 id="user-content-affected-software">Affected software<a href="#user-content-affected-software" aria-label="Link to heading 'Affected software'" data-heading-content="Affected software" class="anchor"></a></h2>
 <ul>
 <li>sequoia-openpgp 1.13.0</li>
 <li>sequoia-openpgp 1.14.0</li>

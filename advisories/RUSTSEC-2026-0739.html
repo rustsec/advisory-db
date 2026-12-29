@@ -220,9 +220,9 @@
 proof. A discovered attack that exploits this flaw allows a single malicious party to reconstruct
 the full private key after one signing.</p>
 <p>See details on <a href="https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq">GitHub Advisory</a>.</p>
-<h3>Patches</h3>
+<h3 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h3>
 <p>ZK proof implementation is fixed in <code>cggmp24 v0.7.0</code> release.</p>
-<h3>Exploit detection</h3>
+<h3 id="user-content-exploit-detection">Exploit detection<a href="#user-content-exploit-detection" aria-label="Link to heading 'Exploit detection'" data-heading-content="Exploit detection" class="anchor"></a></h3>
 <p>(see the <a href="https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq">GitHub Advisory</a> for more context about the attack)</p>
 <p>A forged proof looks valid to the vulnerable verifier, but the parameters it lets through can be
 checked. Every key share stores the Ring-Pedersen parameters <code>(hat_N, s, t)</code> of the other parties,
@@ -239,7 +239,7 @@ easy for the attacker. Honest moduli built from safe primes never trigger it.</l
 <p>If any check fails, treat the key as compromised: the party that published those parameters may
 already know the full private key. Rotate it to a new key generated with the patched version of
 the library.</p>
-<h3>Acknowledgements</h3>
+<h3 id="user-content-acknowledgements">Acknowledgements<a href="#user-content-acknowledgements" aria-label="Link to heading 'Acknowledgements'" data-heading-content="Acknowledgements" class="anchor"></a></h3>
 <p>The same issue was found independently by the following people, listed in
 chronological order. We thank them for their responsible disclosure: Mike Voronov
 (<a href="https://github.com/mikevoronov">mikevoronov</a>), Giovanni Deligios and Hubert Ritzdorf from

@@ -219,15 +219,15 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Undefined behavior in <code>as_string()</code> methods</h2>
+    <h2 id="user-content-undefined-behavior-in-as_string-methods">Undefined behavior in <code>as_string()</code> methods<a href="#user-content-undefined-behavior-in-as_string-methods" aria-label="Link to heading 'Undefined behavior in as_string() methods'" data-heading-content="Undefined behavior in as_string() methods" class="anchor"></a></h2>
 <p><code>VendorInfo::as_string()</code>, <code>SoCVendorBrand::as_string()</code>,
 and <code>ExtendedFunctionInfo::processor_brand_string()</code> construct byte slices
 using <code>std::slice::from_raw_parts()</code>, with data coming from
 <code>#[repr(Rust)]</code> structs. This is always undefined behavior.</p>
-<p>See https://github.com/gz/rust-cpuid/issues/40.</p>
+<p>See <a href="https://github.com/gz/rust-cpuid/issues/40">https://github.com/gz/rust-cpuid/issues/40</a>.</p>
 <p>This flaw has been fixed in v9.0.0, by making the relevant structs
 <code>#[repr(C)]</code>.</p>
-<h2><code>native_cpuid::cpuid_count()</code> is unsound</h2>
+<h2 id="user-content-native_cpuidcpuid_count-is-unsound"><code>native_cpuid::cpuid_count()</code> is unsound<a href="#user-content-native_cpuidcpuid_count-is-unsound" aria-label="Link to heading 'native_cpuid::cpuid_count() is unsound'" data-heading-content="native_cpuid::cpuid_count() is unsound" class="anchor"></a></h2>
 <p><code>native_cpuid::cpuid_count()</code> exposes the unsafe <code>__cpuid_count()</code> intrinsic
 from <code>core::arch::x86</code> or <code>core::arch::x86_64</code> as a safe function, and uses
 it internally, without checking the
@@ -240,7 +240,7 @@ called.</p>
 compiles only on these architectures, so others are unaffected.</p>
 <p>This issue is mitigated by the fact that affected programs are expected
 to crash deterministically every time.</p>
-<p>See https://github.com/gz/rust-cpuid/issues/41.</p>
+<p>See <a href="https://github.com/gz/rust-cpuid/issues/41">https://github.com/gz/rust-cpuid/issues/41</a>.</p>
 <p>The flaw has been fixed in v9.0.0, by intentionally breaking compilation
 when targeting SGX or 32-bit x86 without SSE. This covers all affected CPUs.</p>
 

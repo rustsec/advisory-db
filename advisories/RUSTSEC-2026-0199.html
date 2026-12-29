@@ -266,7 +266,7 @@
     <p><code>bcrypt::verify(password, hash)</code> and <code>HashParts::from_str(hash)</code> panic in
 <code>str::slice_error_fail</code> when given a 60-byte <code>&amp;str</code> containing a multi-byte
 UTF-8 character at certain byte positions.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Any Rust code that calls <code>bcrypt::verify</code> (or <code>HashParts::from_str</code>) with an
 attacker-controlled hash string will panic. The <code>bcrypt</code> crate is
 <code>#![forbid(unsafe_code)]</code>, so this is limited to a denial-of-service and
@@ -280,7 +280,7 @@ crash the service on every login attempt against the tampered account.</li>
 <li>Password managers or vault services loading hashes from untrusted
 configuration sources.</li>
 </ul>
-<h2>Root cause</h2>
+<h2 id="user-content-root-cause">Root cause<a href="#user-content-root-cause" aria-label="Link to heading 'Root cause'" data-heading-content="Root cause" class="anchor"></a></h2>
 <p><code>split_hash</code> performed five <code>&amp;str</code> slicing operations on the input hash:
 <code>&amp;hash[1..3]</code>, <code>&amp;hash[4..6]</code>, <code>&amp;hash[7..]</code>, <code>&amp;salt_and_hash[..22]</code>, and
 <code>&amp;salt_and_hash[22..]</code>. None of these were char-boundary-checked. Any input
@@ -293,13 +293,13 @@ PR #95 (commit <code>e9a8394</code>, released as 0.19.0).</p>
 was not removed, but was silently rendered ineffective by the new
 <code>bytes[0] != b'$'</code> guard, which rejected its input earlier and prevented
 it from reaching the buggy slices — leaving CI green through the regression.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p><code>split_hash</code> now rejects any hash string containing non-ASCII bytes up
 front. A valid bcrypt hash is always exactly 60 ASCII bytes, so this
 closes the entire class of byte-boundary panics rather than guarding each
 slice individually.</p>
 <p>The fix was merged in PR #103 and released as <code>bcrypt 0.19.2</code> on 2026-06-20.</p>
-<h2>Downstream impact</h2>
+<h2 id="user-content-downstream-impact">Downstream impact<a href="#user-content-downstream-impact" aria-label="Link to heading 'Downstream impact'" data-heading-content="Downstream impact" class="anchor"></a></h2>
 <p><code>pyca/bcrypt</code> (which depended on <code>bcrypt 0.19.1</code>) is <strong>not</strong> affected. Its
 Python-side wrapper performs its own byte-level salt parsing before
 invoking <code>bcrypt::hash_with_salt</code>, and never reaches the buggy code path

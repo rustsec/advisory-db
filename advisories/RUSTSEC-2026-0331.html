@@ -238,9 +238,9 @@
 
     <h3 id="description">Description</h3>
     <p>The deserialization functions <code>X25519MlKem768Draft00PrivateKey::decode</code> <code>X25519MlKem768Draft00PublicKey::decode</code> and <code>XWingKemDraft06PublicKey::decode</code> would panic during an indexing operation when provided an input slice that is shorter than the length of the given key type, i.e. shorter than 2400 bytes in the case of the <code>X25519MlKem768Draft00</code> private key and shorter than 1184 bytes in the case of the <code>X25519MlKem768Draft</code> and <code>XWingKemDraft06</code> public keys.</p>
-<h1>Impact</h1>
+<h1 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h1>
 <p>Applications decoding attacker provided slices into the above mentioned private and public key types could be made to panic.</p>
-<h1>Mitigation</h1>
+<h1 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h1>
 <p>With release of version <code>0.0.10</code> of <code>libcrux-kem</code> this bug has been fixed and the serialization functions return <code>InvalidPrivateKey</code> and <code>InvalidPublicKey</code> errors on invalid input buffer lengths.</p>
 <p>We recommend users upgrade to <code>libcrux-kem</code> version <code>0.0.10</code>.</p>
 

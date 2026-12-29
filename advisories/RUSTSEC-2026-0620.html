@@ -195,28 +195,68 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p>Any user using the AVX-512 backend of <code>curve25519-dalek</code> could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of <code>curve25519-dalek</code> in the range <code>1.1.0–5.0.0</code>, inclusive, except <code>4.1.4</code>, which contains a backported fix. No other backends are affected: <code>serial</code>, <code>fiat</code>, and <code>simd</code> (AVX2) are all fine.</p>
-<h2>Who Is Affected</h2>
+<h2 id="user-content-who-is-affected">Who Is Affected<a href="#user-content-who-is-affected" aria-label="Link to heading 'Who Is Affected'" data-heading-content="Who Is Affected" class="anchor"></a></h2>
 <p>Anyone who used <code>curve25519-dalek</code> with the AVX-512 backend. Here is how that would happen, based on crate version:</p>
-<p>|Version|How AVX-512 backend is enabled|
-|-------|----------------------|
-|<code>5.0.0</code> | The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> or built with <code>target_feature=+avx512ifma,+avx512vl</code> (or <code>-C target-cpu=native</code> on an AVX-512 target) on <code>rustc</code> ≥ 1.89 or nightly. In addition, the CPU it's being run on must have those features (runtime selection) |
-|<code>4.2.0–5.0.0-rc.1</code> | The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code> on nightly. |
-|<code>4.0.0–4.1.3</code> | The crate must be compiled with nightly and the CPU it's being run on must have <code>avx512ifma</code> and <code>avx512vl</code> (i.e., runtime backend selection). |
-|<code>1.1.0–3.2.1</code> | The nightly-only <code>simd_backend</code> feature must be set and the build must have <code>target_feature=+avx512ifma</code> |</p>
-<h2>Impact</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>How AVX-512 backend is enabled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5.0.0</code></td>
+<td>The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> or built with <code>target_feature=+avx512ifma,+avx512vl</code> (or <code>-C target-cpu=native</code> on an AVX-512 target) on <code>rustc</code> ≥ 1.89 or nightly. In addition, the CPU it's being run on must have those features (runtime selection)</td>
+</tr>
+<tr>
+<td><code>4.2.0–5.0.0-rc.1</code></td>
+<td>The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code> on nightly.</td>
+</tr>
+<tr>
+<td><code>4.0.0–4.1.3</code></td>
+<td>The crate must be compiled with nightly and the CPU it's being run on must have <code>avx512ifma</code> and <code>avx512vl</code> (i.e., runtime backend selection).</td>
+</tr>
+<tr>
+<td><code>1.1.0–3.2.1</code></td>
+<td>The nightly-only <code>simd_backend</code> feature must be set and the build must have <code>target_feature=+avx512ifma</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>On the AVX-512 backend, Edwards or Ristretto computations including scalar multiplication with an attacker-chosen point could be made to be incorrect. No other backends are affected. x-only multiplication used in <code>x25519-dalek</code> is unaffected. <code>ed25519-dalek</code> <em>may</em> be affected, though, in the worst case, a valid signature under an attacker-chosen public key would appear as invalid.</p>
-<h2>Workaround</h2>
+<h2 id="user-content-workaround">Workaround<a href="#user-content-workaround" aria-label="Link to heading 'Workaround'" data-heading-content="Workaround" class="anchor"></a></h2>
 <p>The workaround depends on the version you're using:</p>
-<p>|Version|Workaround|
-|-------|----------|
-|<code>5.0.0</code> | Do not compile with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> and do not build with <code>target_feature=+avx512ifma,+avx512vl</code> or <code>-C target-cpu=native</code> on an AVX-512 target. You can set <code>--cfg curve25519_dalek_backend=&quot;simd&quot;</code> instead. |
-|<code>4.2.0–5.0.0-rc.1</code> | Do not set <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code>. Or compile on stable. |
-|<code>4.0.0–4.1.3</code> | Override the backend to <code>--cfg curve25519_dalek_backend=&quot;serial&quot;</code>, or compile on stable. |
-|<code>1.1.0–3.2.1</code> | Do not set the <code>simd_backend</code> feature. Or do not set <code>target_feature=+avx512ifma</code> or <code>-C target-cpu=native</code> on an AVX-512 target in the build. |</p>
-<h2>More Details</h2>
-<p>A more complete writeup can be found at https://github.com/dalek-cryptography/curve25519-dalek/issues/934</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5.0.0</code></td>
+<td>Do not compile with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> and do not build with <code>target_feature=+avx512ifma,+avx512vl</code> or <code>-C target-cpu=native</code> on an AVX-512 target. You can set <code>--cfg curve25519_dalek_backend=&quot;simd&quot;</code> instead.</td>
+</tr>
+<tr>
+<td><code>4.2.0–5.0.0-rc.1</code></td>
+<td>Do not set <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code>. Or compile on stable.</td>
+</tr>
+<tr>
+<td><code>4.0.0–4.1.3</code></td>
+<td>Override the backend to <code>--cfg curve25519_dalek_backend=&quot;serial&quot;</code>, or compile on stable.</td>
+</tr>
+<tr>
+<td><code>1.1.0–3.2.1</code></td>
+<td>Do not set the <code>simd_backend</code> feature. Or do not set <code>target_feature=+avx512ifma</code> or <code>-C target-cpu=native</code> on an AVX-512 target in the build.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="user-content-more-details">More Details<a href="#user-content-more-details" aria-label="Link to heading 'More Details'" data-heading-content="More Details" class="anchor"></a></h2>
+<p>A more complete writeup can be found at <a href="https://github.com/dalek-cryptography/curve25519-dalek/issues/934">https://github.com/dalek-cryptography/curve25519-dalek/issues/934</a></p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>

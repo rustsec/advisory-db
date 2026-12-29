@@ -302,7 +302,7 @@ No out-of-bounds write or code execution was demonstrated.</p>
 <p>Affected: every release line prior to the backported fixes — <code>&lt; 0.21.16</code>,
 <code>0.22.0</code>–<code>0.22.1</code>, and <code>0.23.0</code>. The block-quant path had already received an
 analogous blob-size guard; the dense <code>DatLoader</code> path was missed.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Upgrade to <code>0.21.16</code>, <code>0.22.2</code>, or <code>0.23.1</code>. The fix computes the shape product
 and byte size with <code>checked_mul</code> and rejects the tensor on overflow
 (commit <a href="https://github.com/sonos/tract/commit/34c7df2c9bd2a36583e09b52f3e6319bf23102e8"><code>34c7df2</code></a>).</p>

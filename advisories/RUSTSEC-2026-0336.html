@@ -243,7 +243,7 @@ invoked it.</p>
 appended it, so the tag was present on the wire and looked like integrity
 protection. It was decorative: a receiver accepted any message regardless of
 whether the MAC was correct, wrong, or absent.</p>
-<h2>Consequences</h2>
+<h2 id="user-content-consequences">Consequences<a href="#user-content-consequences" aria-label="Link to heading 'Consequences'" data-heading-content="Consequences" class="anchor"></a></h2>
 <ul>
 <li>An attacker able to inject or modify MIKEY messages in transit faced no
 integrity check. Modified RAND, SSRC or security-policy payloads were accepted
@@ -257,7 +257,7 @@ actually proven by either party.</li>
 <p>The practical severity was bounded by GHSA-fwjg-cm92-j3hj (cleartext TGK), which
 already let a passive observer recover the key material outright without needing
 to forge anything.</p>
-<h2>The fix</h2>
+<h2 id="user-content-the-fix">The fix<a href="#user-content-the-fix" aria-label="Link to heading 'The fix'" data-heading-content="The fix" class="anchor"></a></h2>
 <p><code>complete_psk</code> now verifies the message MAC <strong>before</strong> any decryption, so a
 message that fails authentication yields no key material at all. A <code>MacAlg::Null</code>
 payload, an absent MAC and a truncated MAC are each refused rather than treated
@@ -272,7 +272,7 @@ be accepted, because the optional COUNTER timestamp is emitted rather than a
 mandatory NTP type and no record of seen timestamps or RAND values is kept. That
 gap is tracked at <a href="https://github.com/waxspin/mykey/issues/24">https://github.com/waxspin/mykey/issues/24</a> and is not covered
 by this advisory.</p>
-<h2>Workarounds</h2>
+<h2 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h2>
 <p>Treat parsed MIKEY messages as unauthenticated input: do not rely on pre-shared
 key mode for peer authentication or message integrity, and carry it over a
 transport that provides both.</p>

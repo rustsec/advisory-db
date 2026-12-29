@@ -257,13 +257,13 @@ garbage while <code>self</code> is still droppable, so an unwind from <code>inci
 <code>Arc::new</code> decrements a refcount through an uninitialized pointer. The
 <code>make_shared_incin!</code> macro is instantiated five times, so this covers <code>queue</code>,
 <code>stack</code>, <code>map</code>, <code>channel::spmc</code> and <code>channel::mpmc</code>.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <ul>
 <li>CWE-415 (Double Free): the same allocation is freed twice.</li>
 <li>CWE-416 (Use-After-Free): a freed allocation is accessed during a repeated <code>Drop</code>.</li>
 <li>CWE-908 (Use of Uninitialized Resource): an <code>Arc</code> is constructed from uninitialized bytes.</li>
 </ul>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>No fixed release is available. The crate has had no release since 2018-11-18 and
 the maintainer has not responded to the report.</p>
 

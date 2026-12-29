@@ -232,7 +232,7 @@ If the destructor panics the replacement is never written, but the backing
 storage still holds the old value's metadata.</p>
 <p>This is separate from RUSTSEC-2021-0033, which covered a clone panic on
 insertion in <code>push_cloned</code> and was fixed in 0.6.1.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>A heap-owning value is freed twice, corrupting the allocator. Reachable from
 safe Rust with any element type whose <code>Drop</code> can panic — no <code>unsafe</code> on the
 caller's side.</p>
@@ -242,7 +242,7 @@ caller's side.</p>
 </ul>
 <p>Confirmed under AddressSanitizer, which reports <code>attempting double-free</code> on all
 three paths.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in 0.8.2.</p>
 
 

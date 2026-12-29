@@ -200,7 +200,7 @@
     <h3 id="description">Description</h3>
     <p>There is a race condition that can lead to a use-after-free if a <code>oneshot::Receiver</code> is polled but then dropped instead of polled to completion. This could happen if the receiver future was cancelled while receiving, for example by being wrapped in a timeout future or similar.</p>
 <p>When the <code>Receiver</code> is polled (<code>Future::poll</code>) it writes a waker to the channel and sets it to the <code>RECEIVING</code> state. If the <code>Receiver</code> was then dropped (instead of polled to completion), the <code>Drop</code> implementation on <code>Receiver</code> unconditionally swapped the channel state to <code>DISCONNECTED</code> and only after doing so it read back its waker from the heap allocation and dropped it. The problem is that the <code>DISCONNECTED</code> state could be observed by the <code>Sender</code>, which would lead to it deallocating the channel heap memory. If the <code>Sender</code> manage to free the channel before the <code>Receiver</code> managed to proceed to dropping the waker, then the <code>Receiver</code> would read from the freed channel memory (use-after-free).</p>
-<p>The fix was submitted in https://github.com/faern/oneshot/pull/74 and published as part of <code>oneshot</code> version <code>0.1.12</code>.</p>
+<p>The fix was submitted in <a href="https://github.com/faern/oneshot/pull/74">https://github.com/faern/oneshot/pull/74</a> and published as part of <code>oneshot</code> version <code>0.1.12</code>.</p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>

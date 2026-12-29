@@ -264,12 +264,12 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Impact</h2>
+    <h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p><strong>Vulnerability Type</strong>:
 Improper Control of Generation of Code ('Code Injection') (CWE-94) / Improper Check for Unusual or Exceptional Conditions (CWE-754) / Improper Input Validation (CWE-20) / Use of Low-Level Functionality (CWE-695) / Improper Privilege Management (CWE-269) / External Control of System or Configuration Setting (CWE-15).</p>
 <p><strong>Technical Details</strong>:
 The vulnerability exists in the JIT (Just-In-Time) compilation engine, which is fully exposed via the CFFI (Foreign Function Interface). Due to Improper Input Validation and External Control of Code Generation, an attacker can supply malicious parameters or instruction sequences through the CFFI layer. Since the library often operates with elevated privileges or within high-performance computing contexts, this allows for Arbitrary Code Execution (ACE) at the privilege level of the host process.</p>
-<h2>Who is Impacted?</h2>
+<h2 id="user-content-who-is-impacted">Who is Impacted?<a href="#user-content-who-is-impacted" aria-label="Link to heading 'Who is Impacted?'" data-heading-content="Who is Impacted?" class="anchor"></a></h2>
 <ul>
 <li>Developers using the library as a dynamic linked library (.so, .dll, .dylib) in multi-language environments (e.g., Python, Node.js, C++).</li>
 <li>Cloud Service Providers running the library in multi-tenant environments or automated model-training pipelines.</li>
@@ -278,7 +278,7 @@ Patches</li>
 <li>Affected versions: &lt; 0.2.8</li>
 <li>Patched version: 0.2.9</li>
 </ul>
-<h2>Workarounds</h2>
+<h2 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h2>
 <p>If you cannot upgrade immediately, please consider the following mitigations:</p>
 <ul>
 <li>Strict Sandboxing: Run the library within a restricted sandbox (e.g., WebAssembly, Docker with non-root user, or seccomp profiles) to limit system call access.</li>
@@ -286,7 +286,7 @@ Patches</li>
 <li>Input Filtering: If possible, implement an application-level validation layer to sanitize any data passed to the CFFI interfaces.</li>
 <li>Disable JIT (if applicable): If your workload allows, use the interpreter-only mode (if provided by the library) to bypass the JIT engine entirely.</li>
 </ul>
-<h2>References</h2>
+<h2 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h2>
 <p><a href="https://security.apich.org/">Apich Organization Security Team Homepage</a></p>
 
 

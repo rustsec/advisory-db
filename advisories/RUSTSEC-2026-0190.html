@@ -198,7 +198,7 @@
     <h3 id="description">Description</h3>
     <p>Affected versions of this crate violate borrow rules, resulting in undefined behavior, when the user adds context to an error via <code>Error::context</code> and then later calls <code>Error::downcast_mut</code> on the returned <code>Error</code>.</p>
 <p>The flaw was corrected in commit <code>6e8c000</code> by revising how the mutable reference is constructed, avoiding inclusion of a shared reference in the resulting borrow chain.</p>
-<h2>Example</h2>
+<h2 id="user-content-example">Example<a href="#user-content-example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h2>
 <pre><code class="language-rust">use anyhow::Error;
 use std::fmt;
 
@@ -218,7 +218,7 @@ fn main() {
     println!(&quot;{:?}&quot;, error);
 }
 </code></pre>
-<h2>Miri output</h2>
+<h2 id="user-content-miri-output">Miri output<a href="#user-content-miri-output" aria-label="Link to heading 'Miri output'" data-heading-content="Miri output" class="anchor"></a></h2>
 <pre><code>error: Undefined Behavior: trying to retag from &lt;1538&gt; for Unique permission at alloc602[0x38], but that tag only grants SharedReadOnly permission for this location
    --&gt; src/ptr.rs:170:18
     |

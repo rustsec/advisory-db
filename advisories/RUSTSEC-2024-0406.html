@@ -253,9 +253,9 @@
 <p>In the worst case, depending on how a canister uses the <code>BTreeMap</code>, an adversary could interact with the canister through its API and trigger interactions with the map that keep consuming memory due to the memory leak. This could potentially lead to using an excessive amount of memory, or even running out of memory.</p>
 <p>This issue has been fixed in <a href="https://github.com/dfinity/stable-structures/pull/212">dfinity/stable-structures/pull/212</a> by changing the logic for deallocating nodes to ensure that all of a node's memory chunks are deallocated. Tests have been added to prevent regressions of this nature moving forward.</p>
 <p><strong>Note:</strong> Users of stable-structure &lt; 0.6.0 are not affected.</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>Users who are not storing unbounded types in <code>BTreeMap</code> are not affected and do not need to upgrade. Otherwise, an upgrade to version <code>0.6.4</code> is necessary.</p>
-<h3>References</h3>
+<h3 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h3>
 <ul>
 <li><a href="https://github.com/dfinity/stable-structures/security/advisories/GHSA-3rcq-39xp-7xjp">GitHub Security Advisory (GHSA-3rcq-39xp-7xjp)</a></li>
 <li><a href="https://github.com/dfinity/stable-structures/pull/212">dfinity/stable-structures/pull/212</a></li>

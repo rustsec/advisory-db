@@ -264,7 +264,7 @@
 
     <h3 id="description">Description</h3>
     <p>Affected versions of the <code>thrift</code> crate size a buffer directly from an attacker-controlled 4-byte length read off the wire, before reading any payload and with no upper bound, allowing a hostile peer to force a large eager allocation or an immediate abort (denial of service, CWE-400 / CWE-789). This is the Rust implementation's instance of the CVE-2020-13949 pattern, published by the Apache Thrift PMC as CVE-2026-43868.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>In <code>TBinaryInputProtocol::read_bytes</code> (<code>src/protocol/binary.rs</code>), the length is read as a <code>i32</code> from the transport and cast straight to <code>usize</code> to size a zeroing buffer <strong>before</strong> any payload is read:</p>
 <pre><code class="language-rust">fn read_bytes(&amp;mut self) -&gt; crate::Result&lt;Vec&lt;u8&gt;&gt; {
     let num_bytes = self.transport.read_i32::&lt;BigEndian&gt;()? as usize; // length from the wire
@@ -278,7 +278,7 @@
 <li>A negative length casts to a huge <code>usize</code> (up to <code>usize::MAX</code>), causing an immediate allocation failure / abort.</li>
 </ul>
 <p><code>read_string</code> routes through <code>read_bytes</code>, so string fields are affected the same way. The sink is reachable from any peer sending binary-protocol data, so this is an unauthenticated, network-reachable denial of service.</p>
-<h2>The fix</h2>
+<h2 id="user-content-the-fix">The fix<a href="#user-content-the-fix" aria-label="Link to heading 'The fix'" data-heading-content="The fix" class="anchor"></a></h2>
 <p>From <code>thrift</code> 0.23.0 onward, <code>read_bytes</code> goes through <code>read_binary_len</code>, which rejects negative sizes and enforces <code>TConfiguration::max_string_size</code> (default 100 MiB), alongside default message, frame, and recursion limits.</p>
 <p>A separate, related gap on the non-strict message-name path was published as CVE-2026-58389 and fixed in 0.24.0; this advisory covers the <code>read_bytes</code> unbounded allocation (CVE-2026-43868), fixed in 0.23.0.</p>
 

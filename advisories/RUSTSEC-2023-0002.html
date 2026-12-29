@@ -197,7 +197,7 @@ the git2 Rust package does not do any host key checking.</p>
 <p>Additionally,
 the provided API is not sufficient for a an application
 to do meaningful checking itself.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>When connecting to an ssh repository,
 and when an attacker can redirect the connection
 (performing a malice-in-the-middle attack)
@@ -219,7 +219,7 @@ Also, since the data doesn't arrive where intended,
 it constitutes a denial of service.</p>
 </li>
 </ul>
-<h2>Technical details</h2>
+<h2 id="user-content-technical-details">Technical details<a href="#user-content-technical-details" aria-label="Link to heading 'Technical details'" data-heading-content="Technical details" class="anchor"></a></h2>
 <p>The <code>git2</code> Rust package (henceforth, git2-rs)
 unconditionally calls the underlying C <code>libgit2</code> functions to set
 an ssh certificate check callback.
@@ -245,13 +245,13 @@ whether <code>libgit2</code>'s checks succeeded,
 so it is difficult for the application cannot work around the problem.</p>
 </li>
 </ul>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Upgrade to git2-rs 0.16.x.</p>
 <p>The default behaviour in 0.16.x is to
 honour <code>libgit2</code>'s validity determination.</p>
 <p>Note that adding this previously skipped check
 may cause existing setups to stop working.</p>
-<h2>Relationship to CVE-2022-46176</h2>
+<h2 id="user-content-relationship-to-cve-2022-46176">Relationship to CVE-2022-46176<a href="#user-content-relationship-to-cve-2022-46176" aria-label="Link to heading 'Relationship to CVE-2022-46176'" data-heading-content="Relationship to CVE-2022-46176" class="anchor"></a></h2>
 <p>This bug manifested in cargo where it was assigned CVE-2022-46176.</p>
 <p>The same bug exists in other applications which use
 affected versions of git2-rs

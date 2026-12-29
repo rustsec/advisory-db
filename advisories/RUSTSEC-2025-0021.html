@@ -340,12 +340,12 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>gitoxide uses SHA-1 hash implementations without any collision detection, leaving it vulnerable to hash collision attacks.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>gitoxide uses the <code>sha1_smol</code> or <code>sha1</code> crate, both of which implement standard SHA-1 without any mitigations for collision attacks. This means that two distinct Git objects with colliding SHA-1 hashes would break the Git object model and integrity checks when used with gitoxide.</p>
 <p>The SHA-1 function is considered cryptographically insecure. However, in the wake of the SHAttered attacks, this issue was mitigated in Git 2.13.0 in 2017 by using the <a href="https://github.com/crmarcstevens/sha1collisiondetection">sha1collisiondetection</a> algorithm by default and producing an error when known SHA-1 collisions are detected. Git is in the process of migrating to using SHA-256 for object hashes, but this has not been rolled out widely yet and gitoxide does not support SHA-256 object hashes.</p>
-<h3>PoC</h3>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <p>The following program demonstrates the problem, using the two <a href="https://shattered.io/">SHAttered PDFs</a>:</p>
 <pre><code class="language-rust">use sha1_checked::{CollisionResult, Digest};
 
@@ -388,7 +388,7 @@ fn main() {
 </code></pre>
 <p>The latter behaviour matches Git.</p>
 <p>Since the SHAttered PDFs are not in a valid format for Git objects, a direct proof‐of‐concept using higher‐level APIs cannot be immediately demonstrated without significant computational resources.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>An attacker with the ability to mount a collision attack on SHA-1 like the <a href="https://shattered.io/">SHAttered</a> or <a href="https://sha-mbles.github.io/">SHA-1 is a Shambles</a> attacks could create two distinct Git objects with the same hash. This is becoming increasingly affordable for well‐resourced attackers, with the Shambles researchers in 2020 estimating $45k for a chosen‐prefix collision or $11k for a classical collision, and projecting less than $10k for a chosen‐prefix collision by 2025. The result could be used to disguise malicious repository contents, or potentially exploit assumptions in the logic of programs using gitoxide to cause further vulnerabilities.</p>
 <p>This vulnerability affects any user of gitoxide, including <code>gix-*</code> library crates, that reads or writes Git objects.</p>
 

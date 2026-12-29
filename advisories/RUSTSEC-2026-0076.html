@@ -271,11 +271,11 @@ hint vector are strictly increasing and below a maximum value which
 depends on the choice of ML-DSA parameter set (line 4).</p>
 <p>In libcrux-ml-dsa, hint decoding did not check the boundedness of the
 cumulative hint counter of the last row of the hint vector.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>A manipulated invalid hint can cause an out-of-bounds memory access
 since the hint decoding logic may attempt to read outside the bounds
 of the serialized signature, causing a runtime panic.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting from version <code>0.0.8</code>, hint decoding will check the cumulative
 hint counter of the last row as well.</p>
 

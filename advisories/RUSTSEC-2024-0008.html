@@ -196,20 +196,20 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>Insufficient validation of outbound header values may lead to request splitting or response splitting attacks in scenarios where attackers have sufficient control over outbound headers.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>Outbound <code>trillium_http::HeaderValue</code> and <code>trillium_http::HeaderName</code> can be constructed infallibly and were not checked for illegal bytes when sending requests. Thus, if an attacker has sufficient control over header values (or names) in a request that they could inject <code>\r\n</code> sequences, they could get the client and server out of sync, and then pivot to gain control over other parts of requests or responses. (i.e. exfiltrating data from other requests, SSRF, etc.)</p>
-<h3>Patches</h3>
-<h4>trillium-client &gt;= 0.5.4:</h4>
+<h3 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h3>
+<h4 id="user-content-trillium-client--054">trillium-client &gt;= 0.5.4:<a href="#user-content-trillium-client--054" aria-label="Link to heading 'trillium-client &gt;= 0.5.4:'" data-heading-content="trillium-client &gt;= 0.5.4:" class="anchor"></a></h4>
 <ul>
 <li>If any header name or header value is invalid in the client request headers, awaiting the client Conn returns an <code>Error::MalformedHeader</code> prior to any network access.</li>
 </ul>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>trillium client applications should sanitize or validate untrusted input that is included in header values and header names. Carriage return, newline, and null characters are not allowed.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>This only affects use cases where attackers have control of outbound headers, and can insert &quot;\r\n&quot; sequences. Specifically, if untrusted and unvalidated input is inserted into header names or values.</p>
-<h3>Credit</h3>
+<h3 id="user-content-credit">Credit<a href="#user-content-credit" aria-label="Link to heading 'Credit'" data-heading-content="Credit" class="anchor"></a></h3>
 <p>Discovered and reported by <a href="https://github.com/divergentdave">@divergentdave</a></p>
 
 

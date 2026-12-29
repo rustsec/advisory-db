@@ -190,7 +190,7 @@
 
     <h3 id="description">Description</h3>
     <p>On 32-bit platforms, decoding a crafted image may lead to out-of-bounds writes due to integer overflow in length calculation. This could allow arbitrary code execution.</p>
-<h3>Details &amp; PoC</h3>
+<h3 id="user-content-details--poc">Details &amp; PoC<a href="#user-content-details--poc" aria-label="Link to heading 'Details &amp; PoC'" data-heading-content="Details &amp; PoC" class="anchor"></a></h3>
 <p>The test listed below fail under miri with command <code>cargo +nightly miri test --release -p jxl-grid</code></p>
 <p>Or you can use Address Sanitizer, which ignores Rust-specific UB like aliasing but still flags out-of-bounds accesses:</p>
 <p><code>RUSTFLAGS=-Zsanitizer=address cargo +nightly test -Zbuild-std -p jxl-grid --release --target x86_64-unknown-linux-gnu</code></p>

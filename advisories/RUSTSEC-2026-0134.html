@@ -208,9 +208,9 @@
     <p>Diesel relies on libmysqlclient for interacting with Mysql compatible databases. This library requires to provide date/time values according to the byte layout of their <code>MYSQL_TIME</code> type.</p>
 <p>Diesel replicated this type as <code>#[repr(C)]</code> struct, populated all the fields of this struct and then casted this value to an array of bytes. As this cast exposes padding bytes contained in this struct, this is undefined behaviour.</p>
 <p>This vulnerability affects any user serializing date/time values using the Mysql backend.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>The preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Diesel now manually serializes the relevant data without accessing the padding bytes.</p>
 
 

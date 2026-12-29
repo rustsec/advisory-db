@@ -199,10 +199,10 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p>All versions of <code>sevenz-rust</code> fail to validate file paths when extracting in <code>decompress_impl</code> (the underlying function used in the exposed decompress api functions).</p>
 <p>This oversight allows a maliciously crafted archive to extract outside the extraction directory, from both relative paths such as <code>../../../...</code> or absolute paths like <code>C:\\...</code> or <code>/etc/...</code>, which could lead to file disclosure or remote command execution in combination with other flaws or social engineering.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>The following line numbers will be referencing the latest version v0.6.1. The specific point of failure is at <code>de_funcs.rs::101</code> inside <code>decompress_impl</code>.</p>
 <pre><code class="language-rust">seven.for_each_entries(|entry, reader| {
     let dest_path = dest.join(entry.name());
@@ -211,7 +211,7 @@
 </code></pre>
 <p>When the function iterates through each entry, it blindly joins the entry name with the output directory before passing the path into <code>extract_fn</code>, <code>default_entry_extract_fn</code> unless specified otherwise by user. This allows for relative path traversal from simple path concatenation and absolute path traversal due to <a href="https://doc.rust-lang.org/std/path/struct.Path.html#method.join">std::path::join</a>'s edge case where if the &quot;[passed] path is absolute, it replaces the current path.&quot;</p>
 <p><code>default_entry_extract_fn</code> also fails to validate if the entry it is given has a safe extraction path before it writes to disk at <code>de_funcs.rs::135</code>.</p>
-<h2>Status</h2>
+<h2 id="user-content-status">Status<a href="#user-content-status" aria-label="Link to heading 'Status'" data-heading-content="Status" class="anchor"></a></h2>
 <p>The project has been abandoned and the repository has been deleted, so no upstream fix is expected. Users should migrate away from the library in favor of a modern up-to-date 7z library such as <code>sevenz-rust2</code>.</p>
 
 

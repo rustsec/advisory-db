@@ -180,10 +180,10 @@
     <h3 id="description">Description</h3>
     <p><code>SplitVec::extend_from_slice</code> increments the logical length <code>self.len</code> before cloning the incoming elements into the reserved slots. If an element's <code>Clone</code> panics mid-fill, unwinding leaves <code>self.len</code> counting slots that were never initialized. A later safe read (<code>get</code>, indexing, <code>iter</code>) then reads one of those uninitialized slots.</p>
 <p>This is reachable from safe Rust — a read of uninitialized memory (CWE-908). It is not a double-free: <code>SplitVec</code> has no manual <code>Drop</code> and its elements live in a standard <code>Vec</code>, so the defect is a read, not a free.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>A safe read after the panic returns a value built from uninitialized bytes. For a heap-owning element type such as <code>String</code>, the resulting value has garbage length/pointer fields.</p>
 <p>Confirmed under Miri. AddressSanitizer stays silent for this class, since the uninitialized bytes are consumed as a non-dereferenced field rather than an invalid load or free.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in <code>orx-split-vec</code> 4.0.0, which no longer commits the length before the elements are cloned.</p>
 
 

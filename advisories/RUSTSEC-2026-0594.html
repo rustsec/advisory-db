@@ -313,7 +313,7 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Who is affected</h2>
+    <h2 id="user-content-who-is-affected">Who is affected<a href="#user-content-who-is-affected" aria-label="Link to heading 'Who is affected'" data-heading-content="Who is affected" class="anchor"></a></h2>
 <p>Only applications that call <code>fork()</code> and then add private (encrypted) cookies
 on the thread that forked, in more than one of the resulting processes. This
 is an uncommon way to deploy a Rust web application. In particular:</p>
@@ -327,7 +327,7 @@ applications on Windows.</li>
 <li>Signed cookies (<code>SignedJar</code>) are not affected.</li>
 </ul>
 <p>The exact conditions are listed under &quot;Conditions&quot; below.</p>
-<h2>Description</h2>
+<h2 id="user-content-description">Description<a href="#user-content-description" aria-label="Link to heading 'Description'" data-heading-content="Description" class="anchor"></a></h2>
 <p>Private cookies are sealed with AES-256-GCM using a random 96-bit nonce.
 Affected versions drew the nonce from <code>rand</code>'s thread-local generator,
 <code>rand::thread_rng()</code>. That generator hands out bytes from an internal buffer
@@ -335,7 +335,7 @@ and only notices that the process has forked when the buffer is refilled. A
 process that forks therefore continues, in both the parent and the child, from
 the same buffered bytes, and the private cookies sealed first on each side of
 the fork use the same nonces.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Reusing a nonce under the same key breaks AES-GCM. From two private cookies
 that share a nonce, an attacker can:</p>
 <ul>
@@ -350,7 +350,7 @@ so a repeated nonce is visible to anyone who holds two such cookies.</p>
 <p>Exploitation requires the uncommon deployment described above, and only the
 first private cookies added after a fork are affected: at most 21 per process.
 An attacker must obtain two of them, from two different processes.</p>
-<h2>Conditions</h2>
+<h2 id="user-content-conditions">Conditions<a href="#user-content-conditions" aria-label="Link to heading 'Conditions'" data-heading-content="Conditions" class="anchor"></a></h2>
 <p>All of the following must hold:</p>
 <ol>
 <li>The target is a Unix-like system and the process calls <code>fork()</code> without a
@@ -378,7 +378,7 @@ in each child.</li>
 <li>Versions <code>0.12.0</code> through <code>0.13.3</code>, and <code>0.11.2</code> and earlier, which
 obtained nonces from the operating system via <code>ring</code>.</li>
 </ul>
-<h2>Rocket and axum</h2>
+<h2 id="user-content-rocket-and-axum">Rocket and axum<a href="#user-content-rocket-and-axum" aria-label="Link to heading 'Rocket and axum'" data-heading-content="Rocket and axum" class="anchor"></a></h2>
 <p>Rocket and axum were tested with <code>cookie</code> <code>0.18.2</code> by collecting the private
 cookies sent by each server process and comparing their nonces.</p>
 <p><strong>Rocket</strong> (<code>0.5.4</code>, <code>CookieJar::add_private()</code>) is not affected. Rocket does
@@ -409,10 +409,10 @@ when the parent had only called <code>Key::generate()</code>. No nonce was reuse
 the parent did neither.</p>
 <p>Other frameworks and libraries that use this crate's <code>PrivateJar</code> were not
 tested. The conditions above apply to them as well.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Version <code>0.18.3</code> obtains nonces directly from the operating system's random
 number generator, which is not affected by <code>fork</code>.</p>
-<h2>Workarounds</h2>
+<h2 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h2>
 <p>If upgrading is not possible, any one of the following prevents the reuse:</p>
 <ul>
 <li>Do not use <code>rand::thread_rng()</code>, directly or indirectly, on the forking

@@ -233,7 +233,7 @@
 }
 </code></pre>
 <p>Any code that decodes attacker-controlled bytes through <code>codeq</code> can be forcedcto allocate up to ~4 GiB per <code>decode</code> call from a 4-byte length prefix. On a service decoding untrusted input this is a cheap denial of service (crash / OOM-kill). The practical severity depends on how the embedding wires <code>codeq</code> to untrusted bytes.</p>
-<h2>Remediation</h2>
+<h2 id="user-content-remediation">Remediation<a href="#user-content-remediation" aria-label="Link to heading 'Remediation'" data-heading-content="Remediation" class="anchor"></a></h2>
 <p>Fixed in <code>0.6.3</code>, which grows the decode buffers as payload bytes actually arrive instead of pre-allocating the full declared length (commit <code>9f15313</code>, &quot;fix: codec: grow decode buffers as payload bytes arrive&quot;). Upgrade to <code>codeq &gt;= 0.6.3</code>.</p>
 
 

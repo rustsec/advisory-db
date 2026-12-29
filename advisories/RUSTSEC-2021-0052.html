@@ -223,15 +223,15 @@
 
     <h3 id="description">Description</h3>
     <p>The following functions in the crate are affected:</p>
-<h2><code>IdMap::clone_from</code></h2>
+<h2 id="user-content-idmapclone_from"><code>IdMap::clone_from</code><a href="#user-content-idmapclone_from" aria-label="Link to heading 'IdMap::clone_from'" data-heading-content="IdMap::clone_from" class="anchor"></a></h2>
 <p>The <code>clone_from</code> implementation for <code>IdMap</code> drops the values present in the
 map and then begins cloning values from the other map. If a <code>.clone()</code> call
 pancics, then the afformentioned dropped elements can be freed again.</p>
-<h2><code>get_or_insert</code></h2>
+<h2 id="user-content-get_or_insert"><code>get_or_insert</code><a href="#user-content-get_or_insert" aria-label="Link to heading 'get_or_insert'" data-heading-content="get_or_insert" class="anchor"></a></h2>
 <p><code>get_or_insert</code> reserves space for a value, before calling the user provided
 insertion function <code>f</code>. If the function <code>f</code> panics then uninitialized or
 previously freed memory can be dropped.</p>
-<h2><code>remove_set</code></h2>
+<h2 id="user-content-remove_set"><code>remove_set</code><a href="#user-content-remove_set" aria-label="Link to heading 'remove_set'" data-heading-content="remove_set" class="anchor"></a></h2>
 <p>When removing a set of elements, <code>ptr::drop_in_place</code> is called on each of the
 element to be removed. If the <code>Drop</code> impl of one of these elements panics then
 the previously dropped elements can be dropped again.</p>

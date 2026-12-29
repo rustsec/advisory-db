@@ -237,7 +237,7 @@
     <h3 id="description">Description</h3>
     <p><code>Chunk::{clear, drop_left, drop_right}</code> and <code>InlineArray::{clear, truncate}</code> drop the removed elements before updating the metadata that records which slots hold live values — the <code>left</code>/<code>right</code> index pair for <code>Chunk</code>, the length field for <code>InlineArray</code>. If an element's <code>Drop</code> panics during the drop, that update is never reached, so the collection still treats the already-dropped elements as live. When the collection is later dropped (its destructor walks the range described by the stale metadata), or a subsequent operation touches the same slots, those elements are dropped a second time — a double free (CWE-415) / use-after-free (CWE-416) reachable from safe Rust.</p>
 <p>The stale field is <code>left</code> and <code>right</code> for <code>Chunk::clear</code>, <code>left</code> for <code>drop_left</code>, <code>right</code> for <code>drop_right</code>, and the length field for both <code>InlineArray</code> methods.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Upgrade to <code>imbl-sized-chunks</code> 0.2.0 or later, which commits the metadata before dropping any element (fixed in jneem/imbl-sized-chunks#14, released in 0.2.0).</p>
 
 

@@ -322,7 +322,7 @@ state.</p>
 <p><strong>Measure</strong>: Make encryption API mutable (<code>encrypt</code>, <code>wrap</code>, and <code>dump</code>).</p>
 <p><strong>Workaround</strong>: Create a new cocoon object with a new <strong>seed</strong> per each
 encryption.</p>
-<h2>How to Reproduce</h2>
+<h2 id="user-content-how-to-reproduce">How to Reproduce<a href="#user-content-how-to-reproduce" aria-label="Link to heading 'How to Reproduce'" data-heading-content="How to Reproduce" class="anchor"></a></h2>
 <pre><code class="language-rust">let cocoon = MiniCocoon::from_password(b&quot;password&quot;, &amp;[1; 32]);
 let mut data1 = &quot;my secret data&quot;.to_owned().into_bytes();
 let _ = cocoon.encrypt(&amp;mut data1)?;
@@ -333,7 +333,7 @@ let _ = cocoon.encrypt(&amp;mut data2)?;
 // data1: [23, 217, 251, 151, 179, 62, 85, 15, 253, 92, 192, 112, 200, 52]
 // data2: [23, 217, 251, 151, 179, 62, 85, 15, 253, 92, 192, 112, 200, 52]
 </code></pre>
-<h2>Workaround</h2>
+<h2 id="user-content-workaround">Workaround<a href="#user-content-workaround" aria-label="Link to heading 'Workaround'" data-heading-content="Workaround" class="anchor"></a></h2>
 <p>For <code>cocoon &lt;= 0.3.3</code>, create a new cocoon with a different <strong>seed</strong>
 per each <code>encrypt</code>/<code>wrap</code>/<code>dump</code> call.</p>
 <pre><code class="language-rust">let cocoon = MiniCocoon::from_password(b&quot;password&quot;, &amp;[1; 32]);

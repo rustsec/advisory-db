@@ -264,17 +264,17 @@
 
     <h3 id="description">Description</h3>
     <p>When a canister method is called via <code>ic_cdk::call*</code>, a new Future <code>CallFuture</code> is created  and can be awaited by the caller to get the execution result. Internally, the state of the Future is tracked and stored in a struct called <code>CallFutureState</code>.  A bug in the polling implementation of the <code>CallFuture</code> allows multiple references to be held for this internal state and not all references were dropped before the <code>Future</code> is resolved. Since we have unaccounted references held, a copy of the internal state ended up being persisted in the canister's heap and thus causing a memory leak.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>Canisters built in Rust with <code>ic_cdk</code> and <code>ic_cdk_timers</code> are affected. If these canisters call a canister method, use timers or heartbeat, they will likely leak a small amount of memory on every such operation. <strong>In the worst case, this could lead to heap memory exhaustion triggered by an attacker.</strong></p>
 <p>Motoko based canisters are not affected by the bug.</p>
-<h3>Patches</h3>
+<h3 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h3>
 <p>The patch has been backported to all minor versions between <code>&gt;= 0.8.0, &lt;= 0.15.0</code>. The patched versions available are <code>0.8.2, 0.9.3, 0.10.1, 0.11.6, 0.12.2, 0.13.5, 0.14.1, 0.15.1</code> and their previous versions have been yanked.</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>There are no known workarounds at the moment. Developers are recommended to upgrade their canister as soon as possible to the latest available patched version of <code>ic_cdk</code> to avoid running out of Wasm heap memory.</p>
 <blockquote>
 <p>Upgrading the canisters (without updating <code>ic_cdk</code>) also frees the leaked memory but it's only a temporary solution.</p>
 </blockquote>
-<h3>Referencesas</h3>
+<h3 id="user-content-referencesas">Referencesas<a href="#user-content-referencesas" aria-label="Link to heading 'Referencesas'" data-heading-content="Referencesas" class="anchor"></a></h3>
 <ul>
 <li><a href="https://github.com/dfinity/cdk-rs/pull/509">dfinity/cdk-rs/pull/509</a></li>
 <li><a href="https://docs.rs/ic-cdk/latest/ic_cdk/">ic_cdk docs</a></li>

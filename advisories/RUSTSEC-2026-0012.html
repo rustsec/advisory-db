@@ -184,15 +184,15 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>The <code>asm!</code> block enabled by the off-by-default <code>asm</code> feature, when enabled on ARMv8 targets, misspecified the operand
 type for all of its operands, using <code>in</code> for pointers and values which were subsequently mutated by operations performed
 within the assembly block.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>It's unclear what practical impact, if any, this actually had. Incorrect operand types are technically undefined
 behavior, however changing them had no actual impact on the generated assembly for these targets. The possibility still
 exists that it may lead to potential memory safety or other issues on hypothetical future versions of rustc.</p>
-<h3>Mitigation</h3>
+<h3 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h3>
 <p>The operand types were changed from <code>in</code> to <code>inout</code>, and the impacted versions of the <code>keccak</code> crate were yanked.</p>
 
 

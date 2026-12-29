@@ -249,7 +249,7 @@
     <h3 id="description">Description</h3>
     <p>The Kitty graphics protocol handler in <code>rio-vt</code> builds a filesystem path from an attacker-controlled APC escape sequence and, for the temp-file medium, only checks that the path <em>contains the substring</em> <code>&quot;tty-graphics-protocol&quot;</code> before it opens, reads, and <code>remove_file</code>s it. There is no <code>..</code> rejection and no canonicalization, so a path containing the marker substring plus <code>..</code> escapes the terminal's temp directory (path traversal, CWE-22/CWE-23).</p>
 <p>Because a terminal renders whatever arrives on the PTY (ssh output, a <code>cat</code>'d file, CI logs), untrusted output can delete a file outside the temp area and cause its bytes to be read back in.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>The sink is <code>create_graphic_data()</code> in <code>src/ansi/kitty_graphics_protocol.rs</code>, in the <code>TransmissionMedium::TempFile</code> branch, reachable through the public API <code>rio_vt::ansi::kitty_graphics_protocol::parse</code>. The path is the base64 APC payload of an <code>a=t,t=t</code> command, and the guard is:</p>
 <pre><code class="language-rust">let path = Path::new(path_str);
 if !path.is_file() { return Err(GraphicError::FileNotFound); }       // literal path, resolves `..`
@@ -265,7 +265,7 @@ if cmd.medium == TransmissionMedium::TempFile {
 }
 </code></pre>
 <p>This affects any terminal emulator or application built on <code>rio-vt</code> (e.g. the Rio terminal) that renders attacker-influenced output: an out-of-bounds file is deleted, and its contents are read into the process.</p>
-<h2>The fix</h2>
+<h2 id="user-content-the-fix">The fix<a href="#user-content-the-fix" aria-label="Link to heading 'The fix'" data-heading-content="The fix" class="anchor"></a></h2>
 <p>Fixed in <code>rio-vt</code> 0.5.29 (Rio 0.5.29) by <a href="https://github.com/raphamorim/rio/pull/1998">PR #1998</a>. For the temp-file medium the parent directory is resolved with <code>canonicalize</code> before any check, the resolved entry must lie inside a temp directory (<code>temp_dir()</code>, <code>/tmp</code> or <code>/dev/shm</code>) and contain the marker, and the delete goes through <code>unlinkat</code> on a handle to the validated directory, so neither <code>..</code> nor a swapped symlink can redirect it. Path checks for the file medium also run on the file actually opened.</p>
 
 

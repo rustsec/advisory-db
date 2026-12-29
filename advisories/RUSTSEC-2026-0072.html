@@ -194,14 +194,14 @@
 <code>x25519_dalek::StaticSecret::diffie_hellman</code> does not include the
 check that the key exchange was contributory, i.e. does not ensure on
 its own that the resulting shared secret is non-zero.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>RFC 9180 mandates that implementations of HPKE must check for all zero
 Diffie-Hellman shared secrets and abort if so.</p>
 <p>Applications using hpke-rs with the RustCryto provider would not
 perform this check allowing for non-contributive Diffie-Hellman shared
 secrets. Applications using hpke-rs with the libcrux provider are not
 affected.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting with version <code>0.6.0</code>, an error will be returned when
 the computed Diffie-Hellman shared secret is all-zero.</p>
 

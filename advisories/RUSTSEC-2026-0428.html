@@ -205,11 +205,11 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p><code>hazardous::mac::blake2b::Blake2b::reset()</code> does not correctly reset the state when a key is supplied that has a different length than the one used upon initialization with <code>hazardous::mac::blake2b::Blake2b::new()</code>, because it errorneously uses a cached length.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Initialization <code>hazardous::mac::blake2b::Blake2b</code> with a key of some length <code>N</code>, followed by a reset with a key of length <code>!= N</code> will produce an incorrect BLAKE2b tag, causing <code>hazardous::mac::blake2b::Blake2b::verify()</code> to fail. This means under honest protocol conditions, parties could experience failing tag verifications.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Upgrade to <code>v0.17.16</code> or <code>v0.18.1</code>.</p>
 
 

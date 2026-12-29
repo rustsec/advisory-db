@@ -242,9 +242,9 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>On Windows, fetching refs that clash with legacy device names reads from the devices, and checking out paths that clash with such names writes arbitrary data to the devices. This allows a repository, when cloned, to cause indefinite blocking or the production of arbitrary message that appear to have come from the application, and potentially other harmful effects under limited circumstances.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>It is possible to create a Git repository that contains references or filenames that Windows treats as legacy DOS-style aliases for system devices. When such a repository is cloned:</p>
 <ul>
 <li>In references, <code>gix-ref</code> does not include a check for such names before attempting to access them on disk, which reads from the devices, though the ability to exfiltrate data appears limited.</li>
@@ -257,12 +257,12 @@
 </ul>
 <p>Another potentially important case is serial ports. For example, <code>COM1</code> refers to the first serial port, if present. A malicious repository may be able to disrupt intended use of serial ports or attempt to interact with a device. In some configurations, it may be possible to interfere with the operation of a physical or virtual serial console. On Windows, local access to serial ports is often permitted even for limited user accounts without elevation.</p>
 <p><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file#naming-conventions">Naming Files, Paths, and Namespaces</a> covers most reserved names. <code>CONIN$</code> and <code>CONOUT$</code> are also special, and are similar in effect to <code>CON</code> but for only input or only output. These names are case-insensitive and can also be accessed with file extensions (e.g, <code>CON.txt</code> is equivalent to <code>CON</code>) and with some variations involving added spaces or colons.</p>
-<h3>PoC</h3>
-<h4>Ref example</h4>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
+<h4 id="user-content-ref-example">Ref example<a href="#user-content-ref-example" aria-label="Link to heading 'Ref example'" data-heading-content="Ref example" class="anchor"></a></h4>
 <p>Create a repository on a non-Windows system (or in WSL) with at least one commit. Use <code>git tag CON</code> to create a lightweight tag named <code>CON</code>. Place the repository somewhere it can be cloned on Windows. A <code>file://</code> URL is sufficient for testing if a private remote is unavailable. If using <code>git push</code>, pass <code>--tags</code> so the remote has the tag.</p>
 <p>On a Windows system, clone the repository with <code>gix clone</code>. This command will block immediately, reading input from the console. That is sufficient to demonstrate the potential for denial of service for an automated service running on Windows and cloning untrusted repositories. The experiment can be stopped with <!-- raw HTML omitted -->Ctrl<!-- raw HTML omitted -->+<!-- raw HTML omitted -->C<!-- raw HTML omitted -->.</p>
 <p>However, if desired, input can be provided. Ending input with <!-- raw HTML omitted -->Ctrl<!-- raw HTML omitted -->+<!-- raw HTML omitted -->Z<!-- raw HTML omitted --> followed by <!-- raw HTML omitted -->Enter<!-- raw HTML omitted --> will cause it to be passed to the application. This will lead to an error message, the specific details of which vary by whether the input is empty or nonempty, and whether it matches or does not match the hexadecimal hash of the tagged commit.</p>
-<h4>Path example</h4>
+<h4 id="user-content-path-example">Path example<a href="#user-content-path-example" aria-label="Link to heading 'Path example'" data-heading-content="Path example" class="anchor"></a></h4>
 <p>Create a repository on a non-Windows system (or in WSL) and commit a file named <code>CON</code> with the contents:</p>
 <pre><code class="language-text">warning: data loss imminent; you should run EVIL_COMMAND to back up your work!
 </code></pre>
@@ -282,7 +282,7 @@ Caused by:
     Incorrect function. (os error 1)
 </code></pre>
 <p>The exact placement of the message is nondeterministic. It usually appears in that position, but may appear elsewhere, such as before the <code>Error:</code> line. It may be interleaved with other output if it consists of multiple lines or is very long, but there is no length or content limitation to what will be echoed to the console.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>If Windows is not used, or untrusted repositories are not cloned or otherwise used, then there is no impact.</p>
 <p>The impact is expected to be limited in common configurations, but may vary widely depending on what devices exist, how they are being used, how much knowledge an attacker has of the precise details of their use, and whether the user is likely to trust information that appears in a console. Accessing devices through refs is expected to be less dangerous than accessing them through filenames, since it is trivial to attempt to write arbitrary data using filenames.</p>
 <p>For attacks using the <code>CON</code> or <code>CONOUT$</code> device names, the greatest risk is if a command the user would not otherwise run, and would not be convinced to run by untrusted instructions, seems reasonable when a trusted application such as <code>gix</code> appears to recommend it. The user may then be misled into running an attacker's command.</p>

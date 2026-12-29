@@ -240,7 +240,7 @@ regexes.</p>
 <p>This issue has been assigned CVE-2022-24713. The severity of this vulnerability
 is &quot;high&quot; when the <code>regex</code> crate is used to parse untrusted regexes. Other uses
 of the <code>regex</code> crate are not affected by this vulnerability.</p>
-<h2>Overview</h2>
+<h2 id="user-content-overview">Overview<a href="#user-content-overview" aria-label="Link to heading 'Overview'" data-heading-content="Overview" class="anchor"></a></h2>
 <p>The <code>regex</code> crate features built-in mitigations to prevent denial of service
 attacks caused by untrusted regexes, or untrusted input matched by trusted
 regexes. Those (tunable) mitigations already provide sane defaults to prevent
@@ -251,17 +251,17 @@ untrusted regexes to take an arbitrary amount of time during parsing, and it's
 possible to craft regexes that bypass such mitigations. This makes it possible
 to perform denial of service attacks by sending specially crafted regexes to
 services accepting user-controlled, untrusted regexes.</p>
-<h2>Affected versions</h2>
+<h2 id="user-content-affected-versions">Affected versions<a href="#user-content-affected-versions" aria-label="Link to heading 'Affected versions'" data-heading-content="Affected versions" class="anchor"></a></h2>
 <p>All versions of the <code>regex</code> crate before or equal to 1.5.4 are affected by this
 issue. The fix is include starting from  <code>regex</code> 1.5.5.</p>
-<h2>Mitigations</h2>
+<h2 id="user-content-mitigations">Mitigations<a href="#user-content-mitigations" aria-label="Link to heading 'Mitigations'" data-heading-content="Mitigations" class="anchor"></a></h2>
 <p>We recommend everyone accepting user-controlled regexes to upgrade immediately
 to the latest version of the <code>regex</code> crate.</p>
 <p>Unfortunately there is no fixed set of problematic regexes, as there are
 practically infinite regexes that could be crafted to exploit this
 vulnerability. Because of this, we do not recommend denying known problematic
 regexes.</p>
-<h2>Acknowledgements</h2>
+<h2 id="user-content-acknowledgements">Acknowledgements<a href="#user-content-acknowledgements" aria-label="Link to heading 'Acknowledgements'" data-heading-content="Acknowledgements" class="anchor"></a></h2>
 <p>We want to thank Addison Crump for responsibly disclosing this to us according
 to the <a href="https://www.rust-lang.org/policies/security">Rust security policy</a>, and for helping review the fix.</p>
 <p>We also want to thank Andrew Gallant for developing the fix, and Pietro Albini

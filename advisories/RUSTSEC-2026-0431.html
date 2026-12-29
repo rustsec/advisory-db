@@ -266,7 +266,7 @@
 
     <h3 id="description">Description</h3>
     <p>Affected versions of <code>evtx</code> did not bound a per-entry payload length read from a <code>.wevtcache</code> file before allocating a buffer sized from it, allowing a tiny crafted file to force a multi-gigabyte allocation and abort the process (out-of-memory denial of service, CWE-400).</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>In <code>WevtCacheReader::next_entry</code> (<code>src/wevt_templates/wevtcache.rs</code>), the per-entry payload length is read as a <code>u64</code> straight from the file and used to size a zeroing buffer <strong>before</strong> any data is read:</p>
 <pre><code class="language-rust">let len = usize::try_from(len_u64)?;   // u64 taken directly from the entry header
 let mut buf = vec![0u8; len];          // unbounded allocation, sized from the file
@@ -274,7 +274,7 @@ reader.read_exact(&amp;mut buf)?;          // only fails AFTER the allocation
 </code></pre>
 <p>The only check on <code>len</code> is that it fits in <code>usize</code>; there is no check that it fits within the bytes remaining in the file. An entry header declaring a ~4 GiB length therefore makes the crate request a ~4 GiB allocation from a file of only ~25 bytes.</p>
 <p>The sink is reachable through the public API <code>evtx::wevt_templates::wevtcache::for_each_crim_blob(path, f)</code> (and the <code>WevtCacheReader::next_entry</code> it drives). The <code>.wevtcache</code> reader first shipped in <code>0.11.0</code>, and every published version from <code>0.11.0</code> through <code>0.14.0</code> is affected. The code lives in the <code>wevt_templates</code> feature, which is enabled by default through the <code>evtx_dump</code> feature. The fix landed in <code>0.15.1</code>: <code>0.15.0</code> was tagged but never published to crates.io (its Windows build failed), so <code>0.15.1</code> is the first patched release available. The Python bindings (<code>evtx</code> on PyPI) carry the fix as of <code>0.15.0</code>.</p>
-<h2>Reproduction</h2>
+<h2 id="user-content-reproduction">Reproduction<a href="#user-content-reproduction" aria-label="Link to heading 'Reproduction'" data-heading-content="Reproduction" class="anchor"></a></h2>
 <p>A ~25-byte file is sufficient: the <code>.wevtcache</code> magic (<code>WEVTCACH</code>), a <code>version</code> (u32 LE) of <code>1</code>, an <code>entry_count</code> (u32 LE) of <code>1</code>, then one entry consisting of a <code>kind</code> byte and a <code>len</code> (u64 LE) set to a large value (e.g. <code>0xFFFFFFF0</code>), with no payload bytes following. Passing that file to <code>for_each_crim_blob</code> triggers the oversized allocation before the short read fails.</p>
 
 

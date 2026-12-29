@@ -238,7 +238,7 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Issue 1: Failure to quote characters</h2>
+    <h2 id="user-content-issue-1-failure-to-quote-characters">Issue 1: Failure to quote characters<a href="#user-content-issue-1-failure-to-quote-characters" aria-label="Link to heading 'Issue 1: Failure to quote characters'" data-heading-content="Issue 1: Failure to quote characters" class="anchor"></a></h2>
 <p>Affected versions of this crate allowed the bytes <code>{</code> and <code>\xa0</code> to appear
 unquoted and unescaped in command arguments.</p>
 <p>If the output of <code>quote</code> or <code>join</code> is passed to a shell, then what should be a
@@ -255,7 +255,7 @@ output.</p>
 <p>(Note: <code>{</code> is problematic because it is used for glob expansion.  <code>\xa0</code> is
 problematic because it's treated as a word separator in <a href="https://docs.rs/shlex/latest/shlex/quoting_warning/index.html#solved-xa0">specific
 environments</a>.)</p>
-<h2>Issue 2: Dangerous API w.r.t. nul bytes</h2>
+<h2 id="user-content-issue-2-dangerous-api-wrt-nul-bytes">Issue 2: Dangerous API w.r.t. nul bytes<a href="#user-content-issue-2-dangerous-api-wrt-nul-bytes" aria-label="Link to heading 'Issue 2: Dangerous API w.r.t. nul bytes'" data-heading-content="Issue 2: Dangerous API w.r.t. nul bytes" class="anchor"></a></h2>
 <p>Version 1.3.0 deprecates the <code>quote</code> and <code>join</code> APIs in favor of <code>try_quote</code>
 and <code>try_join</code>, which behave the same except that they have <code>Result</code> return
 type, returning <code>Err</code> if the input contains nul bytes.</p>
@@ -266,7 +266,7 @@ security-sensitive in uncommon scenarios.  <a href="https://docs.rs/shlex/latest
 <p>Due to the low severity, the behavior of the original <code>quote</code> and <code>join</code> APIs
 has not changed; they continue to allow nuls.</p>
 <p>Workaround: Manually check for nul bytes in <code>quote</code>/<code>join</code> input or output.</p>
-<h2>Issue 3: Lack of documentation for interactive shell risks</h2>
+<h2 id="user-content-issue-3-lack-of-documentation-for-interactive-shell-risks">Issue 3: Lack of documentation for interactive shell risks<a href="#user-content-issue-3-lack-of-documentation-for-interactive-shell-risks" aria-label="Link to heading 'Issue 3: Lack of documentation for interactive shell risks'" data-heading-content="Issue 3: Lack of documentation for interactive shell risks" class="anchor"></a></h2>
 <p>The <code>quote</code> family of functions does not and cannot escape control characters.
 With non-interactive shells this is perfectly safe, as control characters have
 no special effect.  But if you writing directly to the standard input of an

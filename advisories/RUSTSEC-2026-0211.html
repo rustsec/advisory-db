@@ -465,14 +465,14 @@ generation in certain circumstances.
 Note that <code>libcrux-aesgcm</code> does not give guarantees on constant-time
 code generation and possible mitigations must be considered
 on a best-effort basis.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Users of <code>libcrux-aesgcm</code> that expose a decryption oracle to an
 attacker, which allows repeatedly querying for the same ciphertext
 were at risk from timing side-channel attacks, depending on their
 compilation environment. In the worst case, this could lead to
 recovery of the recomputed authentication tag by the attacker, which
 enables ciphertext forgery.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting from version <code>0.0.9</code> (published as <code>libcrux-aes@v0.0.9</code>),
 AES-GCM decryption uses a different, best-effort constant-time
 implementation of the tag check, which has been checked to reliably

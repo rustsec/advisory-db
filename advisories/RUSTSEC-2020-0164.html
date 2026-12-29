@@ -236,7 +236,7 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Overview</h2>
+    <h2 id="user-content-overview">Overview<a href="#user-content-overview" aria-label="Link to heading 'Overview'" data-heading-content="Overview" class="anchor"></a></h2>
 <p>The issue lies in the implementation of the <code>cell_project</code> macro which used <code>field as *const _</code> instead of <code>field as *mut _</code>.
 The problem being that <code>*const T</code> is covariant in <code>T</code> while <code>*mut T</code> is invariant in <code>T</code>. Keep in mind that <code>&amp;Cell&lt;T&gt;</code> is invariant in <code>T</code>,
 so casting to <code>*const T</code> relaxed the variance, and lead to unsoundness, as shown in the example below.</p>
@@ -273,7 +273,7 @@ fn main() {
     x.set(Some(&amp;foo));
 }
 </code></pre>
-<h3>MIRI error</h3>
+<h3 id="user-content-miri-error">MIRI error<a href="#user-content-miri-error" aria-label="Link to heading 'MIRI error'" data-heading-content="MIRI error" class="anchor"></a></h3>
 <pre><code class="language-rs">$ cargo +nightly miri run
     Finished dev [unoptimized + debuginfo] target(s) in 0.01s
      Running `&lt;snip&gt;`
@@ -308,12 +308,12 @@ note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a
 
 error: aborting due to previous error
 </code></pre>
-<h2>Affected Versions</h2>
+<h2 id="user-content-affected-versions">Affected Versions<a href="#user-content-affected-versions" aria-label="Link to heading 'Affected Versions'" data-heading-content="Affected Versions" class="anchor"></a></h2>
 <p>All versions of the cell-project crate before <code>0.1.4</code> are affected.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>This was fixed in <a href="https://github.com/RustyYato/cell-project/issues/4">Issues/4</a>, and released as version <code>0.1.4</code>.
 So just updating to the latest version will include the fix (which may result in a compile error on unsound usage).</p>
-<h2>Acknowledgements</h2>
+<h2 id="user-content-acknowledgements">Acknowledgements<a href="#user-content-acknowledgements" aria-label="Link to heading 'Acknowledgements'" data-heading-content="Acknowledgements" class="anchor"></a></h2>
 <p>This was discovered and fixed by <a href="https://github.com/SoniEx2">@SoniEx2</a> in cell-project: <a href="https://github.com/RustyYato/cell-project/issues/3">Issues/3</a> and <a href="https://github.com/RustyYato/cell-project/issues/4">Issues/4</a></p>
 
 

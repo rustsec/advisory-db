@@ -285,13 +285,13 @@
 
     <h3 id="description">Description</h3>
     <p>Affected versions of this crate contain resource leaks when querying thread counts on Windows and Apple platforms.</p>
-<h3>Windows</h3>
+<h3 id="user-content-windows">Windows<a href="#user-content-windows" aria-label="Link to heading 'Windows'" data-heading-content="Windows" class="anchor"></a></h3>
 <p>The <code>thread_amount</code> function calls <code>CreateToolhelp32Snapshot</code> but fails to close the returned <code>HANDLE</code> using <code>CloseHandle</code>. Repeated calls to this function will cause the handle count of the process to grow indefinitely, eventually leading to system instability or process termination when the handle limit is reached.</p>
-<h3>macOS / iOS</h3>
+<h3 id="user-content-macos--ios">macOS / iOS<a href="#user-content-macos--ios" aria-label="Link to heading 'macOS / iOS'" data-heading-content="macOS / iOS" class="anchor"></a></h3>
 <p>The <code>thread_amount</code> function calls <code>task_threads</code> (via Mach kernel APIs) which allocates memory for the thread list. The function fails to deallocate this memory using <code>vm_deallocate</code>. Repeated calls will result in a steady memory leak, eventually causing the process to be killed by the OOM (Out of Memory) killer.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>Long-running applications (such as servers, daemons, or monitoring tools) that use this crate to periodically check thread counts will eventually crash due to resource exhaustion.</p>
-<h3>Mitigation</h3>
+<h3 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h3>
 <p>Upgrade to version <code>0.2.2</code> or later, which properly releases OS resources.</p>
 
 

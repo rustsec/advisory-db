@@ -266,9 +266,9 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p><code>gix-path</code> executes <code>git</code> to find the path of a configuration file that belongs to the <code>git</code> installation itself, but mistakenly treats the local repository's configuration as system-wide if no higher scoped configuration is found. In rare cases, this causes a less trusted repository to be treated as more trusted, or leaks sensitive information from one repository to another, such as sending credentials to another repository's remote.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>In <code>gix_path::env</code>, the underlying implementation of the <code>installation_config</code> and <code>installation_config_prefix</code> functions calls <code>git config -l --show-origin</code> and parses the first line of the output to extract the path to the configuration file holding the configuration variable of highest <a href="https://git-scm.com/docs/git-config#SCOPES">scope</a>:</p>
 <p><a href="https://github.com/Byron/gitoxide/blob/12251eb052df30105538fa831e641eea557f13d8/gix-path/src/env/git/mod.rs#L91">https://github.com/Byron/gitoxide/blob/12251eb052df30105538fa831e641eea557f13d8/gix-path/src/env/git/mod.rs#L91</a></p>
 <p><a href="https://github.com/Byron/gitoxide/blob/12251eb052df30105538fa831e641eea557f13d8/gix-path/src/env/git/mod.rs#L112">https://github.com/Byron/gitoxide/blob/12251eb052df30105538fa831e641eea557f13d8/gix-path/src/env/git/mod.rs#L112</a></p>
@@ -285,7 +285,7 @@
 <li>A less secure configuration may be set for a specific repository where it is judged acceptable, even though it would not be wanted for other repositories, such as to enable a protocol or set up debugging.</li>
 <li>More likely, a configuration that supplies secrets for use in one repository's remote can be used to send those secrets to another repository's remote.</li>
 </ul>
-<h3>PoC</h3>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <p>In this example, we send mock <code>Authorization: Basic ...</code> credentials meant for one repository's remote to another remote, by running <code>gix</code> while inside the first repository to clone the second repository.</p>
 <p>These instructions are written for a Unix shell, but they will work in other shells, including in PowerShell on Windows if the method of setting environment variables is adapted and <code>/dev/null</code> is replaced with <code>NUL</code>. This procedure is likely to demonstrate the problem on all systems <em>except</em> macOS. This is due to the high-scoped &quot;unknown&quot; configuration that usually accompanies Apple Git, and reflects that gix-path is in practice much less vulnerable on macOS (though still potentially vulnerable).</p>
 <ol>
@@ -340,7 +340,7 @@ git config --local http.extraHeader 'Authorization: Basic abcde'
 </li>
 </ol>
 <p>While this procedure uses the same remote host for both repositories, this is not a required element. If the second repository had a different, untrusted host, the extra header would still be sent.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>It is believed to be very difficult to exploit this vulnerability deliberately, due to the need either to anticipate a situation in which higher-scoped configuration variables would be absent, or to arrange for this to happen. Although any operating system may be affected, users running Apple Git on macOS are much less likely to be affected.</p>
 <p>In the example shown above, more secure general practices would avoid it: using a credential manager, or even using <code>http.&lt;url&gt;.extraHeader</code> with as specific a <code>&lt;url&gt;</code> as possible, rather than the more general <code>http.extraHeader</code>. Many scenarios are analogous: if each repository's configuration is as secure as possible for how the repository is used, and secrets are stored securely and separately, then the circumstances under which an unacceptably unsecure configuration is used, or under which a leak of credentials would occur, become unlikely.</p>
 

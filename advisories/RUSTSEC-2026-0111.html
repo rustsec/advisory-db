@@ -205,9 +205,9 @@
 
     <h3 id="description">Description</h3>
     <p>Diesel uses the <code>sqlite3_value_text</code> function to receive strings from SQLite while deserializing query results. We misinterpreted the corresponding <a href="https://sqlite.org/c3ref/value_blob.html">SQLite</a> documentation that this function always returns a UTF-8 encoded string values as <code>*const c_char</code>. Based on that we used <code>str::from_utf8_unchecked</code> to construct a Rust string slice without any additional UTF-8 checks in place. It turned out that this function doesn't always return correct UTF-8 strings. For field of the SQLite side storage type <code>BLOB</code> this pointer can contain arbitrary bytes, which makes the usage of <code>str::from_utf8_unchecked</code> unsound as this violates the safety contract of <code>str</code> to only contain valid UTF-8 encoded Strings.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>The preferred mitigation to the outlined problem is to update to a Diesel version 2.3.8 or newer, which includes fixes for the problem.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Diesel now correctly checks whether the provides byte buffer is actually valid UTF-8, instead of relying on SQLite's documentation. This fix is included in the <code>2.3.8</code> release.</p>
 
 

@@ -250,11 +250,11 @@ provided CSPRNG in a loop for up to 100 attempts until a non-zero key
 is found.  If a non-zero key could not be sampled within 100 attempts
 the key generation function would silently continue with an all-zero buffer as
 the secret key.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This bug only occurs in the event of a catastrophic failure of the
 CSPRNG, but would allow anyone to forge signatures under the resulting
 static signing key.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Instead of silently continuing with an all-zero signing key, starting
 from version <code>0.0.7</code> key generation will error in the case of 100
 failed attempts at sampling a valid key.</p>

@@ -203,11 +203,11 @@ Previously you could generate a presignature, and then choose a HD derivation pa
 <li>Presignatures + &quot;raw signing&quot; (when signer signs a hash without knowing an original message): results into signature forgery attack <br />
 Previously, you could use <a href="https://docs.rs/cggmp21/0.6.3/cggmp21/signing/struct.Presignature.html#method.issue_partial_signature"><code>Presignature::issue_partial_signature</code></a> with hashed message without ever providing original mesage. In new API, this method only accepts digests for which original message has been observed.</li>
 </ul>
-<h3>Patches</h3>
+<h3 id="user-content-patches">Patches<a href="#user-content-patches" aria-label="Link to heading 'Patches'" data-heading-content="Patches" class="anchor"></a></h3>
 <p><code>cggmp24 v0.7.0-alpha.2</code> release contains API changes that make it impossible to use presignatures in contexts in which it reduces security. Follow the <a href="https://github.com/LFDT-Lockness/cggmp21/blob/v0.7.0-alpha.2/CGGMP21_MIGRATION.md">migration guidelines</a> to upgrade.</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>You can continue using un-patched versions of library as long as you don't use presignatures in said scenarios where it weakens system security. To be sure, migrate to patched version that excludes presignatures from being used in such scenarios.</p>
-<h3>References</h3>
+<h3 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h3>
 <p>Read our <a href="https://www.dfns.co/article/cggmp21-vulnerabilities-patched-and-explained">blog post</a> to learn more.</p>
 
 

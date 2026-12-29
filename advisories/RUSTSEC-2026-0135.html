@@ -181,9 +181,9 @@
     <p>Diesel allows users to output the generated SQL for any query DSL construct via th <code>diesel::debug_query</code> function as <code>Display</code> and <code>Debug</code> output.</p>
 <p>For the particular implementation used by batch Insert statements in the SQLite backend Diesel relied on an unspecified transmute between types with a <code>#[repr(rust)]</code> layout. This is formally undefined behaviour as the compiler is free to change the layout of these types at any time.</p>
 <p>This vulnerability affects users that print out batch insert statements constructed using an array/vector of values without default values using <code>diesel::debug_query</code> on the SQLite backend.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>The preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Diesel now uses a sound cast instead.</p>
 
 

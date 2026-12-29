@@ -240,11 +240,11 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p>Undocumented and unpredictable shell expansion and/or quoting
 rules make it easily to accidentally cause shell injection
 when using custom commands with starship in bash.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>I wanted to show the git commit name in my prompt (I use bash), so I added a command:</p>
 <pre><code>[custom.git_commit_name]
 command = 'git show -s --format=&quot;%&lt;(25,mtrunc)%s&quot;'
@@ -286,14 +286,14 @@ not documented how to properly quote things, because after 15-30 minutes
 of trying, I can't figure it out.</p>
 <p>I see some past commits about fixing shell injection with $, and it does
 seem like the problem doesn't exist in build-in modules like git branch.</p>
-<h2>PoC</h2>
+<h2 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h2>
 <p>Have some custom command which prints out information from a potentially untrusted/unverified source.</p>
 <pre><code>[custom.git_commit_name]
 command = 'git show -s --format=&quot;%&lt;(25,mtrunc)%s&quot;'
 style = &quot;italic&quot;
 when = true
 </code></pre>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>People with custom commands, so the scope is limited, and without knowledge
 of people's commands, it could be hard to target people. The only one I saw
 in the example custom commands that may be vulnerable is the playerctl one.</p>

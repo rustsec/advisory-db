@@ -262,7 +262,7 @@
     <p>Wrong memory orderings inside the RwLock implementation allow for two writers to acquire the lock at the same time. The drop implementation used Ordering::Relaxed, which allows the compiler or CPU to reorder a mutable access on the locked data after the lock has been yielded.</p>
 <p>Only users of the RwLock implementation are affected. Users of Once (including users of lazy_static with the <code>spin_no_std</code> feature enabled) are NOT affected.</p>
 <p>On strongly ordered CPU architectures like x86, the only real way that this would lead to a memory corruption is if the compiler reorders an access after the lock is yielded, which is possible but in practice unlikely. It is a more serious issue on weakly ordered architectures such as ARM which, except in the presence of certain instructions, allow the hardware to decide which accesses are seen at what times. Therefore on an ARM system it is likely that using the wrong memory ordering would result in a memory corruption, even if the compiler itself doesn't reorder the memory accesses in a buggy way.</p>
-<p>The flaw was corrected by https://github.com/mvdnes/spin-rs/pull/66.</p>
+<p>The flaw was corrected by <a href="https://github.com/mvdnes/spin-rs/pull/66">https://github.com/mvdnes/spin-rs/pull/66</a>.</p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>

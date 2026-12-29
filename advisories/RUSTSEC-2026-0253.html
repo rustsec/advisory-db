@@ -187,13 +187,13 @@
 <li>When a new insertion causes eviction, the LRU traversal encounters the dangling pointer</li>
 <li>This results in a write to already-freed memory during the eviction process</li>
 </ul>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <ul>
 <li><strong>CWE-416 (Use-After-Free):</strong> memory corruption when subsequent cache operations access freed node pointers in the linked list</li>
 <li><strong>CWE-415 (Double Free):</strong> potential heap corruption when the same memory is freed multiple times</li>
 </ul>
 <p>Both types of undefined behavior can be invoked in safe Rust, but only if unwinding panics are enabled and <code>std::panic::catch_unwind</code> is used with key types that have potentially-panicking <code>Drop</code> implementations.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in <code>lru</code> 0.18.2 by detaching the node from the linked list before freeing it and dropping the key (<a href="https://github.com/jeromefroe/lru-rs/pull/238">lru-rs#238</a>).</p>
 
 

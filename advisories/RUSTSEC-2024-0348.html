@@ -244,9 +244,9 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>During checkout, gitoxide does not verify that paths point to locations in the working tree. A specially crafted repository can, when cloned, place new files anywhere writable by the application.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>Although <code>gix-worktree-state</code> checks for collisions with existing files, it does not itself check if a path is really in the working tree when performing a checkout, nor do the path checks in <code>gix-fs</code> and <code>gix-worktree</code> prevent this. Cloning an untrusted repository containing specially crafted tree or blob names will create new files outside the repository, or inside the repository or a submodule's <code>.git</code> directory. The simplest cases are:</p>
 <ul>
 <li>A tree named <code>..</code> to traverse upward. This facilitates arbitrary code execution because files can be placed in one or more locations where they are likely to be executed soon.</li>
@@ -257,14 +257,14 @@
 <li>A tree or blob whose name contains one or more <code>/</code>, to traverse upward or downward. For example, even without containing any tree named <code>..</code> or <code>.git</code>, a repository can represent a file named <code>../outside</code> or <code>.git/hooks/pre-commit</code>. This is distinct from the more intuitive case a repository containing trees that represent those paths.</li>
 <li>In Windows, a tree or blob whose name contains one or more <code>\</code>, to traverse upward or downward. (Unlike <code>/</code>, these are valid on other systems.) See <a href="https://github.com/git/git/security/advisories/GHSA-xjx4-8694-q2fq">GHSA-xjx4-8694-q2fq</a>.</li>
 <li>On a case-insensitive filesystem (such as NTFS, APFS, or HFS+), a tree named as a case variant of <code>.git</code>.</li>
-<li>On HFS+, a tree named like <code>.git</code> or a case variant, with characters added that HFS+ ignores <a href="https://developer.apple.com/library/archive/technotes/tn/tn1150.html#StringComparisonAlgorithm">in collation</a>. See https://github.com/git/git/commit/6162a1d323d24fd8cbbb1a6145a91fb849b2568f.</li>
+<li>On HFS+, a tree named like <code>.git</code> or a case variant, with characters added that HFS+ ignores <a href="https://developer.apple.com/library/archive/technotes/tn/tn1150.html#StringComparisonAlgorithm">in collation</a>. See <a href="https://github.com/git/git/commit/6162a1d323d24fd8cbbb1a6145a91fb849b2568f">https://github.com/git/git/commit/6162a1d323d24fd8cbbb1a6145a91fb849b2568f</a>.</li>
 <li>On NTFS, a tree equivalent to <code>.git</code> (or a case variant) by the use of <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c54dec26-1551-4d3a-a0ea-4fa40f848eb3">NTFS stream</a> notation, such as <code>.git::$INDEX_ALLOCATION</code>. See <a href="https://github.com/git/git/security/advisories/GHSA-5wph-8frv-58vj">GHSA-5wph-8frv-58vj</a>.</li>
 <li>On an NTFS volume with <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file#short-vs-long-names">8.3 aliasing</a> enabled, a tree named as <code>git~1</code> (or a case variant). See <a href="https://github.com/git/git/security/advisories/GHSA-589j-mmg9-733v">GHSA-589j-mmg9-733v</a>.</li>
 </ul>
 <p>When a checkout creates some files outside the repository directory but fails to complete, the repository directory is usually removed, but the outside files remain.</p>
-<h3>PoC</h3>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <p>For simplicity, these examples stage a stand-in file with a valid name, modify the index, and commit. The instructions assume <code>sed</code> supports <code>-i</code>, which is the case on most systems. If using Windows, a Git Bash shell should be used.</p>
-<h4>Example: Downward traversal to install hooks</h4>
+<h4 id="user-content-example-downward-traversal-to-install-hooks">Example: Downward traversal to install hooks<a href="#user-content-example-downward-traversal-to-install-hooks" aria-label="Link to heading 'Example: Downward traversal to install hooks'" data-heading-content="Example: Downward traversal to install hooks" class="anchor"></a></h4>
 <ol>
 <li>Create a new repository with <code>git init dangerous-repo-installs-hook</code> and <code>cd</code> into the directory.</li>
 <li>Create the stand-in called <code>.git@hooks@pre-commit</code>, with the <em>contents</em>:
@@ -286,7 +286,7 @@ date &gt;vulnerable
 <li>Make a new file and commit it with <code>git</code>. This causes the payload surreptitiously installed as a <code>pre-commit</code> hook to run, printing the message <code>Vulnerable!</code> and creating a file in the current directory containing the current date and time.</li>
 </ol>
 <p>Note that the effect is not limited to modifying the current directory. The payload could be written to perform any action that the user who runs <code>git commit</code> is capable of.</p>
-<h4>Example: Upward traversal to create a file above the working tree</h4>
+<h4 id="user-content-example-upward-traversal-to-create-a-file-above-the-working-tree">Example: Upward traversal to create a file above the working tree<a href="#user-content-example-upward-traversal-to-create-a-file-above-the-working-tree" aria-label="Link to heading 'Example: Upward traversal to create a file above the working tree'" data-heading-content="Example: Upward traversal to create a file above the working tree" class="anchor"></a></h4>
 <ol>
 <li>Create a new repository with <code>git init dangerous-repo-reaches-up</code>, and <code>cd</code> into the directory.</li>
 <li>Create the stand-in: <code>echo 'A file outside the working tree, somehow.' &gt;..@outside</code></li>
@@ -296,7 +296,7 @@ date &gt;vulnerable
 <li><em>Optionally</em>, push to a private remote.</li>
 </ol>
 <p>Then, as above, on the same or another machine, clone the repository with a <code>gix clone …</code> command. Observe that a file named <code>outside</code> is present alongside (not inside) the cloned directory.</p>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>Any use of <code>gix</code> or another application that makes use of <code>gix-worktree-state</code>, or otherwise relies on <code>gix-fs</code> and <code>gix-worktree</code> for validation, is affected, if used to clone untrusted repositories. The above description focuses on code execution, as that leads to a complete loss of confidentiality, integrity, and availability, but creating files outside a working tree without attempting to execute code can directly impact integrity as well.</p>
 <p>In use cases where no untrusted repository is ever cloned, this vulnerability has no impact. Furthermore, the impact of this vulnerability <em>may</em> be lower when <code>gix</code> is used to clone a repository for CI/CD purposes, even if untrusted, since in such uses the environment is usually isolated and arbitrary code is usually run deliberately from the repository with necessary safeguards in place.</p>
 

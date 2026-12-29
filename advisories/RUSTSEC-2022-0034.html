@@ -176,12 +176,12 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Impact</h3>
+    <h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>The interface of <code>pkcs11</code> is subject to a number of safety issues, mainly related to handling of raw pointers. Despite presenting a safe interface, many of the functions and methods that rely on inputs which contain pointers (attributes and mechanisms in particular) can lead to segmentation faults and undefined behaviour when those pointers get dereferenced. For more details see the issues referenced below.</p>
 <p>Other problems that have been identified by the community include use-after-free (<a href="https://github.com/mheese/rust-pkcs11/pull/53">mheese/rust-pkcs11#53</a>) and unsound uses of <code>transmute_copy</code> (<a href="https://github.com/mheese/rust-pkcs11/issues/55">mheese/rust-pkcs11#55</a>).</p>
-<h3>Workarounds</h3>
+<h3 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h3>
 <p>Users of the crate need to be <em>extremely</em> careful in all the calls made to avoid segmentation faults and undefined behaviour due to use of stale pointers. Whenever a pointer is derived from a value and passed to the library, that value's lifetime must be guaranteed to outlast all calls that rely on the pointer. For example, users should <strong>avoid</strong> creating or converting values within a separate scope (say, in a dedicated function), deriving a pointer, then extracting the pointer from that scope leaving the value to get dropped before passing the pointer to <code>pkcs11</code>.</p>
-<h3>References</h3>
+<h3 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h3>
 <ul>
 <li><a href="https://github.com/mheese/rust-pkcs11/issues/38">mheese/rust-pkcs11#38</a></li>
 <li><a href="https://github.com/mheese/rust-pkcs11/pull/53">mheese/rust-pkcs11#53</a></li>

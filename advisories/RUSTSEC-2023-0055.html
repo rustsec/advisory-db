@@ -208,7 +208,7 @@
 <li><a href="https://github.com/Alexhuszagh/rust-lexical/issues/126"><code>radix()</code> calls <code>MaybeUninit::assume_init()</code> on uninitialized data, which is is not allowed by the Rust abstract machine</a></li>
 </ol>
 <p>The crate also has some correctness issues.</p>
-<h2>Alternatives</h2>
+<h2 id="user-content-alternatives">Alternatives<a href="#user-content-alternatives" aria-label="Link to heading 'Alternatives'" data-heading-content="Alternatives" class="anchor"></a></h2>
 <p>For quickly parsing floating-point numbers third-party crates are no longer needed. A fast float parsing algorithm by the author of <code>lexical</code> has been <a href="https://github.com/rust-lang/rust/pull/86761">merged</a> into libcore.</p>
 <p>For quickly parsing integers, consider <code>atoi</code> and <code>btoi</code> crates (100% safe code). <code>atoi_radix10</code> provides even faster parsing, but only with <code>-C target-cpu=native</code>, and at the cost of some <code>unsafe</code>.</p>
 <p>For formatting integers in a <code>#[no_std]</code> context consider the <a href="https://crates.io/crates/numtoa"><code>numtoa</code></a> crate.</p>

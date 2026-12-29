@@ -200,13 +200,13 @@ scope to authorize the request without repeating challenge resource verification
 <code>1.0.0</code>, inclusive. Versions before <code>0.10.0</code> do not use this challenge-scope cache
 and are unaffected by this issue. The published <code>1.1.0-beta.1</code> already includes
 the fix.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>An application that sends requests to an attacker-controlled endpoint and reuses
 the same client after a rejected challenge can disclose a bearer token and request
 body to that endpoint, if its credential can obtain a token for the supplied scope.
 The first request's validation error therefore does not prevent disclosure on a
 later request. Changing the request origin between requests is not required.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Update to <code>1.0.1</code> on the stable release line or <code>1.1.0-beta.1</code> on the preview
 release line.</p>
 <p>The fix caches the scope only after challenge resource verification succeeds

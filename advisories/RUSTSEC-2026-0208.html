@@ -232,13 +232,13 @@
 ML-KEM and ML-DSA would panic if the length of the output buffers was
 greater than 32 and not a multiple of 8, due to an out-of-bounds
 indexing operation.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This bug impacts users on AVX2 platforms that use the
 <code>libcrux_sha3::avx2::x4::shake256</code> API outside of ML-KEM or ML-DSA
 with output buffers of length <code>&gt; 32</code> and not divisible by <code>8</code>. It does
 not impact the use in ML-KEM or ML-DSA because there output buffer
 lengths are always divisible by <code>8</code>.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting from version <code>0.0.10</code>, the AVX2-optimized SHAKE-256 will no
 longer panic on output buffer lengths <code>&gt; 32</code> that are not divisible by
 <code>8</code>.</p>

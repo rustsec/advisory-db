@@ -209,16 +209,16 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p>On the multi-threaded runtime, there is a race condition between <code>Interval::poll_tick</code> and the runtime's time driver.</p>
 <p>This affects <code>Interval</code> only. <code>Sleep</code> and <code>Timeout</code> are <strong>not</strong> affected.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>In Tokio v1.54.0, a race condition between <code>tokio::time::Interval::poll_tick</code> (including <code>.tick().await</code>) and the runtime time driver can drop an internal timer entry without synchronizing with the driver thread that is firing it. This causes a data race and use-after-free on the timer's waker and task state in safe Rust, leading to assertion panics, task reference-count corruption, or heap memory corruption.</p>
-<p>This bug was introduced by https://github.com/tokio-rs/tokio/pull/8458, and it was fixed by https://github.com/tokio-rs/tokio/pull/8692.</p>
-<h2>Impact</h2>
+<p>This bug was introduced by <a href="https://github.com/tokio-rs/tokio/pull/8458">https://github.com/tokio-rs/tokio/pull/8458</a>, and it was fixed by <a href="https://github.com/tokio-rs/tokio/pull/8692">https://github.com/tokio-rs/tokio/pull/8692</a>.</p>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This may lead to crashes and use-after-frees in applications using <code>Interval</code> on a multi-threaded runtime.</p>
 <p>Since this issue is known to lead to crashes in production systems, the v1.54.0 release of Tokio has been yanked.</p>
-<h2>Credits</h2>
+<h2 id="user-content-credits">Credits<a href="#user-content-credits" aria-label="Link to heading 'Credits'" data-heading-content="Credits" class="anchor"></a></h2>
 <p>Thank you to <a href="https://github.com/ByteZ1337">creepycode</a> and <a href="https://github.com/carabistouflette">carabistouille</a> for reporting this privately using the procedure outlined in our security policy. They both reported the issue independently of each other.</p>
 
 

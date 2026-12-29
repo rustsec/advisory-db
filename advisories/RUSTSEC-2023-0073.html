@@ -270,14 +270,14 @@
     <p>The Candid library causes a Denial of Service while parsing a specially crafted payload with <code>empty</code> data type. For example, if the payload is <code>record { * ; empty }</code> and  the canister interface expects <code>record { * }</code> then the rust candid decoder treats <code>empty</code> as an extra field required by the type.  The problem with type <code>empty</code> is that the candid rust library wrongly categorizes <code>empty</code> as a recoverable error when skipping the field and thus causing an infinite decoding loop.</p>
 <p>Canisters using affected versions of candid are exposed to denial of service by causing the decoding to run indefinitely until the canister traps due to reaching maximum instruction limit per execution round. Repeated exposure to the payload will result in degraded performance of the canister.</p>
 <p>For asset canister users, <code>dfx</code> versions <code>&gt;= 0.14.4</code> to <code>&lt;= 0.15.2-beta.0</code> ships asset canister with an affected version of candid.</p>
-<h3>Unaffected</h3>
+<h3 id="user-content-unaffected">Unaffected<a href="#user-content-unaffected" aria-label="Link to heading 'Unaffected'" data-heading-content="Unaffected" class="anchor"></a></h3>
 <ul>
 <li>Rust canisters using candid <code>&lt; 0.9.0</code> or <code>&gt;= 0.9.10</code></li>
 <li>Rust canister interfaces of type other than <code>record { * }</code></li>
 <li>Motoko based canisters</li>
 <li>dfx (for asset canister) <code>&lt;= 0.14.3</code> or <code>&gt;= 0.15.2</code></li>
 </ul>
-<h3>References</h3>
+<h3 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h3>
 <ul>
 <li><a href="https://github.com/dfinity/candid/security/advisories/GHSA-7787-p7x6-fq3j">GitHub Security Advisory (GHSA-7787-p7x6-fq3j)</a></li>
 <li><a href="https://github.com/dfinity/candid/pull/478">dfinity/candid/pull/478</a></li>

@@ -305,9 +305,9 @@
     
 
     <h3 id="description">Description</h3>
-    <h3>Summary</h3>
+    <h3 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h3>
 <p>When looking for Git for Windows so it can run it to report its paths, <code>gix-path</code> can be tricked into running another <code>git.exe</code> placed in an untrusted location by a limited user account.</p>
-<h3>Details</h3>
+<h3 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h3>
 <p>Windows permits limited user accounts without administrative privileges to create new directories in the root of the system drive. While <code>gix-path</code> first looks for <code>git</code> using a <code>PATH</code> search, in version 0.10.8 it also has a fallback strategy on Windows of checking <a href="https://github.com/Byron/gitoxide/blob/6cd8b4665bb7582f744c3244abaef812be39ec35/gix-path/src/env/git.rs#L9-L14">two hard-coded paths</a> intended to be the 64-bit and 32-bit Program Files directories:</p>
 <pre><code class="language-rust">/// Other places to find Git in.
 #[cfg(windows)]
@@ -320,7 +320,7 @@ pub(super) static ALTERNATIVE_LOCATIONS: &amp;[&amp;str] = &amp;[
 <p>Although unusual setups where the system drive is not <code>C:</code>, or even where Program Files directories have non-default names, are technically possible, the main problem arises on a 32-bit Windows system. Such a system has no <code>C:\Program Files (x86)</code> directory.</p>
 <p>A limited user on a 32-bit Windows system can therefore create the <code>C:\Program Files (x86)</code> directory and populate it with arbitrary contents. Once a payload has been placed at the second of the two hard-coded paths in this way, other user accounts including administrators will execute it if they run an application that uses <code>gix-path</code> and do not have <code>git</code> in a <code>PATH</code> directory.</p>
 <p>(While having <code>git</code> found in a <code>PATH</code> search prevents exploitation, merely having it installed in the default location under the real <code>C:\Program Files</code> directory does not. This is because the first hard-coded path's <code>mingw64</code> component assumes a 64-bit installation.)</p>
-<h3>PoC</h3>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <p>On a 32-bit (x86) Windows 10 system, with or without Git for Windows installed:</p>
 <ol>
 <li>Create a limited user account in <code>lusrmgr.msc</code> or the Settings application.</li>
@@ -331,7 +331,7 @@ pub(super) static ALTERNATIVE_LOCATIONS: &amp;[&amp;str] = &amp;[
 <li>The vulnerability is only exploitable if <code>git</code> cannot be found in a <code>PATH</code> search. So, in PowerShell, run <code>gcm git</code> to check if <code>git</code> is present in the <code>PATH</code>. If so, temporarily remove it. One way to do this is for the current shell only, by running <code>$env:PATH</code> to inspect it and by assigning <code>$env:PATH = '...'</code> where <code>...</code> omits directories that contain <code>git</code>.</li>
 <li>Some commands that can be run outside a repository, and most commands that can be run inside a repository, will run the Calculator or other payload at least once per invocation. Try <code>gix clone foo</code> or, inside of a repository, <code>gix status</code>, <code>gix config</code>, <code>gix is-changed</code>, <code>gix fetch</code>, <code>ein t hours</code>, or <code>ein t query</code>. This is not exhaustive; most other <code>gix</code> and <code>ein</code> commands that access existing repository state or a network resource likewise run the payload.</li>
 </ol>
-<h3>Impact</h3>
+<h3 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h3>
 <p>Only Windows is affected. Exploitation is unlikely except on a 32-bit system. In particular, running a 32-bit build on a 64-bit system is not a risk factor. Furthermore, the attacker must have a user account on the system, though it may be a relatively unprivileged account. Such a user can perform privilege escalation and execute code as another user, though it may be difficult to do so reliably because the targeted user account must run an application or service that uses <code>gix-path</code> and must not have <code>git</code> in its <code>PATH</code>.</p>
 <p>The main exploitable configuration is one where Git for Windows has been installed but not added to <code>PATH</code>. This is one of the options in its installer, though not the default option. Alternatively, an affected program that sanitizes its <code>PATH</code> to remove seemingly nonessential directories could allow exploitation. But for the most part, if the target user has configured a <code>PATH</code> in which the real <code>git.exe</code> can be found, then this cannot be exploited.</p>
 <p>This vulnerability is comparable to <a href="https://github.com/git-for-windows/git/security/advisories/GHSA-vw2c-22j4-2fh2">CVE-2022-24765</a>, in which an uncontrolled path like <code>C:\.git\config</code>, which a limited user can create, could supply configuration used by other users. However, in this case, exploitation is slightly simpler because, rather than using configuration, an executable is directly run.</p>

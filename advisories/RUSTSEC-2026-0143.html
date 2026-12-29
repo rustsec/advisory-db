@@ -202,7 +202,7 @@
     <h3 id="description">Description</h3>
     <p>When the <code>vmem</code> feature is enabled, <code>VmemStorage&lt;T&gt;::new(Box&lt;[UnsafeSyncCell&lt;T&gt;]&gt;)</code> (and every public constructor that funnels through it — <code>ConcurrentHeapRB::default(cap)</code>, <code>ConcurrentHeapRB::from(Vec&lt;T&gt;)</code>, <code>From&lt;Box&lt;[T]&gt;&gt;</code>, etc.) bit-copies the input buffer into a freshly <code>mmap</code>'d region with <code>ptr::copy_nonoverlapping</code>, then lets the source <code>Box&lt;[UnsafeSyncCell&lt;T&gt;]&gt;</code> drop normally.</p>
 <p>Because <code>UnsafeSyncCell&lt;T&gt;</code> has a <code>Drop</code> impl that runs <code>assume_init_drop</code> on its inner <code>MaybeUninit&lt;T&gt;</code>, the source-side <code>T</code> values are dropped at the end of <code>new</code>, while bitwise duplicates (carrying the same heap pointers for <code>String</code>, <code>Box</code>, <code>Vec</code>, <code>Arc</code>, …) remain inside the mmap region. When the ring buffer is later destructed, the destructor's <code>drop_in_place</code> over the slice runs <code>UnsafeSyncCell::drop</code> a second time on every cell — a deterministic double-free of every heap-owning element. Reachable from 100% safe Rust.</p>
-<h2>Trigger</h2>
+<h2 id="user-content-trigger">Trigger<a href="#user-content-trigger" aria-label="Link to heading 'Trigger'" data-heading-content="Trigger" class="anchor"></a></h2>
 <pre><code class="language-rust">let v: Vec&lt;Vec&lt;u32&gt;&gt; = (0..1024).map(|i| vec![i, i+1, i+2]).collect();
 let rb: oneringbuf::SharedVmemRB&lt;Vec&lt;u32&gt;&gt; = oneringbuf::SharedVmemRB::from(v);
 drop(rb);
@@ -210,7 +210,7 @@ drop(rb);
 // ASan: AddressSanitizer: attempting double-free
 </code></pre>
 <p>Any <code>T</code> with a non-trivial <code>Drop</code> reproduces deterministically.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in <code>0.7.1</code> via upstream PR <a href="https://github.com/skilvingr/rust-oneringbuf/pull/3">skilvingr/rust-oneringbuf#3</a>, which deallocates the source <code>Box&lt;[UnsafeSyncCell&lt;T&gt;]&gt;</code> without running per-element <code>Drop</code> after the bytes have been copied into the mmap region. Vulnerable versions (<code>&lt; 0.7.1</code>) have been yanked from crates.io.</p>
 
 

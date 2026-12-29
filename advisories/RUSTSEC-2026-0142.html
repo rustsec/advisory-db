@@ -206,13 +206,13 @@
     <h3 id="description">Description</h3>
     <p><code>mutringbuf</code> is the archived predecessor of <a href="https://crates.io/crates/oneringbuf"><code>oneringbuf</code></a> — the crate was renamed and the GitHub repository was archived on 2025-11-20. All released versions up to <code>1.0.0</code> carry the same <code>vmem</code>-feature double-free bug that affects <code>oneringbuf</code>, with the same code paths and the same reproduction shape.</p>
 <p>When the <code>vmem</code> feature is enabled, <code>VmemStorage&lt;T&gt;::new(Box&lt;[UnsafeSyncCell&lt;T&gt;]&gt;)</code> (and every public constructor that funnels through it) bit-copies the input buffer into a freshly <code>mmap</code>'d region with <code>ptr::copy_nonoverlapping</code>, then lets the source <code>Box&lt;[UnsafeSyncCell&lt;T&gt;]&gt;</code> drop normally. Because <code>UnsafeSyncCell&lt;T&gt;</code> has a <code>Drop</code> impl that runs <code>assume_init_drop</code> on its inner <code>MaybeUninit&lt;T&gt;</code>, the source-side <code>T</code> values are dropped at the end of <code>new</code>, while bitwise duplicates remain inside the mmap region. The ring-buffer destructor then runs <code>UnsafeSyncCell::drop</code> a second time on every cell — a deterministic double-free of every heap-owning element. Reachable from 100% safe Rust.</p>
-<h2>Trigger</h2>
+<h2 id="user-content-trigger">Trigger<a href="#user-content-trigger" aria-label="Link to heading 'Trigger'" data-heading-content="Trigger" class="anchor"></a></h2>
 <pre><code class="language-rust">let v: Vec&lt;Vec&lt;u32&gt;&gt; = (0..1024).map(|i| vec![i, i+1, i+2]).collect();
 let rb: mutringbuf::SharedVmemRB&lt;Vec&lt;u32&gt;&gt; = mutringbuf::SharedVmemRB::from(v);
 drop(rb);
 // glibc: free(): double free detected in tcache 2 -&gt; abort
 </code></pre>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p><code>mutringbuf</code> is no longer maintained. The author renamed the crate to <a href="https://crates.io/crates/oneringbuf"><code>oneringbuf</code></a> and shipped the fix as <code>oneringbuf 0.7.1</code> (upstream PR <a href="https://github.com/skilvingr/rust-oneringbuf/pull/3">skilvingr/rust-oneringbuf#3</a>). All <code>mutringbuf</code> versions have been yanked from crates.io. Users should migrate to <code>oneringbuf &gt;= 0.7.1</code>.</p>
 <p>See the parallel advisory for the <code>oneringbuf</code> crate for the full technical write-up of the bug.</p>
 

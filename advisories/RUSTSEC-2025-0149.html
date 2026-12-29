@@ -242,7 +242,7 @@
     <h3 id="description">Description</h3>
     <p>Below is a tool for recording and displaying system data like
 hardware utilization and cgroup information on Linux.</p>
-<h2>Symlink Attack in <code>/var/log/below/error_root.log</code></h2>
+<h2 id="user-content-symlink-attack-in-varlogbelowerror_rootlog">Symlink Attack in <code>/var/log/below/error_root.log</code><a href="#user-content-symlink-attack-in-varlogbelowerror_rootlog" aria-label="Link to heading 'Symlink Attack in /var/log/below/error_root.log'" data-heading-content="Symlink Attack in /var/log/below/error_root.log" class="anchor"></a></h2>
 <p>Below's systemd service runs with full <code>root</code> privileges. It attempts to
 create a world-writable directory in <code>/var/log/below</code>. Even if the
 directory already exists, the Rust code ensures <a href="https://github.com/facebookincubator/below/blob/v0.8.1/below/src/main.rs#L379">1</a> that it receives
@@ -293,7 +293,7 @@ e.g. by pointing the symlink to <code>/etc/shadow</code>. Even if the file alrea
 exists it can be removed and replaced by a symlink, because of the
 world-writable directory permissions. The attack is thus not limited to
 scenarios in which the file has not yet been created by Below.</p>
-<h2>Further Issues</h2>
+<h2 id="user-content-further-issues">Further Issues<a href="#user-content-further-issues" aria-label="Link to heading 'Further Issues'" data-heading-content="Further Issues" class="anchor"></a></h2>
 <p>Even on Fedora Linux, where <code>/var/log/below</code> has &quot;safe&quot; 01777
 permissions, there is a time window during which problems can arise. As
 long as <code>below.service</code> has not been started, another local user can

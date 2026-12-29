@@ -208,7 +208,7 @@ causing the server to interpret the rest of the string as binary protocol comman
 for example: <a href="https://github.com/launchbadge/sqlx/blob/6f2905695b9606b5f51b40ce10af63ac9e696bb8/sqlx-postgres/src/arguments.rs#L163">https://github.com/launchbadge/sqlx/blob/6f2905695b9606b5f51b40ce10af63ac9e696bb8/sqlx-postgres/src/arguments.rs#L163</a></p>
 <p>This code has existed essentially since the beginning,
 so it is reasonable to assume that all published versions <code>&lt;= 0.8.0</code> are affected.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>As always, you should make sure your application is validating untrustworthy user input.
 Reject any input over 4 GiB, or any input that could <em>encode</em> to a string longer than 4 GiB.
 Dynamically built queries are also potentially problematic if it pushes the message size over this 4 GiB bound.</p>
@@ -217,7 +217,7 @@ can be used for sanity checks, but do not assume that the size returned is accur
 For example, the <code>Json&lt;T&gt;</code> and <code>Text&lt;T&gt;</code> adapters have no reasonable way to predict or estimate the final encoded size,
 so they just return <code>size_of::&lt;T&gt;()</code> instead.</p>
 <p>For web application backends, consider adding some middleware that limits the size of request bodies by default.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p><code>sqlx 0.8.1</code> has been released with the fix: <a href="https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md#081---2024-08-23">https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md#081---2024-08-23</a></p>
 <p>Postgres users are advised to upgrade ASAP as a possible exploit has been demonstrated:
 <a href="https://github.com/launchbadge/sqlx/issues/3440#issuecomment-2307956901">https://github.com/launchbadge/sqlx/issues/3440#issuecomment-2307956901</a></p>

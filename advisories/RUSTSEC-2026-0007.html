@@ -210,7 +210,7 @@
 </code></pre>
 <p>uses an unchecked addition. When <code>new_cap + offset</code> overflows <code>usize</code> in release builds, this condition may incorrectly pass, causing <code>self.cap</code> to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as <code>spare_capacity_mut()</code> then trust this corrupted <code>cap</code> value and may create out-of-bounds slices, leading to UB.</p>
 <p>This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks.</p>
-<h2>PoC</h2>
+<h2 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h2>
 <pre><code class="language-rs">use bytes::*;
 
 fn main() {
@@ -227,7 +227,7 @@ fn main() {
     b.put_u8(b'h');
 }
 </code></pre>
-<h1>Workarounds</h1>
+<h1 id="user-content-workarounds">Workarounds<a href="#user-content-workarounds" aria-label="Link to heading 'Workarounds'" data-heading-content="Workarounds" class="anchor"></a></h1>
 <p>Users of <code>BytesMut::reserve</code> are only affected if integer overflow checks are configured to wrap. When integer overflow is configured to panic, this issue does not apply.</p>
 
 

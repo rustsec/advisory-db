@@ -158,13 +158,13 @@
 <p>The maintainer(s) have been unreachable to respond to any issues that may or may not include security issues.</p>
 <p>The repository is now archived and there is no security policy in place to contact the maintainer(s) otherwise.</p>
 <p>No direct fork exist.</p>
-<h1>const-cstr is Unsound</h1>
+<h1 id="user-content-const-cstr-is-unsound">const-cstr is Unsound<a href="#user-content-const-cstr-is-unsound" aria-label="Link to heading 'const-cstr is Unsound'" data-heading-content="const-cstr is Unsound" class="anchor"></a></h1>
 <p>The crate violates the safety contract of <a href="https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_bytes_with_nul_unchecked">ffi::CStr::from_bytes_with_nul_unchecked</a> used in <code>ConstCStr::as_cstr</code></p>
 <p>No interior nul bytes checking is done either by the constructor or the canonical macro to create the <code>ConstCStr</code></p>
-<h1>const-cstr Panic</h1>
+<h1 id="user-content-const-cstr-panic">const-cstr Panic<a href="#user-content-const-cstr-panic" aria-label="Link to heading 'const-cstr Panic'" data-heading-content="const-cstr Panic" class="anchor"></a></h1>
 <p>Additionally the crate may cause runtime panics if statically compiled and ran with any untrusted data that is not nul-terminated.</p>
 <p>This is however unlikely but the the crate should not be used for untrusted data in context where panic may create a DoS vector.</p>
-<h2>Possible Alternatives</h2>
+<h2 id="user-content-possible-alternatives">Possible Alternatives<a href="#user-content-possible-alternatives" aria-label="Link to heading 'Possible Alternatives'" data-heading-content="Possible Alternatives" class="anchor"></a></h2>
 <p>The below may or may not provide alternative(s)</p>
 <ul>
 <li><a href="https://docs.rs/const-str/latest/const_str/macro.cstr.html">const_str::cstr!</a></li>

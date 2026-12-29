@@ -206,7 +206,7 @@
 <p><code>DroppableRef</code> stored an owning raw pointer created from <code>Box::into_raw</code>. Its <code>Clone</code> implementation copied this raw pointer without incrementing the internal <code>alive_iters</code> counter. Internally, this clone pattern appears to rely on a fixed number of handles being created to match the initial <code>alive_iters</code> value. However, exposing <code>DroppableRef</code> through the public <code>IntoRef::TargetRef</code> associated type allows safe external code to create additional clones beyond that fixed count, breaking the lifetime protocol. <code>Drop</code> later dereferenced the pointer and could free the backing allocation with <code>Box::from_raw</code>.</p>
 <p>Safe code could call <code>IntoRef::into_ref</code> to obtain a <code>DroppableRef</code> and then clone it. Each clone pointed to the same allocation, but the internal <code>alive_iters</code> counter was not increased. As a result, one clone could free the allocation while another clone still existed. Dropping the remaining clone then accessed freed memory, causing a heap-use-after-free.</p>
 <p>The issue was fixed in version 0.8.0 by removing the obsolete <code>into_ref</code> method.</p>
-<h2>Trigger</h2>
+<h2 id="user-content-trigger">Trigger<a href="#user-content-trigger" aria-label="Link to heading 'Trigger'" data-heading-content="Trigger" class="anchor"></a></h2>
 <pre><code class="language-rust">use oneringbuf::{IntoRef, LocalHeapRB};
 
 fn main() {

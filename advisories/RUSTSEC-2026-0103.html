@@ -251,19 +251,19 @@
 Both vulnerabilities share the same root cause and can trigger memory
 corruption using only safe Rust code - no unsafe blocks required. Undefined
 Behavior has been confirmed via Miri and AddressSanitizer (ASAN).</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>When a <strong>panic occurs</strong> during sequential element deallocation, the subsequent
 length cleanup code (<code>set_len(0)</code>) is never executed. During stack unwinding,
 the container is dropped again, causing already-freed memory to be re-freed
 (Double Free / UAF).</p>
-<h3>Vulnerability 1 - <code>IntoIter::drop</code></h3>
+<h3 id="user-content-vulnerability-1---intoiterdrop">Vulnerability 1 - <code>IntoIter::drop</code><a href="#user-content-vulnerability-1---intoiterdrop" aria-label="Link to heading 'Vulnerability 1 - IntoIter::drop'" data-heading-content="Vulnerability 1 - IntoIter::drop" class="anchor"></a></h3>
 <p><code>IntoIter::drop</code> transfers ownership of the internal buffer via <code>mem::replace</code>,
 then sequentially frees elements via <code>ptr::drop_in_place</code>. If a panic occurs
 during element deallocation, <code>set_len_non_singleton(0)</code> is never reached.
 During unwinding, <code>vec</code> is dropped again, re-freeing already-freed elements.
 The standard library's <code>std::vec::IntoIter</code> prevents this with a <strong>DropGuard
 pattern</strong>, but thin-vec lacks this defense.</p>
-<h3>PoC</h3>
+<h3 id="user-content-poc">PoC<a href="#user-content-poc" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <pre><code class="language-rust">use thin_vec::ThinVec;
 
 struct PanicBomb(String);
@@ -289,12 +289,12 @@ fn main() {
     // → During unwinding, Double Drop is triggered on &quot;normal1&quot; (already freed)
 }
 </code></pre>
-<h3>Vulnerability 2 - <code>ThinVec::clear</code></h3>
+<h3 id="user-content-vulnerability-2---thinvecclear">Vulnerability 2 - <code>ThinVec::clear</code><a href="#user-content-vulnerability-2---thinvecclear" aria-label="Link to heading 'Vulnerability 2 - ThinVec::clear'" data-heading-content="Vulnerability 2 - ThinVec::clear" class="anchor"></a></h3>
 <p><code>clear()</code> calls <code>ptr::drop_in_place(&amp;mut self[..])</code> followed by
 <code>self.set_len(0)</code> to reset the length. If a panic occurs during element
 deallocation, <code>set_len(0)</code> is never executed. When the <code>ThinVec</code> itself is
 subsequently dropped, already-freed elements are freed again.</p>
-<h3>PoC</h3>
+<h3 id="user-content-poc-1">PoC<a href="#user-content-poc-1" aria-label="Link to heading 'PoC'" data-heading-content="PoC" class="anchor"></a></h3>
 <pre><code class="language-rust">use thin_vec::ThinVec;
 use std::panic;
 
@@ -323,7 +323,7 @@ fn main() {
     }));
 }
 </code></pre>
-<h2>Prerequisites</h2>
+<h2 id="user-content-prerequisites">Prerequisites<a href="#user-content-prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
 <ol>
 <li><code>ThinVec</code> stores heap-owning types (<code>String</code>, <code>Vec</code>, <code>Box</code>, etc.)</li>
 <li>(Vulnerability 1) An iterator is created via <code>into_iter()</code> and dropped before being fully consumed, or

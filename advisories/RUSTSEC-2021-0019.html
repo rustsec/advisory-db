@@ -251,21 +251,21 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Calls <code>std::str::from_utf8_unchecked()</code> without any checks</h2>
+    <h2 id="user-content-calls-stdstrfrom_utf8_unchecked-without-any-checks">Calls <code>std::str::from_utf8_unchecked()</code> without any checks<a href="#user-content-calls-stdstrfrom_utf8_unchecked-without-any-checks" aria-label="Link to heading 'Calls std::str::from_utf8_unchecked() without any checks'" data-heading-content="Calls std::str::from_utf8_unchecked() without any checks" class="anchor"></a></h2>
 <p>The function <code>xcb::xproto::GetAtomNameReply::name()</code> calls
 <code>std::str::from_utf8_unchecked()</code> on the raw bytes that were received from the
 X11 server without any validity checks. The X11 server only prevents interior
 null bytes, but otherwise allows any X11 client to create an atom for arbitrary
 bytes.</p>
-<p>This issue is tracked here: https://github.com/rust-x-bindings/rust-xcb/issues/96</p>
-<h2><code>xcb::xproto::GetPropertyReply::value()</code> allows arbitrary return types</h2>
+<p>This issue is tracked here: <a href="https://github.com/rust-x-bindings/rust-xcb/issues/96">https://github.com/rust-x-bindings/rust-xcb/issues/96</a></p>
+<h2 id="user-content-xcbxprotogetpropertyreplyvalue-allows-arbitrary-return-types"><code>xcb::xproto::GetPropertyReply::value()</code> allows arbitrary return types<a href="#user-content-xcbxprotogetpropertyreplyvalue-allows-arbitrary-return-types" aria-label="Link to heading 'xcb::xproto::GetPropertyReply::value() allows arbitrary return types'" data-heading-content="xcb::xproto::GetPropertyReply::value() allows arbitrary return types" class="anchor"></a></h2>
 <p>The function <code>xcb::xproto::GetPropertyReply::value()</code> returns a slice of type
 <code>T</code> where <code>T</code> is an unconstrained type parameter. The raw bytes received from
 the X11 server are interpreted as the requested type.</p>
 <p>The users of the <code>xcb</code> crate are advised to only call this function with the
 intended types. These are <code>u8</code>, <code>u16</code>, and <code>u32</code>.</p>
-<p>This issue is tracked here: https://github.com/rust-x-bindings/rust-xcb/issues/95</p>
-<h2>Out of bounds read in <code>xcb::xproto::change_property()</code></h2>
+<p>This issue is tracked here: <a href="https://github.com/rust-x-bindings/rust-xcb/issues/95">https://github.com/rust-x-bindings/rust-xcb/issues/95</a></p>
+<h2 id="user-content-out-of-bounds-read-in-xcbxprotochange_property">Out of bounds read in <code>xcb::xproto::change_property()</code><a href="#user-content-out-of-bounds-read-in-xcbxprotochange_property" aria-label="Link to heading 'Out of bounds read in xcb::xproto::change_property()'" data-heading-content="Out of bounds read in xcb::xproto::change_property()" class="anchor"></a></h2>
 <p><code>xcb::xproto::change_property</code> has (among others) the arguments <code>format: u8</code> and
 <code>data: &amp;[T]</code>. The intended use is one of the following cases:</p>
 <ul>
@@ -278,8 +278,8 @@ end of the <code>data</code> slice is performed and the bytes are sent to the X1
 </ul>
 <p>The users of the <code>xcb</code> crate are advised to only call this function with one of
 the intended argument combinations.</p>
-<p>This issue is tracked here: https://github.com/rust-x-bindings/rust-xcb/issues/94</p>
-<h2>'Safe' wrapper around <code>std::mem::transmute()</code></h2>
+<p>This issue is tracked here: <a href="https://github.com/rust-x-bindings/rust-xcb/issues/94">https://github.com/rust-x-bindings/rust-xcb/issues/94</a></p>
+<h2 id="user-content-safe-wrapper-around-stdmemtransmute">'Safe' wrapper around <code>std::mem::transmute()</code><a href="#user-content-safe-wrapper-around-stdmemtransmute" aria-label="Link to heading ''Safe' wrapper around std::mem::transmute()'" data-heading-content="'Safe' wrapper around std::mem::transmute()" class="anchor"></a></h2>
 <p>The function <code>xcb::base::cast_event()</code> takes a reference to a
 <code>xcb::base::GenericEvent</code> and returns a reference to an arbitrary type, as
 requested by the caller (or found via type interference). The function is
@@ -289,7 +289,7 @@ is larger than the X11 event that was passed in.</p>
 <p>X11 events are mostly always 32 bytes large and this function works as intended.</p>
 <p>Users are advised to only cast to the event structs provided by the <code>xcb</code> crate
 (and hope for the best).</p>
-<p>This issue is tracked here: https://github.com/rust-x-bindings/rust-xcb/issues/78</p>
+<p>This issue is tracked here: <a href="https://github.com/rust-x-bindings/rust-xcb/issues/78">https://github.com/rust-x-bindings/rust-xcb/issues/78</a></p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>

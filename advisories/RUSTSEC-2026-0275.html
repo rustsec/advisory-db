@@ -244,10 +244,10 @@ anyone with read access to the logs can replay them until they expire
 (CWE-532).</p>
 <p>Versions 0.22.0 and later, which are the rewritten and currently supported
 SDK, do not contain the affected code.</p>
-<h2>Affected versions</h2>
+<h2 id="user-content-affected-versions">Affected versions<a href="#user-content-affected-versions" aria-label="Link to heading 'Affected versions'" data-heading-content="Affected versions" class="anchor"></a></h2>
 <p>Every published legacy version except 0.2.0 writes the <code>authorization</code> header
 value to logs: 0.1.1 (2022-01-25), and 0.2.1 through 0.21.0 (2024-10-15).</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <ul>
 <li>Upgrade to <code>azure_core</code> 1.0.0 or newer.</li>
 <li>If you are unable to upgrade, raise the log level above debug for the
@@ -255,7 +255,7 @@ impacted crates or submit a feature request for missing crates built on <code>az
 <li>Treat logs produced by an affected build as credential-bearing: rotate any
 long-lived secret that authenticated a request while debug logging was on.</li>
 </ul>
-<h2>Coordination</h2>
+<h2 id="user-content-coordination">Coordination<a href="#user-content-coordination" aria-label="Link to heading 'Coordination'" data-heading-content="Coordination" class="anchor"></a></h2>
 <p>The finding was reported to the Microsoft Security Response Center
 (VULN-211331), which determined that it does not meet the Microsoft Security
 Servicing Criteria definition of a security vulnerability.</p>

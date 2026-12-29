@@ -241,15 +241,15 @@ so we make sure that the structured <code>Value</code> and its references are va
 When <code>state</code> was introduced to <code>tremor-script</code> a new possibility existed, to keep <code>Value</code> data around for longer than the lifetime of an event.
 If <code>event</code> data is merged or patched into <code>state</code> without cloning <code>state</code> first, it can still reference keys or values from
 the previous event, which will now be invalid. This allows access to those already freed regions of memory and to get their content out over the wire.</p>
-<h2>Workaround</h2>
+<h2 id="user-content-workaround">Workaround<a href="#user-content-workaround" aria-label="Link to heading 'Workaround'" data-heading-content="Workaround" class="anchor"></a></h2>
 <p>If an upgrade is not possible, a possible workaround is to avoid the optimization
 by introducing a temporary variable and not immediately reassigning to <code>state</code>:</p>
 <pre><code>let tmp = merge state of event end;
 let state = tmp
 </code></pre>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>The flaw was corrected in <code>tremor-script</code> version 0.11.6 via commit <a href="https://github.com/tremor-rs/tremor-runtime/commit/1a2efcdbe68e5e7fd0a05836ac32d2cde78a0b2e">1a2efcd</a> by removing the optimization
-and always clone the target expression of a <a href="https://www.tremor.rs/docs/tremor-script/index#merge">Merge</a> or [Patch](https://www.tremor.rs/docs/tremor-script/index#patch.</p>
+and always clone the target expression of a <a href="https://www.tremor.rs/docs/tremor-script/index#merge">Merge</a> or [Patch](<a href="https://www.tremor.rs/docs/tremor-script/index#patch">https://www.tremor.rs/docs/tremor-script/index#patch</a>.</p>
 
 
     <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>

@@ -231,20 +231,20 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Description</h2>
+    <h2 id="user-content-description">Description<a href="#user-content-description" aria-label="Link to heading 'Description'" data-heading-content="Description" class="anchor"></a></h2>
 <p>When building anonymizing circuits to or from an onion service with
 full vanguards enabled,
 the circuit manager code would build the circuits with one hop too few.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>This makes users of this code more vulnerable to some kinds of traffic analysis
 when they run or visit onion services.</p>
-<h2>Vulnerable configurations and use cases</h2>
+<h2 id="user-content-vulnerable-configurations-and-use-cases">Vulnerable configurations and use cases<a href="#user-content-vulnerable-configurations-and-use-cases" aria-label="Link to heading 'Vulnerable configurations and use cases'" data-heading-content="Vulnerable configurations and use cases" class="anchor"></a></h2>
 <p>Arti configured with &quot;full vangaurds&quot; is vulnerable.</p>
 <p>Only users who make connections to Onion Services
 (Tor Hidden Services) are affected.
 Note, however, that when used as a browser proxy,
 malicious web pages can typically make such connections.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Preventing access to Tor Hidden Services will avoid the problem,
 with corresponding loss of functionality.
 This can be achieved in the Arti configuration file with:</p>
@@ -255,19 +255,19 @@ allow_onion_addrs = false
 reclassifies the behaviour as &quot;as configured&quot;,
 but reduces security rather than improving it,
 so is not a mitigation.</p>
-<h2>Resolution</h2>
+<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor"></a></h2>
 <p>Rebuild <code>arti</code> (or other affected applications)
 with a fixed version of <code>tor-circmgr</code>:
 0.18.1 or later.</p>
 <p>The fixed <code>tor-circmgr</code> is on crates.io and available in
 <a href="https://gitlab.torproject.org/tpo/core/arti">the upstream git repository</a>
 at signed tag <code>arti-v1.2.3</code>.</p>
-<h3>Note about older versions</h3>
+<h3 id="user-content-note-about-older-versions">Note about older versions<a href="#user-content-note-about-older-versions" aria-label="Link to heading 'Note about older versions'" data-heading-content="Note about older versions" class="anchor"></a></h3>
 <p>Even though earlier versions are classified as &quot;not affected&quot;,
 this is because in those versions the Vanguards feature
 is experimental, or absent.
 Downgrading worsens security, rather than improving it.</p>
-<h2>References</h2>
+<h2 id="user-content-references">References<a href="#user-content-references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h2>
 <ul>
 <li><a href="https://gitlab.torproject.org/tpo/core/arti/-/issues/1400">arti#1400</a>:
 the ticket in the Arti bugtracker.</li>

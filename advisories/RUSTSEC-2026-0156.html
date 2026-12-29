@@ -177,7 +177,7 @@
 })
 </code></pre>
 <p>Because leak is false, the destructor will run later. But the original exception pointer points to Rust stack memory.</p>
-<h2>Trigger</h2>
+<h2 id="user-content-trigger">Trigger<a href="#user-content-trigger" aria-label="Link to heading 'Trigger'" data-heading-content="Trigger" class="anchor"></a></h2>
 <pre><code class="language-rust">#[test]
 fn exception_bad_free_safe_api() {
     let original = metacall::MetaCallException::new(
@@ -190,7 +190,7 @@ fn exception_bad_free_safe_api() {
     drop(original); // AddressSanitizer: bad-free
 }
 </code></pre>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Every time the <code>MetaCallException</code> is created, when it is dropped, it leads to a bad-free. This can be triggered through the safe public API <code>MetaCallException::new()</code>, with no <code>unsafe</code> required from the caller.</p>
 
 

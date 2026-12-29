@@ -255,7 +255,7 @@ is the more dangerous half for an embedder that acts on the answer:</p>
 <pre><code class="language-js">d % 7n;      // 0n  — the true remainder is 1n
 String(d);   // &quot;0&quot;
 </code></pre>
-<h2>Cause</h2>
+<h2 id="user-content-cause">Cause<a href="#user-content-cause" aria-label="Link to heading 'Cause'" data-heading-content="Cause" class="anchor"></a></h2>
 <p>The left-shift helper reserved one limb for the bits a shift may push past the top of the
 magnitude, measured <em>that</em> width against the size ceiling, and then trimmed the reserved limb away
 again — so a magnitude landing exactly on the ceiling was refused on account of room it does not
@@ -263,7 +263,7 @@ keep. The division treated that refusal as unreachable and discarded it with <co
 leaving an empty divisor magnitude; the subsequent <code>divisor[n - 1]</code> is then an index of
 <code>usize::MAX</code>.</p>
 <p>The crate is <code>#![forbid(unsafe_code)]</code>, so this is a panic and not memory unsafety.</p>
-<h2>Remediation</h2>
+<h2 id="user-content-remediation">Remediation<a href="#user-content-remediation" aria-label="Link to heading 'Remediation'" data-heading-content="Remediation" class="anchor"></a></h2>
 <p>Upgrade to 0.2.2, in which all three behaviours are fixed: both divisions now produce correct
 results, and <code>String()</code> of a magnitude beyond what the engine can divide raises a <code>RangeError</code>
 rather than producing <code>&quot;0&quot;</code> — ECMA-262 §6.1.4 requires an implementation that imposes a limit to

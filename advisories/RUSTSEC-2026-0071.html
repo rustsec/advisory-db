@@ -255,14 +255,14 @@ a re-usable HPKE context is incremented after each seal or open
 operation. This sequence number was stored as a <code>u32</code> and used regular
 addition on <code>u32</code> for the increment, meaning in release mode it would
 silently wrap around to 0 after 2^32 seal or open operations.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Nonce reuse causes catastrophic breakage of AEAD ciphers, enabling
 plaintext recovery attacks and authentication tag forgeries, depending
 on the concrete AEAD.</p>
 <p>This bug impacts applications that use hpke-rs to encrypt a large
 number of messages using the same context. Applications using the
 one-shot APIs are unaffected.</p>
-<h2>Mitigation</h2>
+<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor"></a></h2>
 <p>Starting with version <code>0.6.0</code>, <code>checked_add</code> is used to increment the
 sequence number, which avoids a silent wraparound in release
 mode. Additionally, the sequence number is now stored as a <code>u64</code>,

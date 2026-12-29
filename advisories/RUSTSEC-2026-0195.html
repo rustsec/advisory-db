@@ -235,7 +235,7 @@ iterated all <code>xmlns</code> / <code>xmlns:*</code> attributes on the start t
 appended the prefix bytes to an internal buffer and pushed a <code>NamespaceBinding</code>
 (32 bytes on 64-bit) to an internal <code>Vec</code>, with no upper bound on the number of
 declarations.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>A start tag with <code>N</code> namespace declarations drove roughly <code>3×</code> the tag's byte
 size in <code>NamespaceResolver</code> heap, allocated <em>inside</em> <code>quick-xml</code> before the
 <code>NsReader</code> consumer ever received the event and could inspect or reject it. A
@@ -249,11 +249,11 @@ stack and can exhaust process memory, causing the operating system to kill the
 process (OOM). This was confirmed against a real-world RPKI relying party (NLnet
 Labs Routinator), where concurrent RRDP validation workers parsing a crafted
 <code>snapshot.xml</code> exceeded the memory limit and the process was OOM-killed.</p>
-<h2>Affected code paths</h2>
+<h2 id="user-content-affected-code-paths">Affected code paths<a href="#user-content-affected-code-paths" aria-label="Link to heading 'Affected code paths'" data-heading-content="Affected code paths" class="anchor"></a></h2>
 <p>Consumers using <code>NsReader</code> (which always calls <code>NamespaceResolver::push</code> before
 yielding <code>Start</code>/<code>Empty</code>), or calling <code>NamespaceResolver::push</code> directly. A plain
 <code>Reader</code> that does not perform namespace resolution is not affected.</p>
-<h2>Remediation</h2>
+<h2 id="user-content-remediation">Remediation<a href="#user-content-remediation" aria-label="Link to heading 'Remediation'" data-heading-content="Remediation" class="anchor"></a></h2>
 <p>Upgrade to <code>quick-xml &gt;= 0.41.0</code>. <code>NamespaceResolver::push</code> now rejects a start
 tag that declares more than <code>DEFAULT_MAX_DECLARATIONS_PER_ELEMENT</code> (256)
 namespace bindings, returning the new <code>NamespaceError::TooManyDeclarations</code>

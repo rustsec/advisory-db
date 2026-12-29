@@ -221,14 +221,14 @@ visits the same slot, and drops the element a second time — a double-free /
 use-after-free reachable from safe Rust.</p>
 <p>Reachable via the public <code>StableVec::clear</code> and <code>ExternStableVec::clear</code>, which
 delegate to <code>BitVecCore::clear</code>.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <ul>
 <li>CWE-415 (Double Free): the same allocation is freed twice.</li>
 <li>CWE-416 (Use-After-Free): a freed allocation is accessed during a repeated <code>Drop</code>.</li>
 </ul>
 <p>Reachable entirely from safe Rust via <code>catch_unwind</code> with element types whose
 <code>Drop</code> can panic. Confirmed under AddressSanitizer on 0.4.2.</p>
-<h2>Fix</h2>
+<h2 id="user-content-fix">Fix<a href="#user-content-fix" aria-label="Link to heading 'Fix'" data-heading-content="Fix" class="anchor"></a></h2>
 <p>Fixed in <code>stable-vec</code> 0.4.3 by removing each element via <code>remove_at</code>, which
 clears the occupancy bit before taking the value out.</p>
 <p>Release 0.4.3 also fixes several other panic-safety issues found by the

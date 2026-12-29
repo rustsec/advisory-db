@@ -243,7 +243,7 @@ string.</p>
 <p>In addition to the vulnerable functions listed for this issue, the
 implementations of <a href="https://doc.rust-lang.org/std/fmt/trait.Display.html"><code>Display</code></a>, <a href="https://doc.rust-lang.org/std/cmp/trait.PartialEq.html"><code>PartialEq</code></a>, <a href="https://doc.rust-lang.org/std/cmp/trait.PartialOrd.html"><code>PartialOrd</code></a>, and <a href="https://doc.rust-lang.org/std/string/trait.ToString.html"><code>ToString</code></a>
 for <a href="https://docs.rs/fruity/0.2.0/fruity/foundation/struct.NSString.html"><code>NSString</code></a> are also affected, since they call those functions.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>Since <a href="https://docs.rs/fruity/0.2.0/fruity/foundation/struct.NSString.html"><code>NSString</code></a> is commonly used as the type for paths by the <a href="https://developer.apple.com/documentation/foundation">Foundation</a>
 framework, null byte truncation might allow for easily bypassing file extension
 checks. For example, if a file name is provided by a user and validated to have
@@ -253,7 +253,7 @@ truncation, an attacker can add an accepted extension after a null byte (e.g.,
 would be <code>file.exe</code>.</p>
 <p>It would be better to generate unique names for files, instead of using
 user-provided names, but not all applications take this approach.</p>
-<h2>Example:</h2>
+<h2 id="user-content-example">Example:<a href="#user-content-example" aria-label="Link to heading 'Example:'" data-heading-content="Example:" class="anchor"></a></h2>
 <pre><code class="language-rust">let string = NSString::from_str(&quot;null\0byte&quot;);
 println!(&quot;{}&quot;, string);
 </code></pre>

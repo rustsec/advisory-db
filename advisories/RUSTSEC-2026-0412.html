@@ -253,13 +253,13 @@
     
 
     <h3 id="description">Description</h3>
-    <h2>Summary</h2>
+    <h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor"></a></h2>
 <p>Nextest versions between 0.9.125 and 0.9.149 (inclusive) allow the <code>cargo nextest run --rerun</code> (or <code>-R</code>) command with a malicious <a href="https://nexte.st/docs/features/record-replay-rerun/portable-recordings/">portable recording</a> to run arbitrary code during the build. The result is arbitrary code execution with the privileges of the user running <code>cargo nextest</code>.</p>
 <p>This vulnerability requires that the experimental <a href="https://nexte.st/docs/features/record-replay-rerun/">run recording</a> functionality is enabled. An attacker can plausibly trick a victim into enabling this feature.</p>
-<h2>Details</h2>
+<h2 id="user-content-details">Details<a href="#user-content-details" aria-label="Link to heading 'Details'" data-heading-content="Details" class="anchor"></a></h2>
 <p>Nextest's portable recordings contain <a href="https://nexte.st/docs/design/architecture/recording-runs/#build-scope-arguments">build scope arguments</a>. These arguments are deserialized verbatim from portable recordings, and are <a href="https://github.com/nextest-rs/nextest/blob/70ba2393a05f29c54b72b4badb9635a86f162eb1/nextest-runner/src/record/format.rs#L421-L426">not validated</a>. As a result, it is possible to construct an archive with a custom <code>--config</code> argument that causes Cargo to execute arbitrary code.</p>
 <p>Nextest 0.9.150 records the build scope as structured data, and passes each value to Cargo joined to its flag (for example, <code>--package=&lt;value&gt;</code>), so a recording can no longer add other Cargo options.</p>
-<h2>Impact</h2>
+<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor"></a></h2>
 <p>A malicious portable recording leads to arbitrary code execution as the user who runs <code>cargo nextest run --rerun</code>, during the build phase, before any test runs.</p>
 <ul>
 <li>The injected configuration takes effect during <code>cargo build</code>, so the payload is run even on a warm build cache, and even when no tests are ultimately executed. Inspecting the recorded tests (with e.g. <code>cargo nextest replay</code>) before running them does not help, since the code has already run by the time the tests would start.</li>
@@ -269,7 +269,7 @@
 <li>The delivery mechanism matches the feature's intended use, since portable recordings are designed to be shared across machines. For example, an attacker could pose as a user asking a maintainer for help triaging their flaky test report. Because <code>--rerun</code> also accepts process substitution, <code>cargo nextest run --rerun &lt;(curl …)</code> would fetch the recording directly from a URL.</li>
 </ul>
 <p>Exploitation requires convincing the victim to run <code>cargo nextest run --rerun</code> against an attacker-supplied portable recording. The rerun feature is experimental and must be enabled, via e.g. <code>NEXTEST_EXPERIMENTAL_RECORD=1</code>.</p>
-<h2>Remediations</h2>
+<h2 id="user-content-remediations">Remediations<a href="#user-content-remediations" aria-label="Link to heading 'Remediations'" data-heading-content="Remediations" class="anchor"></a></h2>
 <ul>
 <li>Upgrade cargo-nextest to version 0.9.150 or above.</li>
 <li>In your repositories, set the <a href="https://nexte.st/docs/configuration/minimum-versions/">minimum required version</a> to 0.9.150. In <code>.config/nextest.toml</code>:
@@ -278,7 +278,7 @@
 This way, anyone who interacts with your repository will be notified to upgrade their version of nextest.</li>
 <li>If you are using an affected version, do not enable the experimental run recording feature.</li>
 </ul>
-<h2>Credit</h2>
+<h2 id="user-content-credit">Credit<a href="#user-content-credit" aria-label="Link to heading 'Credit'" data-heading-content="Credit" class="anchor"></a></h2>
 <p>Reported by <a href="https://github.com/inanna-malick">inanna-malick</a>.</p>
 
 
