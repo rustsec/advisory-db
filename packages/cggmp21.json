@@ -1,5 +1,73 @@
 [
   {
+    "id": "RUSTSEC-2026-0739",
+    "modified": "2026-12-29T16:54:11Z",
+    "published": "2026-12-03T12:00:00Z",
+    "aliases": [
+      "GHSA-8rvc-c42h-gjmq"
+    ],
+    "related": [],
+    "summary": "Ring-Pedersen parameters Zero-Knowledge proof can be forged",
+    "details": "Auxiliary generation protocol uses faulty implementation of Ring-Pedersen parameters Zero-Knowledge\nproof. A discovered attack that exploits this flaw allows a single malicious party to reconstruct\nthe full private key after one signing.\n\nSee details on [GitHub Advisory].\n\n### Patches\nZK proof implementation is fixed in `cggmp24 v0.7.0` release.\n\n### Exploit detection\n(see the [GitHub Advisory] for more context about the attack)\n\nA forged proof looks valid to the vulnerable verifier, but the parameters it lets through can be\nchecked. Every key share stores the Ring-Pedersen parameters `(hat_N, s, t)` of the other parties,\nso you can inspect them offline. Look for:\n\n* `t = 1` or `s = 1`, or `t` or `s` of small order (`pow_mod(t, k, hat_N) == 1` for a small `k`).\n  The reported attack uses `t=1`.\n* A smooth modulus `hat_N`: run Pollard's `p - 1` factoring algorithm on `hat_N` with a search bound\n  `B`. The algorithm finds a prime factor `p` of `hat_N` whenever every prime factor of `p-1` is\n  at most `B`, and its cost grows roughly linearly with `B`, so pick `B` as large as your compute\n  budget allows. A factor found means `p-1` is smooth, which is what makes the discrete logarithm\n  easy for the attacker. Honest moduli built from safe primes never trigger it.\n\nIf any check fails, treat the key as compromised: the party that published those parameters may\nalready know the full private key. Rotate it to a new key generated with the patched version of\nthe library.\n\n[GitHub Advisory]: https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq\n\n### Acknowledgements\nThe same issue was found independently by the following people, listed in\nchronological order. We thank them for their responsible disclosure: Mike Voronov\n([mikevoronov](https://github.com/mikevoronov)), Giovanni Deligios and Hubert Ritzdorf from\nChainSecurity, [sangsoo-osec](https://x.com/gosasu1) from [OtterSec](https://osec.io/),\n[0xradarapp](https://github.com/0xradarapp), [0xalpharush](https://github.com/0xalpharush), Leon\n([0xleonvibe](https://github.com/0xleonvibe)), and [Giap Vu](https://x.com/realG14pppp) from\n[zkSecurity](https://zksecurity.xyz/).",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "cggmp21",
+          "purl": "pkg:cargo/cggmp21"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.6.4"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/cggmp21"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0739.html"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0732",
     "modified": "2026-12-29T16:26:22Z",
     "published": "2026-12-24T12:00:00Z",
