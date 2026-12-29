@@ -1,0 +1,63 @@
+[
+  {
+    "id": "RUSTSEC-2026-0736",
+    "modified": "2026-12-29T16:46:59Z",
+    "published": "2026-12-29T12:00:00Z",
+    "aliases": [],
+    "related": [],
+    "summary": "Html2text unfiltered terminal output",
+    "details": "When HTML link footnotes are enabled (via `html2text::config::Config::link_footnotes(true)`, which is set by default for `html2text::config::plain()` and `html2text::from_read()`), bytes from the `href` attribute of an anchor/link (`<a>` element in untrusted HTML could be written to stdout unfiltered as part of the footnote list; this could include terminal escape sequences which could alter the output or trigger unexpected terminal features if supported.\n\nThe issue is fixed in 0.17.5 by url-escaping the contents of the link.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "html2text",
+          "purl": "pkg:cargo/html2text"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "format-injection"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "0.17.5"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/html2text"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0736.html"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]
