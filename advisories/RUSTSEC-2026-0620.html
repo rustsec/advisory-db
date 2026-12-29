@@ -88,6 +88,10 @@
           November 29, 2026
         </time>
         
+        <time datetime="2026-12-29">
+          (last modified: December 29, 2026)
+        </time>
+        
       </dd>
 
       <dt id="package">Package</dt>
@@ -150,6 +154,8 @@
         
         <ul>
           
+          <li><code>&#62;=4.1.4, &#60;4.2.0</code></li>
+          
           <li><code>&#62;=5.1.0</code></li>
           
         </ul>
@@ -190,7 +196,7 @@
 
     <h3 id="description">Description</h3>
     <h2>Summary</h2>
-<p>Any user using the AVX-512 backend of <code>curve25519-dalek</code> could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of <code>curve25519-dalek</code> in the range <code>1.1.0–5.0.0</code>, inclusive. No other backends are affected: <code>serial</code>, <code>fiat</code>, and <code>simd</code> (AVX2) are all fine.</p>
+<p>Any user using the AVX-512 backend of <code>curve25519-dalek</code> could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of <code>curve25519-dalek</code> in the range <code>1.1.0–5.0.0</code>, inclusive, except <code>4.1.4</code>, which contains a backported fix. No other backends are affected: <code>serial</code>, <code>fiat</code>, and <code>simd</code> (AVX2) are all fine.</p>
 <h2>Who Is Affected</h2>
 <p>Anyone who used <code>curve25519-dalek</code> with the AVX-512 backend. Here is how that would happen, based on crate version:</p>
 <p>|Version|How AVX-512 backend is enabled|
