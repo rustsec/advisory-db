@@ -1,0 +1,62 @@
+{
+  "id": "RUSTSEC-2026-0733",
+  "modified": "2026-12-29T16:46:59Z",
+  "published": "2026-01-25T12:00:00Z",
+  "aliases": [],
+  "related": [],
+  "summary": "Panic when a stream starts with a UTF-8 byte order mark",
+  "details": "`EventStream` removes a leading U+FEFF BYTE ORDER MARK by slicing the first\nchunk at byte index 1. U+FEFF is three bytes long in UTF-8, so the slice does\nnot fall on a character boundary and the call panics:\n\n```text\nstart byte index 1 is not a char boundary; it is inside '\\u{feff}' (bytes 0..3 of string)\n```\n\nAny stream whose first bytes are `EF BB BF` triggers it. The event stream\nformat allows a leading byte order mark, so such a stream is valid.\n\nA server, or anything else that controls the start of the response body, can\ncrash the task that reads the stream. Crates that pass a response body to this\nparser are affected in the same way.\n\nThe flaw was reported upstream, with a fix, by BrianHung in pull request 10 on\n2026-01-25. No release contains the fix. Until one does, remove a leading byte\norder mark from the first chunk before passing the stream to the parser.",
+  "severity": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "eventsource-stream",
+        "purl": "pkg:cargo/eventsource-stream"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "denial-of-service"
+        ],
+        "cvss": null,
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.2.0"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/eventsource-stream"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0733.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jpopesculian/eventsource-stream/pull/10"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
