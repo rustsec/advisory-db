@@ -1,5 +1,77 @@
 [
   {
+    "id": "RUSTSEC-2026-0741",
+    "modified": "2026-12-29T22:50:06Z",
+    "published": "2026-12-29T12:00:00Z",
+    "aliases": [
+      "GHSA-v9rf-3vmw-55xv"
+    ],
+    "related": [],
+    "summary": "Untrusted data can use up memory or cause a panic",
+    "details": "In `zvariant` 5.0.0 to 5.15.1, each container in a deserialized `Value` holds a copy of its own\nsignature. So 1 MiB of data with many small containers can take up 1 GiB of memory.\n\nVersions before 5.15.2 also panic on some conversions. An example is that of a `Structure` to a type\nwith more fields, such as a tuple. How many fields a deserialized `Structure` has depends on the\ndata.\n\nIn fixed versions, the containers share one signature, and such a conversion returns an error.\nPrograms that use `zvariant` through `zbus` 5 get the fixes with `zbus` 5.19.2.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zvariant",
+          "purl": "pkg:cargo/zvariant"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "5.15.2"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/zvariant"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0741.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zbus/pull/2273"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0370",
     "modified": "2026-10-17T15:17:59Z",
     "published": "2026-10-16T12:00:00Z",
