@@ -1,13 +1,13 @@
 {
   "id": "RUSTSEC-2026-0728",
-  "modified": "2026-12-28T22:38:23Z",
+  "modified": "2026-12-29T10:09:09Z",
   "published": "2026-12-27T12:00:00Z",
   "aliases": [
     "GHSA-wh3p-r34g-g9cj"
   ],
   "related": [],
   "summary": "Clients can stop a Varlink service, or keep its other clients waiting",
-  "details": "Any client that can connect to a service built with an affected version of `zlink` can stop the\nservice, or keep its other clients waiting for their replies:\n\n- **Panic on a crafted call** (0.4.0 to 0.10.2): a service that uses the `zlink::service` attribute\n  macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does\n  a service that implements `zlink::Service` by hand and passes its calls on to a type that uses\n  the `zlink::interface` macro. This doesn't affect services that use the `zlink::Service` derive.\n- **Too many connections** (all versions before 0.11.0): `zlink::Server` and `zlink::MultiServer`\n  stop with an error once clients have used up the file descriptors that the process can have open,\n  1,024 by default on most Linux systems.\n- **Unread replies** (all versions before 0.11.0): `zlink::Server` waits for a client that doesn't\n  read its replies, and answers no other client in the meantime.\n\nThe flaws were corrected in 0.11.0. The `service` macro, deprecated since 0.9.0, is gone, so a\nservice that uses it has to move to `interface` and the `Service` derive, which also avoids the\npanic from 0.9.0 on. The servers close the connections beyond a limit, and `zlink::Server` sends the\nrest of an unread reply in the background.\n\nEven with 0.11.0, a client can keep new clients out by holding all the connections that a server\nallows. If a service has methods that accept file descriptors, a client can still stop it by sending\ntoo many of them.\n\nIf you can't upgrade a service yet, let only trusted users connect to its socket.",
+  "details": "Any client that can connect to a service built with an affected version of `zlink` can stop the\nservice, or keep its other clients waiting for their replies:\n\n- **Panic on a crafted call** (0.4.0 to 0.10.2): a service that uses the `zlink::service` attribute\n  macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does\n  a service that implements `zlink::Service` by hand and passes its calls on to a type that uses\n  the `zlink::interface` macro. This doesn't affect services that use the `zlink::Service` derive.\n- **Too many open files** (all versions before 0.11.1): `zlink::Server` and `zlink::MultiServer`\n  stop with an error once clients have used up the file descriptors that the process can have open,\n  1,024 by default on most Linux systems. Before 0.11.0, it's enough to open many connections. With\n  0.11.0, clients can still stop a service that has methods that accept file descriptors, by sending\n  many of them. A single user can also keep the clients of all other users out of 0.11.0, by holding\n  all the connections that a server allows.\n- **Unread replies** (all versions before 0.11.0): `zlink::Server` waits for a client that doesn't\n  read its replies, and answers no other client in the meantime.\n\nThe flaws were corrected in 0.11.1. The `service` macro, deprecated since 0.9.0, is gone, so a\nservice that uses it has to move to `interface` and the `Service` derive, which also avoids the\npanic from 0.9.0 on. The servers limit the connections and the file descriptors that all clients\ntake up together. The clients of one user can take up three quarters of what the others leave.\n`zlink::Server` sends the rest of an unread reply in the background.\n\nThe limits don't count the files that a service opens itself. The limit for each user needs the\ncredentials of the clients. The Unix socket listeners of zlink fetch these.\n\nIf you can't upgrade a service yet, let only trusted users connect to its socket.",
   "severity": [
     {
       "type": "CVSS_V3",
@@ -44,7 +44,7 @@
               "introduced": "0.0.0-0"
             },
             {
-              "fixed": "0.11.0"
+              "fixed": "0.11.1"
             }
           ]
         }
@@ -63,7 +63,7 @@
     },
     {
       "type": "WEB",
-      "url": "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0"
+      "url": "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1"
     },
     {
       "type": "WEB",
@@ -76,6 +76,14 @@
     {
       "type": "WEB",
       "url": "https://github.com/z-galaxy/zlink/pull/471"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/z-galaxy/zlink/pull/476"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0"
     }
   ],
   "database_specific": {
