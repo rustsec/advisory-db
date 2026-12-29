@@ -672,7 +672,7 @@ GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0728: Vulnerability in zlink</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0728.html</id><updated>2026-12-28T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0728.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0728: Vulnerability in zlink"/><published>2026-12-28T12:00:00+00:00</published><summary xml:lang="en">Clients can stop a Varlink service, or keep its other clients waiting</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0728: Vulnerability in zlink</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0728.html</id><updated>2026-12-29T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0728.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0728: Vulnerability in zlink"/><published>2026-12-28T12:00:00+00:00</published><summary xml:lang="en">Clients can stop a Varlink service, or keep its other clients waiting</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/zlink/RUSTSEC-2026-0728.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -705,6 +705,10 @@ GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
       &lt;dd&gt;
         &lt;time datetime=&quot;2026-12-28&quot;&gt;
           December 28, 2026
+        &lt;/time&gt;
+        
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          (last modified: December 29, 2026)
         &lt;/time&gt;
         
       &lt;/dd&gt;
@@ -771,8 +775,8 @@ GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
         &lt;ul&gt;
         
           &lt;li&gt;
-            &lt;a href=&quot;https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0&quot;&gt;
-              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1&quot;&gt;
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1
             &lt;/a&gt;
           &lt;/li&gt;
         
@@ -792,6 +796,18 @@ GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
           &lt;li&gt;
             &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/471&quot;&gt;
               https://github.com/z-galaxy/zlink/pull/471
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/476&quot;&gt;
+              https://github.com/z-galaxy/zlink/pull/476
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0&quot;&gt;
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0
             &lt;/a&gt;
           &lt;/li&gt;
         
@@ -851,7 +867,7 @@ GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
         
         &lt;ul&gt;
           
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.11.0&lt;/code&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.11.1&lt;/code&gt;&lt;/li&gt;
           
         &lt;/ul&gt;
         
@@ -874,19 +890,22 @@ service, or keep its other clients waiting for their replies:&lt;/p&gt;
 macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does
 a service that implements &lt;code&gt;zlink::Service&lt;/code&gt; by hand and passes its calls on to a type that uses
 the &lt;code&gt;zlink::interface&lt;/code&gt; macro. This doesn&apos;t affect services that use the &lt;code&gt;zlink::Service&lt;/code&gt; derive.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Too many connections&lt;/strong&gt; (all versions before 0.11.0): &lt;code&gt;zlink::Server&lt;/code&gt; and &lt;code&gt;zlink::MultiServer&lt;/code&gt;
+&lt;li&gt;&lt;strong&gt;Too many open files&lt;/strong&gt; (all versions before 0.11.1): &lt;code&gt;zlink::Server&lt;/code&gt; and &lt;code&gt;zlink::MultiServer&lt;/code&gt;
 stop with an error once clients have used up the file descriptors that the process can have open,
-1,024 by default on most Linux systems.&lt;/li&gt;
+1,024 by default on most Linux systems. Before 0.11.0, it&apos;s enough to open many connections. With
+0.11.0, clients can still stop a service that has methods that accept file descriptors, by sending
+many of them. A single user can also keep the clients of all other users out of 0.11.0, by holding
+all the connections that a server allows.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Unread replies&lt;/strong&gt; (all versions before 0.11.0): &lt;code&gt;zlink::Server&lt;/code&gt; waits for a client that doesn&apos;t
 read its replies, and answers no other client in the meantime.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The flaws were corrected in 0.11.0. The &lt;code&gt;service&lt;/code&gt; macro, deprecated since 0.9.0, is gone, so a
+&lt;p&gt;The flaws were corrected in 0.11.1. The &lt;code&gt;service&lt;/code&gt; macro, deprecated since 0.9.0, is gone, so a
 service that uses it has to move to &lt;code&gt;interface&lt;/code&gt; and the &lt;code&gt;Service&lt;/code&gt; derive, which also avoids the
-panic from 0.9.0 on. The servers close the connections beyond a limit, and &lt;code&gt;zlink::Server&lt;/code&gt; sends the
-rest of an unread reply in the background.&lt;/p&gt;
-&lt;p&gt;Even with 0.11.0, a client can keep new clients out by holding all the connections that a server
-allows. If a service has methods that accept file descriptors, a client can still stop it by sending
-too many of them.&lt;/p&gt;
+panic from 0.9.0 on. The servers limit the connections and the file descriptors that all clients
+take up together. The clients of one user can take up three quarters of what the others leave.
+&lt;code&gt;zlink::Server&lt;/code&gt; sends the rest of an unread reply in the background.&lt;/p&gt;
+&lt;p&gt;The limits don&apos;t count the files that a service opens itself. The limit for each user needs the
+credentials of the clients. The Unix socket listeners of zlink fetch these.&lt;/p&gt;
 &lt;p&gt;If you can&apos;t upgrade a service yet, let only trusted users connect to its socket.&lt;/p&gt;
 
 

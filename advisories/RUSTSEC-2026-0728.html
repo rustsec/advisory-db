@@ -88,6 +88,10 @@
           December 28, 2026
         </time>
         
+        <time datetime="2026-12-29">
+          (last modified: December 29, 2026)
+        </time>
+        
       </dd>
 
       <dt id="package">Package</dt>
@@ -152,8 +156,8 @@
         <ul>
         
           <li>
-            <a href="https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0">
-              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0
+            <a href="https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1">
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1
             </a>
           </li>
         
@@ -173,6 +177,18 @@
           <li>
             <a href="https://github.com/z-galaxy/zlink/pull/471">
               https://github.com/z-galaxy/zlink/pull/471
+            </a>
+          </li>
+        
+          <li>
+            <a href="https://github.com/z-galaxy/zlink/pull/476">
+              https://github.com/z-galaxy/zlink/pull/476
+            </a>
+          </li>
+        
+          <li>
+            <a href="https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0">
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0
             </a>
           </li>
         
@@ -232,7 +248,7 @@
         
         <ul>
           
-          <li><code>&#62;=0.11.0</code></li>
+          <li><code>&#62;=0.11.1</code></li>
           
         </ul>
         
@@ -255,19 +271,22 @@ service, or keep its other clients waiting for their replies:</p>
 macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does
 a service that implements <code>zlink::Service</code> by hand and passes its calls on to a type that uses
 the <code>zlink::interface</code> macro. This doesn't affect services that use the <code>zlink::Service</code> derive.</li>
-<li><strong>Too many connections</strong> (all versions before 0.11.0): <code>zlink::Server</code> and <code>zlink::MultiServer</code>
+<li><strong>Too many open files</strong> (all versions before 0.11.1): <code>zlink::Server</code> and <code>zlink::MultiServer</code>
 stop with an error once clients have used up the file descriptors that the process can have open,
-1,024 by default on most Linux systems.</li>
+1,024 by default on most Linux systems. Before 0.11.0, it's enough to open many connections. With
+0.11.0, clients can still stop a service that has methods that accept file descriptors, by sending
+many of them. A single user can also keep the clients of all other users out of 0.11.0, by holding
+all the connections that a server allows.</li>
 <li><strong>Unread replies</strong> (all versions before 0.11.0): <code>zlink::Server</code> waits for a client that doesn't
 read its replies, and answers no other client in the meantime.</li>
 </ul>
-<p>The flaws were corrected in 0.11.0. The <code>service</code> macro, deprecated since 0.9.0, is gone, so a
+<p>The flaws were corrected in 0.11.1. The <code>service</code> macro, deprecated since 0.9.0, is gone, so a
 service that uses it has to move to <code>interface</code> and the <code>Service</code> derive, which also avoids the
-panic from 0.9.0 on. The servers close the connections beyond a limit, and <code>zlink::Server</code> sends the
-rest of an unread reply in the background.</p>
-<p>Even with 0.11.0, a client can keep new clients out by holding all the connections that a server
-allows. If a service has methods that accept file descriptors, a client can still stop it by sending
-too many of them.</p>
+panic from 0.9.0 on. The servers limit the connections and the file descriptors that all clients
+take up together. The clients of one user can take up three quarters of what the others leave.
+<code>zlink::Server</code> sends the rest of an unread reply in the background.</p>
+<p>The limits don't count the files that a service opens itself. The limit for each user needs the
+credentials of the clients. The Unix socket listeners of zlink fetch these.</p>
 <p>If you can't upgrade a service yet, let only trusted users connect to its socket.</p>
 
 
