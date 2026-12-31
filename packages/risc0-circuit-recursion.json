@@ -1,0 +1,69 @@
+[
+  {
+    "id": "RUSTSEC-2026-0745",
+    "modified": "2026-12-31T13:40:36Z",
+    "published": "2026-12-15T12:00:00Z",
+    "aliases": [
+      "GHSA-2hwm-f3w3-mqh4"
+    ],
+    "related": [],
+    "summary": "Unconstrained result address in recursion VM operations allows forged receipts",
+    "details": "The `INV`, `IS_ZERO` and `READ_IOP_BODY` operations of the recursion VM set\nthe memory address of their result inside a nondeterministic block, where\nassignments are not constraints. A prover could direct the write elsewhere\nand leave the intended address without a constrained write, so later reads of\nit agree on a value of the prover's choice. `IS_ZERO` also left three of the\nfour coordinates of its result unconstrained. This breaks the binding between\nwhat a recursion program commits to and what it computes with, and allows a\nreceipt that verifies for a false statement. The lift, join, resolve, union\nand identity programs are affected.\n\nThe flaw was corrected in 4.2.0 with a regenerated circuit, released with\n`risc0-zkvm` 3.2.0.",
+    "severity": [],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "risc0-circuit-recursion",
+          "purl": "pkg:cargo/risc0-circuit-recursion"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "crypto-failure"
+          ],
+          "cvss": null,
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "4.2.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/risc0-circuit-recursion"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0745.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]
