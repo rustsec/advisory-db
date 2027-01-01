@@ -1,0 +1,76 @@
+{
+  "id": "RUSTSEC-2026-0755",
+  "modified": "2027-01-01T09:10:19Z",
+  "published": "2026-12-31T12:00:00Z",
+  "aliases": [
+    "GHSA-vc22-xwx5-fq55"
+  ],
+  "related": [],
+  "summary": "Crafted archives can crash the program or use up all memory",
+  "details": "Reading a crafted archive with an affected version of this crate could:\n\n- panic, because file sizes and offsets were added without overflow checks.\n- abort the program, because a 16-byte file can claim a 4 GiB header, and that much memory was allocated up front.\n- use up all memory. A 423 KB archive with one very long folder name used 4.3 GB.\n\nThe flaws were corrected in 0.3.1 by checking sizes, only allocating memory for data that's really there, no longer copying the header for each level of folders, and limiting paths to 4096 bytes.\n\nPrograms that read untrusted archives should still limit their size. With many files in deeply nested folders, 0.3.1 can use a few hundred times the size of the archive.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "asar",
+        "purl": "pkg:cargo/asar"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": [
+            "asar::AsarReader::new",
+            "asar::AsarReader::new_from_header",
+            "asar::Header::read"
+          ]
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "denial-of-service"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "0.3.1"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/asar"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0755.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}

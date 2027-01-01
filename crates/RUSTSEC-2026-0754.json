@@ -1,0 +1,75 @@
+{
+  "id": "RUSTSEC-2026-0754",
+  "modified": "2027-01-01T09:10:19Z",
+  "published": "2026-12-31T12:00:00Z",
+  "aliases": [
+    "GHSA-xwm9-9h77-4frg"
+  ],
+  "related": [],
+  "summary": "Links in crafted archives can lead outside the destination folder",
+  "details": "Affected versions of this crate didn't properly check where links lead.\n\n- In 0.3.0, the `asar` command-line tool could create links to files outside the destination folder. Extracting another archive into the same folder wrote through such a link and overwrote the file it points at.\n- `AsarReader::new` followed links in the `.asar.unpacked` folder if the caller passed an `asar_path`. An attacker who supplies that folder together with the archive could make it load any file the user can read.\n\nThe flaws were corrected in 0.3.1 by refusing to extract links that leave the archive, not writing through existing links, and checking that unpacked files are really inside the `.asar.unpacked` folder.\n\n`AsarReader::symlinks()` still returns unchecked targets. Programs that create links from them need to refuse absolute targets and targets with `..`.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "asar",
+        "purl": "pkg:cargo/asar"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": [
+            "asar::AsarReader::new",
+            "asar::AsarReader::new_from_header"
+          ]
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "file-disclosure"
+        ],
+        "cvss": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "informational": null
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.2.0"
+            },
+            {
+              "fixed": "0.3.1"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/asar"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0754.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
