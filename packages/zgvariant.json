@@ -1,0 +1,78 @@
+[
+  {
+    "id": "RUSTSEC-2026-0751",
+    "modified": "2027-01-01T00:46:21Z",
+    "published": "2026-12-31T12:00:00Z",
+    "aliases": [
+      "GHSA-v9rf-3vmw-55xv"
+    ],
+    "related": [],
+    "summary": "Untrusted data can use up memory, overflow the stack or cause a panic",
+    "details": "In `zgvariant` before 2.1.0, each container in a deserialized `Variant` (`Value` before 2.0.0) holds\na copy of its own signature. So 10 kB of data with nested structures can take up 200 MB of memory.\n\nSome data also aborts the process or causes a panic:\n\n- A signature with very many nested maybes overflows the stack. So does an escape in a string, such\n  as `\"a\\nb\"`, in a `Variant` that is deserialized from JSON.\n- A structure without room for its framing offsets causes a panic. So does the conversion of a\n  `Structure` to a type with more fields, such as a tuple.\n\nIn 2.1.0, the containers share one signature, which can have 255 bytes at most. Malformed data and\nsuch conversions return an error.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zgvariant",
+          "purl": "pkg:cargo/zgvariant"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0.0.0-0"
+              },
+              {
+                "fixed": "2.1.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/zgvariant"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0751.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zgvariant/pull/57"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zgvariant/pull/56"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  }
+]

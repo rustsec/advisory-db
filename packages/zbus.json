@@ -1,5 +1,83 @@
 [
   {
+    "id": "RUSTSEC-2026-0752",
+    "modified": "2027-01-01T00:46:21Z",
+    "published": "2026-12-31T12:00:00Z",
+    "aliases": [
+      "GHSA-jpqc-cvpm-8cx4"
+    ],
+    "related": [],
+    "summary": "A deadlock can stop a D-Bus service from answering calls",
+    "details": "Affected versions of `zbus` lock the tree of a service's objects while they wait for one of its\ninterfaces, for example to read its properties. If a method of this interface registers or\nunregisters an object at that moment, it waits for the tree. Both then wait forever, and the service\nanswers no more calls until it's restarted.\n\nOnly services are affected, and only if they register, unregister or look up objects while they\nanswer calls. On a system bus, any local user who may introspect such a service or get its\nproperties can cause the deadlock, even if the service runs as root.\n\nFixed versions don't lock the tree while they wait for an interface. There is no fix for `zbus` 4\nand earlier. The GitHub advisory has rules that a service can follow to avoid the deadlock.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "zbus",
+          "purl": "pkg:cargo/zbus"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": []
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "2.0.0"
+              },
+              {
+                "fixed": "5.19.3"
+              },
+              {
+                "introduced": "6.0.0-0"
+              },
+              {
+                "fixed": "6.12.0"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/zbus"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0752.html"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/z-galaxy/zbus/pull/2301"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0740",
     "modified": "2026-12-29T22:50:06Z",
     "published": "2026-12-29T12:00:00Z",
