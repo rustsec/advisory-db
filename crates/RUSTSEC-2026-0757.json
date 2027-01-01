@@ -1,0 +1,71 @@
+{
+  "id": "RUSTSEC-2026-0757",
+  "modified": "2027-01-01T14:53:40Z",
+  "published": "2026-12-27T12:00:00Z",
+  "aliases": [],
+  "related": [],
+  "summary": "Covariant report and attachment types allow type confusion",
+  "details": "In affected versions, `Report` and related types are covariant in their context\nor attachment type. Safe code can use this to write a value of one type and read\nit as another, if the two types only differ in higher-ranked lifetimes, such as\n`fn(&'static str)` and `for<'a> fn(&'a str)`. This can lead to a use-after-free\nin builds without debug assertions.\n\nVersions 0.12.2 and 0.13.1 make the types invariant.",
+  "severity": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "rootcause",
+        "purl": "pkg:cargo/rootcause"
+      },
+      "ecosystem_specific": {
+        "affects": {
+          "arch": [],
+          "os": [],
+          "functions": []
+        },
+        "affected_functions": null
+      },
+      "database_specific": {
+        "categories": [
+          "memory-corruption"
+        ],
+        "cvss": null,
+        "informational": "unsound"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-0"
+            },
+            {
+              "fixed": "0.12.2"
+            },
+            {
+              "introduced": "0.13.0"
+            },
+            {
+              "fixed": "0.13.1"
+            }
+          ]
+        }
+      ],
+      "versions": []
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://crates.io/crates/rootcause"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0757.html"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/rootcause-rs/rootcause/issues/206"
+    }
+  ],
+  "database_specific": {
+    "license": "CC0-1.0"
+  }
+}
