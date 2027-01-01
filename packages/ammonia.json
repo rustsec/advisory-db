@@ -1,5 +1,79 @@
 [
   {
+    "id": "RUSTSEC-2026-0756",
+    "modified": "2027-01-01T09:10:19Z",
+    "published": "2026-12-31T12:00:00Z",
+    "aliases": [
+      "CVE-2026-163707"
+    ],
+    "related": [],
+    "summary": "Panic via deeply nested CSS in the `style` attribute",
+    "details": "Versions of `ammonia` from 4.2.0 and before 4.2.9, when configured with\n`filter_style_properties` and sanitizing an allowed `style` attribute, could\nbe made to panic on untrusted input.\n\nIn 4.2.0, `ammonia` upgraded its `cssparser` dependency to 0.38.0. That\nversion of `cssparser` introduced a new parse-error variant,\n`BasicParseErrorKind::TooManyNestedBlocks`, returned once CSS nesting\nexceeds `cssparser`'s internal nesting limit (75 levels). The match\nstatement in `filter_style_attribute` (`src/style.rs`) did not have an arm\nfor this new error kind and fell through to an `unreachable!()`, which\npanics the current thread whenever it is hit.\n\nAn application that allows the `style` attribute with\n`filter_style_properties` enabled and sanitizes attacker-controlled HTML\ncan be made to panic its sanitization thread/process by supplying a\n`style` attribute value containing more than ~75 nested CSS blocks (for\nexample, deeply nested `:is(...)` / function-style nesting). This is a\ncrash-only (availability) issue: there is no confidentiality or integrity\nimpact, and the default `Builder` configuration (which does not enable\n`filter_style_properties`) is not affected.\n\nDepending on the embedding application's panic strategy and thread model,\nthis may be recoverable (e.g. an isolated worker thread under the default\n`panic = \"unwind\"` profile) or may abort the whole process (under\n`panic = \"abort\"`).\n\nFixed in ammonia 4.2.9.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "crates.io",
+          "name": "ammonia",
+          "purl": "pkg:cargo/ammonia"
+        },
+        "ecosystem_specific": {
+          "affects": {
+            "arch": [],
+            "os": [],
+            "functions": [
+              "ammonia::style::filter_style_attribute"
+            ]
+          },
+          "affected_functions": null
+        },
+        "database_specific": {
+          "categories": [
+            "denial-of-service"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "informational": null
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "4.2.0"
+              },
+              {
+                "fixed": "4.2.9"
+              }
+            ]
+          }
+        ],
+        "versions": []
+      }
+    ],
+    "references": [
+      {
+        "type": "PACKAGE",
+        "url": "https://crates.io/crates/ammonia"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0756.html"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-163707"
+      }
+    ],
+    "database_specific": {
+      "license": "CC0-1.0"
+    }
+  },
+  {
     "id": "RUSTSEC-2026-0716",
     "modified": "2026-12-23T07:09:37Z",
     "published": "2026-12-22T12:00:00Z",
