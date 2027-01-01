@@ -19,5 +19,22 @@ jobs:
       - name: Install rustsec-admin
         uses: ./.github/actions/install-rustsec-admin
 
+      # Cached index entries are revalidated with conditional requests, so a
+      # stale cache is safe and unchanged crates don't need to be downloaded.
+      - name: Restore cached crates.io index
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/registry/index
+          key: crates-io-index-${{ github.run_id }}
+          restore-keys: crates-io-index-
+
       - name: Lint advisories
         run: rustsec-admin lint
+
+      # Only save on main: caches saved from a PR aren't visible to other PRs
+      - name: Save cached crates.io index
+        if: github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/registry/index
+          key: crates-io-index-${{ github.run_id }}
